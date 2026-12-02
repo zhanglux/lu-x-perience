@@ -3,9 +3,9 @@ import { siteBasePath } from '@/lib/siteBasePath';
 import { QuestionToSystemView } from '@/components/QuestionToSystemView';
 
 export const metadata: Metadata = {
-  title: 'From a question to an intelligent system — Lu Zhang',
+  title: 'From a customer’s question to the coverage that matters, cheaply and at scale — Lu Zhang',
   description:
-    'Case study: four problems in an AI search at Signal AI, each with what I designed and what testing taught me next.',
+    'Case study: leading the design of a tagging agent at Signal AI that guides customers from a plain question to the coverage they need. Four problems, what we designed, and what testing taught us next.',
 };
 
 export default function QuestionToSystemPage() {

@@ -1,4 +1,4 @@
-// All the copy for "From a question to an intelligent system".
+// All the copy for "From a customer’s question to the coverage that matters, cheaply and at scale".
 //
 // Written to be scanned: each chapter is one problem, the design that answered
 // it, and what research taught me next. Product detail that isn't public stays

@@ -341,7 +341,7 @@ export function ScanPage({
           <p className="text-sm font-medium text-primary-strong">
             Signal AI · Search redesign · 2021–2026
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-page-title-sm sm:text-page-title">
             Customers used to need us to set up their search. Now they ask a question.
           </h1>
           <p className="mt-6 text-base leading-7 text-foreground/80">
@@ -618,7 +618,7 @@ export function ScanPage({
                 href={`${basePath}/question-to-system`}
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
               >
-                Read the case study: From a question to an intelligent system
+                Read the case study: From a customer’s question to the coverage that matters, cheaply and at scale
                 <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               </a>
             </div>

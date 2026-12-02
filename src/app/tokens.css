@@ -92,6 +92,14 @@
   --text-display--line-height: 1.15;
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 600;
+  --text-page-title: 36px;
+  --text-page-title--line-height: 1.25;
+  --text-page-title--letter-spacing: -0.02em;
+  --text-page-title--font-weight: 600;
+  --text-page-title-sm: 30px;
+  --text-page-title-sm--line-height: 1.25;
+  --text-page-title-sm--letter-spacing: -0.02em;
+  --text-page-title-sm--font-weight: 600;
   --text-h2: 36px;
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.02em;

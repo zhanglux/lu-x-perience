@@ -60,7 +60,7 @@ export function SignalAiInnovationWeekView({
         </nav>
 
         <header className="space-y-4 border-b border-border pb-6">
-          <h1 className="text-3xl font-semibold leading-tight">Signal AI Innovation Week</h1>
+          <h1 className="text-page-title-sm sm:text-page-title">Signal AI Innovation Week</h1>
           <p className="text-base leading-7 text-foreground">
             Our annual company-wide event where anyone can pitch an idea, form a team, and use
             cutting-edge technology to solve real business problems—all while having fun building

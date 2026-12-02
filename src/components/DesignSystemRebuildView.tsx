@@ -272,7 +272,7 @@ export function DesignSystemRebuildView({
                 <Sunrise size={18} aria-hidden="true" className="shrink-0" />
                 Arla, Signal AI&apos;s design system
               </p>
-              <h1 className="max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">
+              <h1 className="max-w-3xl text-page-title-sm sm:text-page-title">
                 Replacing Material UI with our own design system
               </h1>
               <p className="max-w-2xl text-base leading-7 text-white">
