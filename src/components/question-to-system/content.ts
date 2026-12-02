@@ -92,12 +92,16 @@ export const PRINCIPLES: { title: string; evidence: string }[] = [
   },
   {
     title: 'Silence looks like failure. Say what is happening.',
-    evidence: 'A loading screen with no progress was read as a crash.',
+    evidence:
+      'We showed 0 results while a new request was still processing, and people read it as a failure.',
   },
 ];
 
 export const OUTCOMES = [
   { value: '$1.15M', label: 'of renewal revenue influenced in Q3 2026, in beta' },
-  { value: '~35× cheaper', label: 'to run' },
-  { value: '5 → 106', label: 'clients it can now serve, all $100k+ accounts' },
+  { value: '~35× cheaper', label: 'to run per 10k articles, from ~$80 to ~$2.30' },
+  {
+    value: '5 → 106',
+    label: 'clients: a beta with the 5 hardest use cases, now ready to roll out to all 106 accounts worth $100k+',
+  },
 ];

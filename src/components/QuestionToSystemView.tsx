@@ -7,6 +7,8 @@
 // detail that isn't public stays out.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { StatRow } from './StatRow';
+import { LessonList } from './LessonList';
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
@@ -94,20 +96,8 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
 
 function Outcomes() {
   return (
-    <section aria-label="Outcomes" className="mt-10 border-y border-line-strong py-6">
-      <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
-        {OUTCOMES.map((outcome) => (
-          <div key={outcome.label} className="flex flex-col-reverse justify-end">
-            <dt className="mt-1 text-sm leading-6 text-foreground/80">{outcome.label}</dt>
-            <dd className="text-3xl font-bold leading-tight tracking-tight text-primary-strong">
-              {outcome.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        Figures are for the wider search work this is part of.
-      </p>
+    <section aria-label="Outcomes" className="mt-10">
+      <StatRow stats={OUTCOMES} />
     </section>
   );
 }
@@ -124,17 +114,10 @@ function Learn() {
       </h2>
       <p className="mt-3 max-w-2xl text-base leading-7 text-foreground/85">{LEARN_METHOD}</p>
 
-      <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-        {PRINCIPLES.map((principle, i) => (
-          <li key={principle.title} className="border-l-2 border-primary-strong pl-5">
-            <p className="font-mono text-xs text-primary-strong">{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="mt-1 text-lg font-semibold leading-snug text-foreground">
-              {principle.title}
-            </h3>
-            <p className="mt-2 text-base leading-7 text-foreground/85">{principle.evidence}</p>
-          </li>
-        ))}
-      </ol>
+      <LessonList
+        className="mt-8"
+        lessons={PRINCIPLES.map((p) => ({ title: p.title, text: p.evidence }))}
+      />
     </section>
   );
 }

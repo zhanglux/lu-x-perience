@@ -8,6 +8,8 @@
 // its animated demos, stays in the book (see StoryBook).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { StatRow } from '../StatRow';
+import { LessonList } from '../LessonList';
 import { useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
 import { Button, ToggleButton } from 'react-aria-components';
@@ -371,16 +373,7 @@ export function ScanPage({
         </div>
       </header>
 
-      <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-foreground/15 pt-8 sm:grid-cols-3">
-        {OUTCOMES.map((o) => (
-          <div key={o.label} className="flex flex-col-reverse justify-end">
-            <dt className="mt-1.5 text-sm leading-6 text-foreground/80">{o.label}</dt>
-            <dd className="text-3xl font-bold leading-tight tracking-tight text-primary-strong lg:text-4xl">
-              {o.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <StatRow className="mt-10" stats={OUTCOMES} />
 
       {/* ── The problem ────────────────────────────────────────────────────── */}
       <section aria-labelledby="problem-h" className="mt-20 space-y-6">
@@ -637,34 +630,26 @@ export function ScanPage({
             Four things I’d take to the next product.
           </h2>
         </div>
-        <ol className="grid gap-4 sm:grid-cols-2">
-          {[
-            [
-              'Stay faithful to what the user intends, not to how the system works',
-              'An experience feels intuitive when it starts from what the user is trying to do. When search mirrored how the system was built, users worked around it. When it followed their intention, they adopted it.',
-            ],
-            [
-              'Make it readable before you make it powerful',
-              'Splitting the query into labelled rows was the least exciting change. Every later step depended on it, because users can only take control of logic they can see.',
-            ],
-            [
-              'What is clear to a person is clear to an agent',
-              'I never designed Custom Logic for AI agents. A structure that a teammate can read back turned out to be one an agent can write and a person can check.',
-            ],
-            [
-              'A healthy metric can hide an unhappy user',
-              'Ask AIQ’s error rate was about 3%, and it looked fine. Reading the comments showed answers that “succeeded” while coming back empty. I now pair every number with what people say.',
-            ],
-          ].map(([lead, rest], i) => (
-            <li key={lead} className="rounded-xl border border-border bg-white/60 p-5">
-              <p className="text-2xl font-semibold tabular-nums leading-none text-primary-strong">
-                {i + 1}
-              </p>
-              <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">{lead}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-foreground/90">{rest}</p>
-            </li>
-          ))}
-        </ol>
+        <LessonList
+          lessons={[
+            {
+              title: 'Stay faithful to what the user intends, not to how the system works',
+              text: 'An experience feels intuitive when it starts from what the user is trying to do. When search mirrored how the system was built, users worked around it. When it followed their intention, they adopted it.',
+            },
+            {
+              title: 'Make it readable before you make it powerful',
+              text: 'Splitting the query into labelled rows was the least exciting change. Every later step depended on it, because users can only take control of logic they can see.',
+            },
+            {
+              title: 'What is clear to a person is clear to an agent',
+              text: 'I never designed Custom Logic for AI agents. A structure that a teammate can read back turned out to be one an agent can write and a person can check.',
+            },
+            {
+              title: 'A healthy metric can hide an unhappy user',
+              text: 'Ask AIQ’s error rate was about 3%, and it looked fine. Reading the comments showed answers that “succeeded” while coming back empty. I now pair every number with what people say.',
+            },
+          ]}
+        />
       </section>
 
       {/* ── The way into the book ──────────────────────────────────────────── */}
