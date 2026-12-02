@@ -207,7 +207,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
             <p className="text-2xs uppercase tracking-caps text-muted-foreground">
               Case study · Signal AI · 2021 – present
             </p>
-            <h1 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-3 text-foreground text-page-title-sm sm:text-page-title">
               {BOOK_TITLE}
             </h1>
             <p className="mt-3 text-base leading-snug text-foreground/80">{BOOK_SUBTITLE}</p>
@@ -784,7 +784,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
             href={`${basePath}/question-to-system`}
             className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
           >
-            Read that story: From a question to an intelligent system
+            Read that story: From a customer’s question to the coverage that matters, cheaply and at scale
             <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
           </Link>
         </>

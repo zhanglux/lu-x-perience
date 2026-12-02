@@ -30,7 +30,7 @@ export function TakeHomeDesignTaskView({
         <p className="text-primary-strong text-sm tracking-wide uppercase">
           Design Task · Orbital Copilot · 2026
         </p>
-        <h1 className="text-3xl font-semibold leading-tight">
+        <h1 className="text-page-title-sm sm:text-page-title">
           Orbital Copilot: an AI assistant for property due diligence
         </h1>
         <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-3">

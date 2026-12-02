@@ -21,9 +21,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: '001',
-    name: 'From a question to an intelligent system',
+    name: 'From a customer’s question to the coverage that matters, cheaply and at scale',
     description:
-      'Four problems in an AI search, each with what I designed and what testing taught me next.',
+      'A tagging agent that guides customers from a plain question to the coverage they need: four problems, what we designed, and what testing taught us.',
     company: 'Signal AI',
     tags: ['Product Design', 'AI/LLM', 'Interactive prototype'],
     status: 'In progress',

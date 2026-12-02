@@ -216,7 +216,7 @@ export function ManuscriptTrackingAuthorView({
               </span>
             ))}
           </div>
-          <h1 className="text-3xl font-semibold leading-tight">Designing the author manuscript tracker</h1>
+          <h1 className="text-page-title-sm sm:text-page-title">Designing the author manuscript tracker</h1>
           <p className="text-base leading-7 text-foreground">
             Authors submitting to the new peer review system had no way to see where their manuscript
             was. We researched what they needed to know, designed a tracker in plain language, and

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// FROM A QUESTION TO AN INTELLIGENT SYSTEM
+// FROM A CUSTOMER’S QUESTION TO THE COVERAGE THAT MATTERS, CHEAPLY AND AT SCALE
 //
 // Written for a design manager with a minute. Each chapter is one card in the
 // shape of the homepage's featured card: a mini demo on one side, and on the
@@ -158,20 +158,25 @@ export function QuestionToSystemView({
           </a>
           <span aria-hidden="true">/</span>
           <span className="text-primary-strong" aria-current="page">
-            From a question to an intelligent system
+            Question to coverage
           </span>
         </nav>
 
         <main>
           <header className="mt-10 max-w-3xl lg:mt-14">
             <p className="text-sm font-medium text-primary-strong">Signal AI · Search 2.0 · 2026</p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              From a question to an intelligent system
+            {/* Same size and weight as the other case study headings. From md up the
+                title breaks into its three phrases; below that it wraps on its own. */}
+            <h1 className="mt-5 text-balance text-page-title-sm sm:text-page-title">
+              <span className="md:block">From a customer’s question to</span>{' '}
+              <span className="md:block">the coverage that matters,</span>{' '}
+              <span className="md:block">cheaply and at scale</span>
             </h1>
             <p className="mt-6 text-base leading-7 text-foreground/80">
-              Signal AI tracks news coverage for companies. I designed its AI search, where people
-              say what they want in plain words and the AI tags the articles. Here are four problems
-              I found, what I designed for each, and what testing taught me next.
+              Signal AI tracks news coverage for companies. I led the design of a tagging agent: a
+              customer asks a question in plain words, and the agent guides them step by step to the
+              coverage they’re really after. Here are four problems we found, what we designed for
+              each, and what testing taught us next.
             </p>
             <p className="mt-6 text-sm leading-6 text-muted-foreground">
               Sole product designer · 1 PM, 3–4 engineers · Discovery through delivery

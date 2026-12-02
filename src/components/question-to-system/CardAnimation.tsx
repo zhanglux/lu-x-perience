@@ -1,6 +1,6 @@
 'use client';
 
-// The homepage card for "From a question to an intelligent system": the idea in
+// The homepage card for "From a customer’s question to the coverage that matters, cheaply and at scale": the idea in
 // about ten seconds. A user describes an AI tag in one sentence, previews it,
 // answers three questions with Tag or Don't tag, and ends on the decisions that
 // now refine the tag. No prompt is written. Simplified from the prompt-iteration

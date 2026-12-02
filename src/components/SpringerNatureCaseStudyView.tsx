@@ -31,7 +31,7 @@ export function SpringerNatureCaseStudyView({
 
         <header className="space-y-3">
           <SpringerNatureSkill href={href} />
-          <h1 className="text-3xl font-semibold leading-tight">{study.title}</h1>
+          <h1 className="text-page-title-sm sm:text-page-title">{study.title}</h1>
           <p className="text-base leading-7 text-foreground">{study.summary}</p>
           <p className="text-xs text-muted-foreground">Springer Nature · {study.year}</p>
           <p className="text-sm leading-6 text-foreground">
