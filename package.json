@@ -1,0 +1,39 @@
+{
+  "name": "lu-x-perience",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "predev": "npm run tokens",
+    "dev": "next dev",
+    "prebuild": "npm run tokens && npm run check:tokens",
+    "build": "next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll && echo 'Build complete! Ready for GitHub Pages deployment.'",
+    "preview:pages": "node scripts/preview-pages.mjs && npx --yes serve .preview-pages -l 3000",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.515.0",
+    "motion": "^12.42.2",
+    "next": "^15.1.4",
+    "react": "^19.0.0",
+    "react-aria-components": "^1.13.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9",
+    "eslint-config-next": "15.1.4",
+    "postcss": "^8.5.3",
+    "puppeteer": "^24.42.0",
+    "tailwindcss": "^4.0.11",
+    "typescript": "^5"
+  }
+}
