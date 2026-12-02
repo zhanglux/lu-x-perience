@@ -28,6 +28,8 @@ export interface CaseStudy {
     /** A labelled statement shown before the bullets, such as the hypothesis. */
     lead?: { label: string; text: string };
     points: string[];
+    /** Lessons, shown as the numbered lesson list in place of bullets. */
+    lessons?: { title: string; text?: string }[];
     /** Labelled findings or results, shown after the bullets. */
     findings?: { label: string; text: string }[];
     /** An image for this phase; imageName is a file in public/field-notes, without extension. */
@@ -486,10 +488,17 @@ export const angles: Angle[] = [
         },
         {
           title: 'What I learnt',
-          points: [
-            'Working from home doesn’t stop team collaboration, as long as the online tools are right.',
-            'Start from the problem, not the solution.',
-            'Create a shared sense of investment without making things overly democratic: dot voting helped prioritise, while design and product still made the call.',
+          points: [],
+          lessons: [
+            {
+              title: 'Working from home doesn’t stop team collaboration.',
+              text: 'As long as the online tools are right.',
+            },
+            { title: 'Start from the problem, not the solution.' },
+            {
+              title: 'Create a shared sense of investment without making things overly democratic.',
+              text: 'Dot voting helped prioritise, while design and product still made the call.',
+            },
           ],
         },
       ],

@@ -1,3 +1,5 @@
+import { StatRow } from './StatRow';
+import { LessonList } from './LessonList';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { AbTestTable } from './AbTestTable';
 import {
@@ -41,16 +43,7 @@ export function SpringerNatureCaseStudyView({
 
         <article className="space-y-6">
           {study.stats && (
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-2 sm:grid-cols-4">
-              {study.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse justify-end border-t-2 border-foreground pt-3">
-                  <dt className="mt-1 text-xs leading-5 text-muted-foreground">{stat.label}</dt>
-                  <dd className="text-2xl font-semibold leading-none text-primary-strong">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <StatRow stats={study.stats} />
           )}
 
           {study.outputs && (
@@ -127,11 +120,14 @@ export function SpringerNatureCaseStudyView({
                   {phase.lead.text}
                 </p>
               )}
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-foreground">
-                {phase.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              {phase.points.length > 0 && (
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-foreground">
+                  {phase.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {phase.lessons && <LessonList className="mt-4" lessons={phase.lessons} />}
               {phase.findings && (
                 <dl className="mt-4 space-y-2">
                   {phase.findings.map((finding) => (

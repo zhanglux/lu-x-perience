@@ -1,3 +1,4 @@
+import { LessonList } from './LessonList';
 import type { ReactNode } from 'react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { JourneyMapChart } from './JourneyMapChart';
@@ -588,14 +589,7 @@ export function ManuscriptTrackingAuthorView({
 
         <Section number="13" eyebrow="Continued improvements" title="What we’d improve next">
           <Body>There were still plenty of areas to improve.</Body>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {improvements.map((item) => (
-              <li key={item.title} className="rounded-control border border-border bg-muted/30 p-5">
-                <p className="text-sm font-medium text-foreground">{item.title}</p>
-                <p className="mt-1 text-sm leading-6 text-foreground">{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          <LessonList lessons={improvements.map((item) => ({ title: item.title, text: item.body }))} />
         </Section>
 
         <section className="rounded-card border border-primary/30 bg-primary/5 p-6">

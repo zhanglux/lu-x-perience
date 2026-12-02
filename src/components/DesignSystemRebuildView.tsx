@@ -1,3 +1,4 @@
+import { StatRow } from './StatRow';
 import { Fragment, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Bird, Egg, ExternalLink, Feather, Origami, Sunrise } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
@@ -318,14 +319,7 @@ export function DesignSystemRebuildView({
               </div>
             ))}
           </div>
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse justify-end rounded-card border border-border bg-white/60 p-4">
-                <dt className="mt-1 text-xs leading-5 text-muted-foreground">{f.label}</dt>
-                <dd className="text-3xl font-semibold text-foreground">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <StatRow stats={facts} />
 
           <Sheet label="Built from the system" meta="Try it">
             <QuickDemo moreHref="#twigs" />
