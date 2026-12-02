@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": "next build",
+  "buildCommand": "NEXT_PUBLIC_BASE_PATH= next build",
   "outputDirectory": "out",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "cleanUrls": true
 }
