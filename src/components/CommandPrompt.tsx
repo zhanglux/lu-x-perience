@@ -57,7 +57,7 @@ function ShortcutButton({
         onFocus={() => iconRef.current?.startAnimation()}
         onBlur={() => iconRef.current?.stopAnimation()}
         aria-label={label}
-        className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-control border border-line-strong bg-background px-2.5 py-1.5 text-xs font-medium sm:px-3 sm:py-2 sm:text-sm text-foreground outline-none transition-colors duration-150 data-hovered:border-primary data-hovered:bg-primary data-hovered:text-on-primary data-pressed:translate-y-px data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary"
+        className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-control border border-line-strong bg-background px-2.5 py-1.5 text-xs font-medium sm:px-3 sm:py-2 sm:text-sm text-foreground outline-none transition-colors duration-150 data-hovered:border-tint data-hovered:bg-tint data-pressed:translate-y-px data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary"
       >
         <Icon ref={iconRef} size={16} className="shrink-0" />
         <span className="capitalize">{cmd}</span>

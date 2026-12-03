@@ -27,7 +27,7 @@ export function SpringerNatureCaseStudyView({
   const href = `/${study.slug}`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <main className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6">
         <SpringerNatureBreadcrumb siteBasePath={siteBasePath} href={href} title={study.title} />
 
@@ -102,7 +102,7 @@ export function SpringerNatureCaseStudyView({
           )}
 
           {study.phases?.map((phase) => (
-            <div key={phase.title} className="rounded-control bg-muted/30 p-3 sm:p-5">
+            <div key={phase.title} className="rounded-card border border-line-subtle bg-card p-3 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="text-base font-semibold text-foreground">{phase.title}</h2>
                 {phase.when && (
@@ -189,7 +189,7 @@ export function SpringerNatureCaseStudyView({
                     href={`${siteBasePath}${images[phase.figure.imageName]}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block cursor-zoom-in overflow-hidden rounded-control bg-background p-3 transition-opacity sm:p-4 data-hovered:opacity-90 outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
+                    className="block cursor-zoom-in overflow-hidden rounded-control bg-background p-3 transition-opacity sm:p-4 data-hovered:opacity-90 outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
                   >
                     <img
                       src={`${siteBasePath}${images[phase.figure.imageName]}`}
@@ -236,6 +236,6 @@ export function SpringerNatureCaseStudyView({
 
         <SpringerNatureProjectNav siteBasePath={siteBasePath} href={href} />
       </div>
-    </div>
+    </main>
   );
 }

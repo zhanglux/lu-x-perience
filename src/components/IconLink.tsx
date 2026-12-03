@@ -27,7 +27,7 @@ interface IconLinkProps {
 
 const VARIANTS = {
   primary: 'bg-foreground text-background data-hovered:opacity-85',
-  secondary: 'border border-line-strong text-foreground data-hovered:bg-muted',
+  secondary: 'border border-line-strong text-foreground data-hovered:border-tint data-hovered:bg-tint',
 };
 
 /**

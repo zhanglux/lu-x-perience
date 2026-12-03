@@ -40,7 +40,7 @@ export function KeyScreensCarousel({ siteBasePath }: { siteBasePath: string }) {
   return (
     <div className="mt-4 select-none">
       {/* Image frame */}
-      <div className="relative overflow-hidden rounded-control border border-border bg-muted/20">
+      <div className="relative overflow-hidden rounded-control border border-border">
         <img
           key={current.src}
           src={current.src}
@@ -79,19 +79,26 @@ export function KeyScreensCarousel({ siteBasePath }: { siteBasePath: string }) {
       </div>
 
       {/* Dot indicators */}
-      <div className="mt-3 flex items-center gap-2">
+      {/* Each dot sits in a 24px button so it is easy to hit; the dot itself stays small.
+          The current one is wider and slate; the others are grey at 3.3:1. */}
+      <div className="mt-2 flex items-center">
         {screens.map((s, i) => (
           <Button
             key={s.title}
             onPress={() => setIndex(i)}
             aria-label={`Go to ${s.title}`}
             aria-current={i === index ? 'true' : undefined}
-            className={`h-1.5 rounded-full outline-none transition-all data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary ${
-              i === index
-                ? 'w-6 bg-primary'
-                : 'w-1.5 bg-muted-foreground/30 data-hovered:bg-muted-foreground/60'
-            }`}
-          />
+            className="group/dot flex h-6 min-w-6 items-center justify-center rounded-full px-1 outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-primary"
+          >
+            <span
+              aria-hidden="true"
+              className={`block h-1.5 rounded-full transition-all ${
+                i === index
+                  ? 'w-6 bg-primary'
+                  : 'w-1.5 bg-muted-foreground/70 group-data-hovered/dot:bg-foreground'
+              }`}
+            />
+          </Button>
         ))}
       </div>
     </div>

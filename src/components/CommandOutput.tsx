@@ -28,7 +28,7 @@ export function CommandOutput({ command, children, onClose }: CommandOutputProps
             </Button>
           )}
         </div>
-        <div className="pl-4 border-l-2 border-primary/30">{children}</div>
+        <div className="pl-4 border-l-2 border-output-rule">{children}</div>
       </div>
     </div>
   );

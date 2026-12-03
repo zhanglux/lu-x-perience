@@ -16,6 +16,12 @@ body {
    buttons, code and uppercase labels. In the base layer so font-body / font-mono
    utilities can still override it. */
 @layer base {
+  /* Selected text: the blush wash with plum ink. */
+  ::selection {
+    background: var(--pink-soft);
+    color: var(--primary-strong);
+  }
+
   h1, h2, h3, h4, h5, h6,
   nav, button, code, pre, kbd, samp,
   .uppercase {

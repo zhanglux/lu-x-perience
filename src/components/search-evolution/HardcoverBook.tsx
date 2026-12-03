@@ -15,9 +15,13 @@ import type { CSSProperties, ReactNode } from 'react';
 export const BOOK_TITLE = 'Redesigning search';
 export const BOOK_SUBTITLE = 'From hand-written Boolean queries to plain questions, over five years';
 
-const CLOTH = '#2C2416';
-const FOIL = '#F3E9DC';
-const ACCENT = '#CC785C';
+// Dusty pink cloth (the pink token), printed in ink. Fixed values, so the book
+// looks the same in both themes. Ink on the pink is 5.0:1 at full strength; it
+// is never faded, because at 70–80% it drops to 3.2–3.8:1.
+const CLOTH = '#BE70A5';
+const FOIL = '#1B1A21';
+// Plum keyword pills: 3.0:1 on the pink, enough for decoration.
+const ACCENT = '#6E1173';
 
 export const HARDCOVER_CSS = `
   /* Woven cloth: two faint line patterns crossed over the cover colour. */
@@ -28,8 +32,8 @@ export const HARDCOVER_CSS = `
       repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0 1px, transparent 1px 3px);
   }
   /* Edges of the page block: thin lines running along the pages. */
-  .hc-pages-x { background: repeating-linear-gradient(to right, #F1E9DC 0 1px, #DCD0BD 1px 2px); }
-  .hc-pages-y { background: repeating-linear-gradient(to bottom, #F1E9DC 0 1px, #DCD0BD 1px 2px); }
+  .hc-pages-x { background: repeating-linear-gradient(to right, #F4F3F6 0 1px, #D6D4DE 1px 2px); }
+  .hc-pages-y { background: repeating-linear-gradient(to bottom, #F4F3F6 0 1px, #D6D4DE 1px 2px); }
 
   .hc-scene { perspective: 1500px; position: relative; display: flex; align-items: center; justify-content: center; }
   .hc-float { animation: hcFloat 7s ease-in-out infinite; transform-style: preserve-3d; }
@@ -70,7 +74,7 @@ export const HARDCOVER_CSS = `
   .hc-shadow {
     position: absolute; left: 50%; bottom: 4%; width: calc(var(--u) * 26); height: calc(var(--u) * 3.4);
     transform: translateX(-38%);
-    background: radial-gradient(closest-side, rgba(44, 36, 22, 0.38), transparent);
+    background: radial-gradient(closest-side, rgba(44, 38, 84, 0.38), transparent);
     filter: blur(6px);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -104,14 +108,20 @@ function QueryMotif() {
   );
 }
 
-/** The front cover. `heading` renders the title as the page's h1. */
+/**
+ * The front cover. `heading` renders the title as the page's h1. `minimal` keeps
+ * only the motif and the title, for small covers: the other lines would come out
+ * 3–8px tall, too small to draw sharply, and the page beside them says the same.
+ */
 export function CoverArt({
   heading,
+  minimal,
   action,
   className = '',
   style,
 }: {
   heading?: boolean;
+  minimal?: boolean;
   action?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -131,8 +141,8 @@ export function CoverArt({
         }}
         aria-hidden="true"
       />
-      <p /* off-system: cover type is sized in em so it scales with the book */ className="text-[0.62em] uppercase tracking-[0.2em] opacity-70">
-        Signal AI · 2021 – present
+      <p /* off-system: cover type is sized in em so it scales with the book */ className="text-[0.62em] uppercase tracking-[0.2em]">
+        {!minimal && 'Signal AI · 2021 – present'}
       </p>
       <div>
         <QueryMotif />
@@ -141,12 +151,14 @@ export function CoverArt({
           <br />
           search
         </Title>
-        <p /* off-system: cover type is sized in em */ className="mt-[0.9em] max-w-[19em] text-[0.9em] leading-snug opacity-80">
-          {BOOK_SUBTITLE}
-        </p>
+        {!minimal && (
+          <p /* off-system: cover type is sized in em */ className="mt-[0.9em] max-w-[19em] text-[0.9em] leading-snug">
+            {BOOK_SUBTITLE}
+          </p>
+        )}
       </div>
       <div className="flex items-end justify-between gap-[1em]">
-        <p /* off-system: cover type is sized in em */ className="text-[0.8em] leading-snug opacity-80">Lu Zhang</p>
+        <p /* off-system: cover type is sized in em */ className="text-[0.8em] leading-snug">{!minimal && 'Lu Zhang'}</p>
         {action}
       </div>
     </div>
@@ -249,7 +261,7 @@ export function HardcoverBook({ unit, className = '' }: { unit?: number; classNa
             <SpineArt />
           </div>
           <div className="hc-face hc-front">
-            <CoverArt />
+            <CoverArt minimal />
           </div>
         </div>
       </div>

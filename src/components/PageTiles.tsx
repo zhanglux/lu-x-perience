@@ -19,6 +19,19 @@ const WAVE_BAND = 90;
 const REST_DENSITY = 0.035;
 const REST_MIN = 0.1;
 const REST_MAX = 0.28;
+/** Share of tiles drawn in the pink accent instead of the blue one. */
+const PINK_SHARE = 0.3;
+
+/** A colour token from :root as "r, g, b", so the canvas follows tokens.json and the theme. */
+function tokenRgb(name: string, fallback: string): string {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) {
+    return fallback;
+  }
+  const n = parseInt(m[1], 16);
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+}
 
 /** A stable 0–1 value per cell, so the resting pattern survives a resize. */
 function hash(col: number, row: number, salt: number): number {
@@ -65,6 +78,10 @@ export function PageTiles({ play = false }: { play?: boolean }) {
     let levels = new Float32Array(0);
     let rest = new Float32Array(0);
     let dim = new Float32Array(0);
+    let pink = new Uint8Array(0);
+    // off-system: fallbacks only, used if the tokens can't be read; the canvas needs plain rgb numbers.
+    let blueRgb = '74, 89, 133';
+    let pinkRgb = '190, 112, 165';
     let raf = 0;
     let last = 0;
     // The wave: where it started, how far its front has travelled, and how far it has to go.
@@ -87,10 +104,14 @@ export function PageTiles({ play = false }: { play?: boolean }) {
       levels = new Float32Array(cols * rows);
       rest = new Float32Array(cols * rows);
       dim = new Float32Array(cols * rows).fill(1);
+      pink = new Uint8Array(cols * rows);
+      blueRgb = tokenRgb('--primary', blueRgb);
+      pinkRgb = tokenRgb('--pink', pinkRgb);
 
       for (let r = 0; r < rows; r += 1) {
         for (let c = 0; c < cols; c += 1) {
           const i = r * cols + c;
+          pink[i] = hash(c, r, 3) < PINK_SHARE ? 1 : 0;
           if (hash(c, r, 1) < REST_DENSITY) {
             rest[i] = REST_MIN + hash(c, r, 2) * (REST_MAX - REST_MIN);
           }
@@ -176,7 +197,7 @@ export function PageTiles({ play = false }: { play?: boolean }) {
           if (level <= 0) {
             continue;
           }
-          ctx.fillStyle = `rgba(204, 120, 92, ${level * MAX_ALPHA * dim[i]})`;
+          ctx.fillStyle = `rgba(${pink[i] ? pinkRgb : blueRgb}, ${level * MAX_ALPHA * dim[i]})`;
           ctx.fillRect(
             Math.round((hostRect.left + c * CELL + gap) * dpr),
             Math.round((hostRect.top + r * CELL + gap) * dpr),

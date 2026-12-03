@@ -762,6 +762,7 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
         <aside className="w-14 shrink-0 border-r border-white/10 bg-[#070b12] py-6 flex flex-col items-center gap-6">
           <div className="size-9 rounded-lg bg-orange-400/85" />
           <Button
+            aria-label="Projects"
             className={`p-2.5 rounded-lg ${
               step === 'projects'
                 ? 'bg-[#00BBFF]/25 text-white border border-[#00BBFF]/35 shadow-sm shadow-black/20'
@@ -772,22 +773,23 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
             <Home className="size-[18px]" />
           </Button>
           <Button
+            aria-label="Documents"
             className={`p-2.5 rounded-lg ${step !== 'projects' ? 'bg-white/12 text-slate-300 border border-white/10' : 'text-slate-400 data-hovered:bg-white/5 border border-transparent'}`}
           >
             <FileText className="size-[18px]" />
           </Button>
-          <Button className="p-2.5 rounded-lg text-slate-400 data-hovered:bg-white/5">
+          <Button aria-label="Workspaces" className="p-2.5 rounded-lg text-slate-400 data-hovered:bg-white/5">
             <LayoutGrid className="size-[18px]" />
           </Button>
           <div className="flex-1" />
           <div className="flex flex-col gap-3 pb-4">
-            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg">
+            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg" aria-label="Notifications">
               <Bell className="size-[18px]" />
             </Button>
-            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg">
+            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg" aria-label="History">
               <History className="size-[18px]" />
             </Button>
-            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg">
+            <Button className="p-2 text-slate-500 data-hovered:text-slate-300 data-hovered:bg-white/5 rounded-lg" aria-label="Help">
               <HelpCircle className="size-[18px]" />
             </Button>
           </div>

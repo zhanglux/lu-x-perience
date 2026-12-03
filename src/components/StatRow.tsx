@@ -1,5 +1,5 @@
 // A row of headline numbers in a case study: an ink rule on top, the figure in
-// terracotta, then what it counts. Every case study's stats use this, so they all
+// plum accent, then what it counts. Every case study's stats use this, so they all
 // look the same. Two to a row on phones; one row of up to four from 640px.
 
 export interface Stat {

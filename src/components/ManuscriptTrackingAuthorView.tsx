@@ -197,7 +197,7 @@ export function ManuscriptTrackingAuthorView({
   const img = (name: string) => `${siteBasePath}/ms-tracking/${name}`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <main className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-10 px-6 py-12">
         <SpringerNatureBreadcrumb
           siteBasePath={siteBasePath}
@@ -225,7 +225,7 @@ export function ManuscriptTrackingAuthorView({
           </p>
           <p className="text-sm text-muted-foreground">Springer Nature · May – June 2020</p>
 
-          <figure className="overflow-hidden rounded-control border border-border bg-muted/20">
+          <figure className="overflow-hidden rounded-control border border-border bg-surface">
             <img
               src={img('submissions-manager.webp')}
               alt="The Submissions Manager author dashboard: manuscripts in progress with their current status and next action, a mobile view of the same list, and close-ups of the status tabs and requests for amendments, payment details and licence."
@@ -236,7 +236,7 @@ export function ManuscriptTrackingAuthorView({
 
           <div className="grid gap-3 sm:grid-cols-3">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-control border border-border bg-muted/30 p-4">
+              <div key={s.label} className="rounded-card border border-line-subtle bg-card p-4">
                 <p className="text-xl font-semibold text-foreground">{s.value}</p>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">{s.label}</p>
               </div>
@@ -287,7 +287,7 @@ export function ManuscriptTrackingAuthorView({
                 </p>
                 <footer className="mt-2 text-xs text-muted-foreground">Author feedback</footer>
               </blockquote>
-              <blockquote className="rounded-control border border-border bg-muted/30 p-5">
+              <blockquote className="rounded-card border border-line-subtle bg-card p-5">
                 <p className="text-sm leading-6 text-foreground">
                   An author asked on Twitter how to get status updates on a paper submitted in
                   December. Several status enquiries had gone unanswered, and the new system
@@ -414,7 +414,7 @@ export function ManuscriptTrackingAuthorView({
         <Section number="07" eyebrow="What we learnt" title="Under pressure, and in the dark">
           <div className="grid gap-3 md:grid-cols-3">
             {learnings.map((l) => (
-              <div key={l.topic} className="rounded-control border border-border bg-muted/30 p-5">
+              <div key={l.topic} className="rounded-card border border-line-subtle bg-card p-5">
                 <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-muted-foreground">{l.topic}</p>
                 <p className="mt-3 text-lg leading-7 text-foreground">&ldquo;{l.quote}&rdquo;</p>
               </div>
@@ -580,7 +580,7 @@ export function ManuscriptTrackingAuthorView({
           <Body>
             We also mapped the author experience again after the first release. Four of the five
             stages moved up, and none moved down.{' '}
-            <Link href="#journey-map-compare" className="text-primary-strong underline-offset-4 data-hovered:underline">
+            <Link href="#journey-map-compare" className="text-primary-strong underline decoration-primary decoration-2 underline-offset-4 data-hovered:decoration-primary-strong">
               Compare before and after in the journey map
             </Link>
             .
@@ -602,6 +602,6 @@ export function ManuscriptTrackingAuthorView({
 
         <SpringerNatureProjectNav siteBasePath={siteBasePath} href={pageHref} />
       </div>
-    </div>
+    </main>
   );
 }

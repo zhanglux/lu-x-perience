@@ -88,7 +88,7 @@ export function AbTestTable({
                       href={`${siteBasePath}${images[image.imageName]}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-24 cursor-zoom-in items-center-safe overflow-hidden rounded-chip border border-border bg-white transition-opacity data-hovered:opacity-90 outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring sm:h-36"
+                      className="flex h-24 cursor-zoom-in items-center-safe overflow-hidden rounded-chip border border-border bg-white transition-opacity data-hovered:opacity-90 outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary sm:h-36"
                     >
                       <img
                         src={`${siteBasePath}${images[image.imageName]}`}

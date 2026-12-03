@@ -62,7 +62,7 @@ export function DemoFrame({
         {action ?? (hint && <span className="text-muted-foreground">{hint}</span>)}
       </div>
       <div className="p-4">{children}</div>
-      <figcaption className="border-t border-foreground/10 px-4 py-2 text-[11px] text-muted-foreground">
+      <figcaption className="border-t border-line-subtle px-4 py-2 text-[11px] text-muted-foreground">
         Simplified recreation with example data
       </figcaption>
     </figure>
@@ -180,7 +180,7 @@ export function Shot({
         ref={trigger}
         onPress={() => setOpen(true)}
         aria-label={`Enlarge image: ${alt}`}
-        className={`block w-full cursor-zoom-in overflow-hidden rounded-lg border border-foreground/10 transition-shadow data-hovered:shadow-md ${
+        className={`block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line-subtle transition-shadow data-hovered:shadow-md ${
           dark ? 'bg-[#1b1b1b]' : 'bg-white'
         }`}
       >
@@ -245,7 +245,7 @@ export function RoleAndCost() {
             <div
               key={t.what}
               className={`rounded-lg border p-4 ${
-                t.me ? 'border-primary-strong bg-primary/10' : 'border-foreground/10'
+                t.me ? 'border-primary-strong bg-primary/10' : 'border-line-subtle'
               }`}
             >
               <p className="text-2xl font-semibold leading-none text-foreground">{t.who}</p>
@@ -254,7 +254,7 @@ export function RoleAndCost() {
           ))}
         </div>
       </div>
-      <div className="rounded-lg border border-foreground/10 p-6">
+      <div className="rounded-lg border border-line-subtle p-6">
         <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
           What it cost the business
         </p>
@@ -267,7 +267,7 @@ export function RoleAndCost() {
         <p className="mt-2 text-xs leading-[1.7] text-muted-foreground">
           They log into customer accounts to do tasks for them, and much of that time went on building searches.
         </p>
-        <p className="mt-3 border-t border-foreground/10 pt-3 text-[13.5px] leading-[1.8] text-foreground/90">
+        <p className="mt-3 border-t border-line-subtle pt-3 text-[13.5px] leading-[1.8] text-foreground/90">
           Search wasn’t only hard to use. It was costing us staff time and stopping customers from doing things for themselves.
         </p>
       </div>
@@ -326,7 +326,7 @@ export function SuggestDemo() {
                 <li key={s}>
                   <Button
                     onPress={() => setPicked((p) => [...p, s])}
-                    className="flex w-full items-center justify-between rounded-md border border-foreground/10 px-3 py-2 text-left text-sm text-foreground transition-colors data-hovered:border-[#6446FF] data-hovered:bg-[#6446FF0D]"
+                    className="flex w-full items-center justify-between rounded-md border border-line-subtle px-3 py-2 text-left text-sm text-foreground transition-colors data-hovered:border-[#6446FF] data-hovered:bg-[#6446FF0D]"
                   >
                     <span>{s}</span>
                     <span className="text-xs" style={{ color: ACCENT }}>
@@ -363,7 +363,7 @@ export function SuggestDemo() {
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-3 border-t border-foreground/10 py-2.5 first:border-t-0">
+    <div className="flex items-start gap-3 border-t border-line-subtle py-2.5 first:border-t-0">
       <span className="w-24 shrink-0 pt-1 text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </span>
@@ -620,7 +620,7 @@ export function QuestionDemo() {
           What the product asked for
         </p>
         <p
-          className={`break-words rounded-lg border border-foreground/10 p-4 text-xs leading-6 line-through transition-[color,text-decoration-color,opacity] duration-700 ${
+          className={`break-words rounded-lg border border-line-subtle p-4 text-xs leading-6 line-through transition-[color,text-decoration-color,opacity] duration-700 ${
             struck
               ? 'text-muted-foreground decoration-foreground/30'
               : 'text-foreground decoration-transparent'
@@ -669,7 +669,7 @@ export function AskTopicsDemo() {
       hint={step === 'ask' ? 'Send the question' : step === 'suggest' ? 'Add them in one click' : undefined}
     >
       {/* The search being edited: only its terms, so the change is easy to see. */}
-      <div className="rounded-lg border border-foreground/10 p-3">
+      <div className="rounded-lg border border-line-subtle p-3">
         <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">Your search</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {['Microsoft', 'Alphabet Inc.', 'Amazon'].map((c) => (
@@ -783,7 +783,7 @@ const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`
  */
 export function CustomLogicChart({ mark }: { mark?: 'Nov' }) {
   return (
-    <figure className="rounded-lg border border-foreground/10 bg-white/60 p-4 sm:p-5">
+    <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
       <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
         Custom Logic searches created per month, 2026
       </p>
@@ -811,7 +811,7 @@ export function CustomLogicChart({ mark }: { mark?: 'Nov' }) {
         })}
       </div>
       <div
-        className="mt-1.5 flex gap-1 border-t border-foreground/15 pt-1.5 sm:gap-1.5"
+        className="mt-1.5 flex gap-1 border-t border-border pt-1.5 sm:gap-1.5"
         aria-hidden="true"
       >
         {CUSTOM_LOGIC_MONTHS.map((m) => (
@@ -860,7 +860,7 @@ export function CustomLogicImpact() {
           ['24.9k', 'Custom Logic searches created since launch'],
           ['21.6%', 'of all new searches in November, up from 0.5% in February'],
         ].map(([value, label]) => (
-          <div key={value} className="rounded-lg border border-foreground/10 p-4">
+          <div key={value} className="rounded-lg border border-line-subtle p-4">
             <p className="text-4xl font-semibold leading-none tracking-tight text-primary-strong">
               {value}
             </p>
@@ -904,7 +904,7 @@ const BUILD_STEPS = [
  */
 export function AgentBuildFigure() {
   return (
-    <figure className="rounded-lg border border-foreground/10 bg-white/60 p-4 sm:p-5">
+    <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
       <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
         How the AI agent sets up a client’s searches
       </p>
@@ -935,7 +935,7 @@ export function AgentBuildFigure() {
               </p>
               {s.pick && (
                 <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-lg border border-dashed border-foreground/20 p-3 opacity-70">
+                  <div /* the dashed border marks the old way; the text stays at full contrast */ className="rounded-lg border border-dashed border-foreground/20 p-3">
                     <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                       Before · 3 searches
                     </p>
@@ -944,7 +944,7 @@ export function AgentBuildFigure() {
                         (t) => (
                           <p
                             key={t}
-                            className="rounded border border-foreground/15 px-2 py-1 text-[11px] leading-4 text-muted-foreground"
+                            className="rounded border border-border px-2 py-1 text-[11px] leading-4 text-muted-foreground"
                           >
                             {t}
                           </p>
@@ -980,7 +980,7 @@ export function AgentBuildFigure() {
           </li>
         ))}
       </ol>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-foreground/10 pt-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line-subtle pt-3">
         <p className="text-sm text-muted-foreground">
           <span className="sr-only">October: </span>2,800 <span aria-hidden="true">in Oct</span>
         </p>
@@ -1459,7 +1459,7 @@ export function AskAiqUsage() {
   return (
     <dl className="grid gap-3 sm:grid-cols-3">
       {AIQ_USAGE.map((u) => (
-        <div key={u.value} className="flex flex-col-reverse justify-end rounded-lg border border-foreground/10 bg-white/60 p-4">
+        <div key={u.value} className="flex flex-col-reverse justify-end rounded-lg border border-line-subtle bg-white/60 p-4">
           <dt className="mt-2 text-xs leading-5 text-foreground/80">{u.label}</dt>
           <dd className="text-3xl font-semibold leading-none tracking-tight text-primary-strong">
             {u.value}
@@ -1481,7 +1481,7 @@ const AIQ_COMPLAINTS = [
 /** Why answers were rated “not good”: my coding of the written comments. */
 export function AskAiqComplaints() {
   return (
-    <figure className="rounded-lg border border-foreground/10 bg-white/60 p-4 sm:p-5">
+    <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
       <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
         Why answers were rated “not good”
       </p>
@@ -1505,7 +1505,7 @@ export function AskAiqComplaints() {
           </li>
         ))}
       </ul>
-      <figcaption className="mt-3 border-t border-foreground/10 pt-3 text-[12px] leading-5 text-muted-foreground">
+      <figcaption className="mt-3 border-t border-line-subtle pt-3 text-[12px] leading-5 text-muted-foreground">
         My own reading of about 95 written comments on “not good” ratings, November 2024 to November
         2026. A small, self-selected sample: about 450 ratings in roughly 100,000 messages, 53% of
         them “good”.

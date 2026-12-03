@@ -46,9 +46,9 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
     <section
       id={chapter.id}
       aria-labelledby={`${chapter.id}-h`}
-      className="flex scroll-mt-6 flex-col overflow-hidden rounded-card border border-line-subtle bg-background md:flex-row"
+      className="flex scroll-mt-6 flex-col overflow-hidden rounded-card border border-line-subtle bg-card md:flex-row"
     >
-      <div className="flex items-center bg-muted/40 md:w-1/2">
+      <div className="flex items-center md:w-1/2">
         <div className="relative aspect-[13/9] w-full">{DEMOS[chapter.id]('size-full')}</div>
       </div>
 
@@ -189,7 +189,7 @@ export function QuestionToSystemView({
           </Link>
           <Link
             href={`${siteBasePath}/the-search-evolution`}
-            className={`group flex max-w-xl items-center gap-4 rounded-card border border-line-subtle p-5 transition-colors data-hovered:border-line-hover ${focusRing}`}
+            className={`group flex max-w-xl items-center gap-4 rounded-card border border-line-subtle p-5 transition-colors data-hovered:border-line-strong ${focusRing}`}
           >
             <span>
               <span className="block font-mono text-xs uppercase tracking-eyebrow text-muted-foreground">

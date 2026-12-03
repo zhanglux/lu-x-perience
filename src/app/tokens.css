@@ -1,24 +1,25 @@
 /* GENERATED from design-tokens/tokens.json by scripts/build-tokens.mjs. Do not edit by hand. */
 
 :root {
-  --background: #faf8f5;
-  --surface: #fffefb;
-  --secondary: #f4ede5;
-  --muted: #e8ded3;
-  --foreground: #2c2416;
-  --muted-foreground: #6b5d52;
-  --primary: #cc785c;
-  --primary-strong: #a35436;
-  --primary-foreground: #faf8f5;
-  --on-primary: #1a1410;
-  --border: rgba(204, 120, 92, 0.15);
-  --line-subtle: rgba(44, 36, 22, 0.1);
-  --line: rgba(44, 36, 22, 0.15);
-  --line-strong: rgba(44, 36, 22, 0.2);
-  --line-hover: rgba(44, 36, 22, 0.25);
-  --dock: rgba(204, 120, 92, 0.2);
-  --output-rule: rgba(204, 120, 92, 0.3);
-  --tint: #f1d9c8;
+  --background: #fdfdfc;
+  --surface: #ffffff;
+  --card: rgba(190, 112, 165, 0.1);
+  --secondary: #f2f1f4;
+  --muted: #dcdae2;
+  --foreground: #1b1a21;
+  --muted-foreground: #5f5d69;
+  --primary: #4a5985;
+  --primary-strong: #6e1173;
+  --primary-foreground: #ffffff;
+  --border: rgba(27, 26, 33, 0.15);
+  --line-subtle: rgba(27, 26, 33, 0.1);
+  --line-strong: rgba(27, 26, 33, 0.25);
+  --dock: rgba(242, 241, 244, 0.72);
+  --output-rule: rgba(74, 89, 133, 0.3);
+  --tint: #b9b3d2;
+  --pink: #be70a5;
+  --pink-soft: #fddeff;
+  --pink-glow: rgba(190, 112, 165, 0.42);
   --white: #ffffff;
   --black: #000000;
   --space-1: 4px;
@@ -34,23 +35,24 @@
 }
 
 .dark {
-  --background: #1a1410;
-  --surface: #241c17;
-  --secondary: #3d342a;
-  --muted: #3d342a;
-  --foreground: #faf8f5;
-  --muted-foreground: #b8a798;
-  --primary: #e67e50;
-  --primary-strong: #e67e50;
-  --primary-foreground: #1a1410;
-  --border: rgba(230, 126, 80, 0.2);
-  --line-subtle: rgba(250, 248, 245, 0.1);
-  --line: rgba(250, 248, 245, 0.15);
-  --line-strong: rgba(250, 248, 245, 0.2);
-  --line-hover: rgba(250, 248, 245, 0.25);
-  --dock: rgba(230, 126, 80, 0.2);
-  --output-rule: rgba(230, 126, 80, 0.3);
-  --tint: #3d342a;
+  --background: #121117;
+  --surface: #1b1a21;
+  --secondary: #22212a;
+  --muted: #2e2c38;
+  --foreground: #f2f1f4;
+  --muted-foreground: #a19fab;
+  --primary: #9aa7d4;
+  --primary-strong: #f0b8f2;
+  --primary-foreground: #121117;
+  --border: rgba(242, 241, 244, 0.15);
+  --line-subtle: rgba(242, 241, 244, 0.1);
+  --line-strong: rgba(242, 241, 244, 0.25);
+  --dock: rgba(27, 26, 33, 0.72);
+  --output-rule: rgba(154, 167, 212, 0.3);
+  --tint: #2e2c38;
+  --pink: #d48fbd;
+  --pink-soft: #3d1a40;
+  --pink-glow: rgba(190, 112, 165, 0.2);
 }
 
 @theme static {
@@ -158,8 +160,8 @@
   --radius-panel: 16px;
   --radius-full: 9999px;
 
-  --shadow-card-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-panel: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 1px 1px rgba(44, 38, 84, 0.06), 0 6px 16px rgba(44, 38, 84, 0.1);
+  --shadow-panel: 0 1px 3px 0 rgba(44, 38, 84, 0.08), 0 1px 2px -1px rgba(44, 38, 84, 0.08);
 
   --tracking-tight: -0.02em;
   --tracking-normal: 0em;
@@ -174,6 +176,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-card: var(--card);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-foreground: var(--foreground);
@@ -181,15 +184,15 @@
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
-  --color-on-primary: var(--on-primary);
   --color-border: var(--border);
   --color-line-subtle: var(--line-subtle);
-  --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-line-hover: var(--line-hover);
   --color-dock: var(--dock);
   --color-output-rule: var(--output-rule);
   --color-tint: var(--tint);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-glow: var(--pink-glow);
   --color-white: var(--white);
   --color-black: var(--black);
 }

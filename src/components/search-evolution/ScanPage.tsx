@@ -48,18 +48,18 @@ function HeroShot({
   return (
     <figure
       className={`rounded-xl bg-white p-4 sm:p-5 ${
-        after ? 'border-2 border-primary-strong' : 'border border-foreground/15'
+        after ? 'border-2 border-primary-strong' : 'border border-border'
       }`}
     >
       <figcaption className="mb-3 flex items-baseline justify-between gap-4 text-xs">
         <span
           className={`font-semibold uppercase tracking-[0.14em] ${
-            after ? 'text-primary-strong' : 'text-[#6B5D52]'
+            after ? 'text-primary-strong' : 'text-muted-foreground'
           }`}
         >
           {label}
         </span>
-        <span className="text-[#6B5D52]">{by}</span>
+        <span className="text-muted-foreground">{by}</span>
       </figcaption>
       {children}
     </figure>
@@ -104,7 +104,7 @@ function BeforeAfter({
     'pointer-events-none absolute top-3 rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] transition-opacity';
   return (
     <figure>
-      <div className="relative aspect-[3/2] select-none overflow-hidden rounded-lg border border-foreground/10 bg-white">
+      <div className="relative aspect-[3/2] select-none overflow-hidden rounded-lg border border-line-subtle bg-white">
         <img
           src={after.src}
           alt={after.alt}
@@ -187,7 +187,7 @@ function StackedShots({
         }`}
         className={`group absolute cursor-pointer rounded-xl transition-[transform,filter,opacity] duration-300 ease-out data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary-strong motion-reduce:transition-none ${place} ${
           onTop
-            ? 'z-[2] drop-shadow-[0_10px_18px_rgba(44,36,22,0.22)]'
+            ? 'z-[2] drop-shadow-[0_10px_18px_rgba(44,38,84,0.22)]'
             : 'z-[1] scale-[0.97] opacity-80 saturate-[0.7] data-hovered:opacity-100 data-hovered:saturate-100'
         }`}
       >
@@ -266,7 +266,7 @@ function ShiftRow({
   children: ReactNode;
 }) {
   return (
-    <article className="border-t border-foreground/10 pt-8">
+    <article className="border-t border-line-subtle pt-8">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
       <div>
         <p className="flex items-baseline gap-3 text-xs text-muted-foreground">
@@ -655,7 +655,7 @@ export function ScanPage({
       {/* ── The way into the book ──────────────────────────────────────────── */}
       <section
         aria-labelledby="book-invite"
-        className="group/invite mt-20 grid items-center gap-x-10 gap-y-6 overflow-hidden rounded-2xl border border-foreground/10 bg-gradient-to-b from-secondary to-[#F1D9C8] px-6 py-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:px-10"
+        className="group/invite mt-20 grid items-center gap-x-10 gap-y-6 overflow-hidden rounded-2xl border border-line-subtle bg-gradient-to-b from-secondary to-tint px-6 py-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:px-10"
       >
         <div className="mx-auto h-52 w-44 transition-transform duration-500 ease-out group-hover/invite:-translate-y-1.5 group-hover/invite:rotate-[-2deg] motion-reduce:transition-none sm:mx-0">
           <HardcoverBook className="size-full [--u:5.5px]" />
@@ -686,7 +686,7 @@ export function ScanPage({
       </section>
 
       {/* ── The way out ────────────────────────────────────────────────────── */}
-      <footer className="mt-10 border-t border-foreground/10 pt-6">
+      <footer className="mt-10 border-t border-line-subtle pt-6">
         <a
           href={`${basePath}/`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"

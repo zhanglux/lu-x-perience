@@ -260,7 +260,7 @@ export function JourneyMapChart({
                 role="radio"
                 aria-checked={mode === m}
                 onClick={() => setMode(m)}
-                className={`rounded-chip px-3 py-1.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`rounded-chip px-3 py-1.5 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   mode === m
                     ? 'bg-foreground text-background'
                     : 'text-muted-foreground hover:text-foreground'
@@ -276,11 +276,16 @@ export function JourneyMapChart({
           {(['before', 'after'] as const).map((k) => (
             <span
               key={k}
-              className={`flex items-center gap-2 transition-opacity ${
-                (k === 'before' ? showBefore : showAfter) ? '' : 'opacity-40'
+              // A hidden series is struck through, not faded: faded text drops below AA.
+              className={`flex items-center gap-2 ${
+                (k === 'before' ? showBefore : showAfter) ? '' : 'line-through'
               }`}
             >
-              <svg width="22" height="4">
+              <svg
+                width="22"
+                height="4"
+                className={`transition-opacity ${(k === 'before' ? showBefore : showAfter) ? '' : 'opacity-40'}`}
+              >
                 <line
                   x1="0"
                   y1="2"
@@ -362,7 +367,7 @@ export function JourneyMapChart({
               onClick={() => setActive(i)}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`rounded-control border px-1 py-2 text-center font-body text-2xs leading-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-xs ${
+              className={`rounded-control border px-1 py-2 text-center font-body text-2xs leading-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-xs ${
                 i === active
                   ? 'border-primary text-primary-strong'
                   : 'border-transparent text-muted-foreground hover:text-foreground'

@@ -47,7 +47,7 @@ export function SignalAiInnovationWeekView({
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <main className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
         <nav className="text-sm text-muted-foreground flex items-center gap-2 flex-wrap">
           <a href={homeHref} className="hover:text-primary-strong transition-colors">
@@ -76,7 +76,7 @@ export function SignalAiInnovationWeekView({
             {subProjects.map((project, index) => (
               <div
                 key={project.name}
-                className="rounded-card border border-border bg-card/40 p-6 space-y-3"
+                className="rounded-card border border-border bg-card p-6 space-y-3"
               >
                 <h2 className="flex items-baseline gap-3 text-lg font-semibold text-foreground">
                   <span className="text-primary-strong">
@@ -98,7 +98,7 @@ export function SignalAiInnovationWeekView({
                 )}
                 <p className="text-base leading-7 text-foreground">{project.summary}</p>
                 {project.videoEmbedSrc ? (
-                  <div className="relative h-0 overflow-hidden rounded-control border border-border bg-muted/20 pb-[64.63195691202873%]">
+                  <div className="relative h-0 overflow-hidden rounded-control border border-border pb-[64.63195691202873%]">
                     <iframe
                       src={project.videoEmbedSrc}
                       title={`${project.name} walkthrough`}
@@ -112,7 +112,7 @@ export function SignalAiInnovationWeekView({
                     href={project.videoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative block overflow-hidden rounded-control border border-border bg-muted/20 transition-colors data-hovered:border-primary outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
+                    className="group relative block overflow-hidden rounded-control border border-border transition-colors data-hovered:border-primary outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
                   >
                     <img
                       src={project.image}
@@ -140,7 +140,7 @@ export function SignalAiInnovationWeekView({
                     <h3 className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
                       Feedback
                     </h3>
-                    <figure className="overflow-hidden rounded-control border border-border bg-muted/20">
+                    <figure className="overflow-hidden rounded-control border border-border">
                       <img
                         src={project.feedbackImage}
                         alt={`${project.name} — feedback`}
@@ -156,7 +156,7 @@ export function SignalAiInnovationWeekView({
                       <figure
                         key={src}
                         className={`overflow-hidden rounded-control border border-border ${
-                          src.includes('Slack.png') ? 'bg-white' : 'bg-muted/20'
+                          src.includes('Slack.png') ? 'bg-white' : ''
                         }`}
                       >
                         <img
@@ -174,7 +174,7 @@ export function SignalAiInnovationWeekView({
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary-strong transition-colors data-hovered:underline outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary-strong transition-colors data-hovered:underline outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
                   >
                     {project.linkLabel ?? 'View deck'} ↗
                   </Link>
@@ -187,12 +187,12 @@ export function SignalAiInnovationWeekView({
         <section className="pt-2 border-t border-border">
           <Link
             href={homeHref}
-            className="inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
+            className="inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
           >
             ← Back to portfolio
           </Link>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

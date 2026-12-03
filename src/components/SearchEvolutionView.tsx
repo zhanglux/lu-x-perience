@@ -491,7 +491,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
           <BridgeLead after>
             Because being able to see the structure didn’t make it flexible enough.
           </BridgeLead>
-          <div className="mt-8 border-t border-line pt-8">
+          <div className="mt-8 border-t border-border pt-8">
             <ChapterHead
               n="Chapter 4"
               title="Letting users group terms their own way"
@@ -611,7 +611,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
         <>
           <BridgeLead>Then, in November, the numbers nearly doubled in a single month.</BridgeLead>
           <BridgeQuestion>Who was building all these searches?</BridgeQuestion>
-          <div className="mt-8 border-t border-line pt-8">
+          <div className="mt-8 border-t border-border pt-8">
             <ChapterHead
               n="Chapter 5"
               title="A UI built for people, chosen by agents"
