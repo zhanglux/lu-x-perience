@@ -33,11 +33,11 @@ const SETTLE_MS = 450;
 /** Room around the portrait (as a fraction of its size) for tiles to move into. */
 const PAD = 0.14;
 
-/** Dark brown → terracotta → cream, matching the site palette. */
+/** Ink → slate → desk grey: the flat colour a tile shows while it is loose. */
 const RAMP: [number, number, number][] = [
-  [44, 36, 22],
-  [204, 120, 92],
-  [244, 237, 229],
+  [27, 26, 33],
+  [74, 89, 133],
+  [242, 241, 244],
 ];
 
 function rampColor(luminance: number): string {
@@ -97,6 +97,8 @@ export function TilePortrait({
     let pointer: { x: number; y: number } | null = null;
     let crop = { x: 0, y: 0, size: 0 };
     const img = new Image();
+    // The image letterboxed onto a transparent square, so nothing is cropped off.
+    const source = document.createElement('canvas');
 
     const layout = () => {
       const size = wrap.clientWidth;
@@ -115,13 +117,14 @@ export function TilePortrait({
     };
 
     const buildTiles = () => {
-      // Centre-crop the photo to a square, then read one averaged colour per tile.
-      const side = Math.min(img.naturalWidth, img.naturalHeight);
-      crop = {
-        x: (img.naturalWidth - side) / 2,
-        y: (img.naturalHeight - side) / 2,
-        size: side,
-      };
+      // Fit the image inside a transparent square, then read one averaged colour per tile.
+      const side = Math.max(img.naturalWidth, img.naturalHeight);
+      source.width = side;
+      source.height = side;
+      source
+        .getContext('2d')
+        ?.drawImage(img, (side - img.naturalWidth) / 2, (side - img.naturalHeight) / 2);
+      crop = { x: 0, y: 0, size: side };
       const sample = document.createElement('canvas');
       sample.width = grid;
       sample.height = grid;
@@ -129,8 +132,16 @@ export function TilePortrait({
       if (!sctx) {
         return;
       }
-      sctx.drawImage(img, crop.x, crop.y, side, side, 0, 0, grid, grid);
+      sctx.drawImage(source, 0, 0, side, side, 0, 0, grid, grid);
       const data = sctx.getImageData(0, 0, grid, grid).data;
+      // A cut-out image (a sticker) keeps its own outline; an opaque photo is cut to a circle.
+      let cutOut = false;
+      for (let k = 3; k < data.length; k += 4) {
+        if (data[k] < 250) {
+          cutOut = true;
+          break;
+        }
+      }
 
       const centre = (grid - 1) / 2;
       const radius = grid / 2;
@@ -138,10 +149,11 @@ export function TilePortrait({
       for (let row = 0; row < grid; row += 1) {
         for (let col = 0; col < grid; col += 1) {
           const dist = Math.hypot(col - centre, row - centre);
-          if (dist > radius) {
-            continue; // keep a round portrait with a stepped, pixel edge
-          }
           const k = (row * grid + col) * 4;
+          // A stepped, pixel edge: the circle for a photo, the outline for a cut-out.
+          if (cutOut ? data[k + 3] < 128 : dist > radius) {
+            continue;
+          }
           const lum = (0.2126 * data[k] + 0.7152 * data[k + 1] + 0.0722 * data[k + 2]) / 255;
           const angle = Math.random() * Math.PI * 2;
           const far = 0.25 + Math.random() * 0.5;
@@ -235,7 +247,7 @@ export function TilePortrait({
           // +1 device pixel overlap hides seams between photo tiles at rest.
           const overlap = tile.flat === 0 ? 1 : 0;
           ctx.drawImage(
-            img,
+            source,
             crop.x + tile.col * srcTile,
             crop.y + tile.row * srcTile,
             srcTile,
@@ -318,7 +330,7 @@ export function TilePortrait({
       <img
         src={src}
         alt={alt}
-        className={`size-full rounded-full object-cover ${reduced ? '' : 'invisible'}`}
+        className={`size-full object-contain ${reduced ? '' : 'invisible'}`}
       />
       {!reduced && (
         <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute" />

@@ -76,12 +76,20 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
           </nav>
         </div>
 
-        <TilePortrait
-          src={`${siteBasePath}/portrait.png`}
-          alt="Portrait of Lu Zhang"
-          className="size-28 md:size-44"
-          onAssembled={onPortraitAssembled}
-        />
+        <div className="relative shrink-0 self-start">
+          {/* A soft mauve glow behind the portrait (pink-glow fading out), as in the Signal AI prototypes. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-16 -z-10 md:-inset-24"
+            style={{ background: 'radial-gradient(closest-side, var(--pink-glow), transparent)' }}
+          />
+          <TilePortrait
+            src={`${siteBasePath}/portrait.webp`}
+            alt="Portrait of Lu Zhang"
+            className="size-28 md:size-44"
+            onAssembled={onPortraitAssembled}
+          />
+        </div>
       </div>
     </header>
   );

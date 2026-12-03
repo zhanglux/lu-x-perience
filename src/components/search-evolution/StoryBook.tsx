@@ -80,10 +80,10 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
      shadows (public/search-2.0/paper-tooth.webp) laid over the paper colour. It
      is an image, not a live SVG filter, so a turning page never re-renders it. */
   .book-paper {
-    /* Small grey and terracotta text is a step darker on paper, to keep AA contrast. */
-    --muted-foreground: #5E5147;
-    --primary-strong: #8C4429;
-    background-color: #FCFAF4;
+    /* Small grey and plum text is a step darker on paper, to keep AA contrast. */
+    --muted-foreground: #55535F;
+    --primary-strong: #6E1173;
+    background-color: #FDFDFC;
     background-image: url("${siteBasePath}/search-2.0/paper-tooth.webp");
     background-size: 300px 300px;
   }
@@ -94,19 +94,19 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   }
   .paper-l::after {
     background: linear-gradient(to right,
-      rgba(44, 40, 36, 0.05) 0%, rgba(44, 40, 36, 0) 22%,
-      rgba(44, 40, 36, 0.02) 70%, rgba(44, 40, 36, 0.09) 90%, rgba(44, 40, 36, 0.30) 100%);
+      rgba(27, 26, 33, 0.05) 0%, rgba(27, 26, 33, 0) 22%,
+      rgba(27, 26, 33, 0.02) 70%, rgba(27, 26, 33, 0.09) 90%, rgba(27, 26, 33, 0.30) 100%);
   }
   .paper-r::after {
     background: linear-gradient(to left,
-      rgba(44, 40, 36, 0.05) 0%, rgba(44, 40, 36, 0) 22%,
-      rgba(44, 40, 36, 0.02) 70%, rgba(44, 40, 36, 0.09) 90%, rgba(44, 40, 36, 0.30) 100%);
+      rgba(27, 26, 33, 0.05) 0%, rgba(27, 26, 33, 0) 22%,
+      rgba(27, 26, 33, 0.02) 70%, rgba(27, 26, 33, 0.09) 90%, rgba(27, 26, 33, 0.30) 100%);
   }
   /* Open book: the cover boards show past the pages, and the pages underneath
      show as a stack along the outer and bottom edges. */
   .book-board {
     position: absolute; inset: -13px -16px -15px; border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(44, 36, 22, 0.2), 0 34px 60px -24px rgba(44, 36, 22, 0.55);
+    box-shadow: 0 2px 4px rgba(44, 38, 84, 0.2), 0 34px 60px -24px rgba(44, 38, 84, 0.55);
     opacity: 1; transition: opacity 0.3s ease ${TURN_MS - 300}ms; pointer-events: none;
   }
   .book[data-closed='true'] .book-board { opacity: 0; transition: opacity 0.15s ease; }
@@ -114,15 +114,20 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   .book[data-closed='true'] .book-stack { opacity: 0; transition: opacity 0.15s ease; }
   .book-stack-l, .book-stack-r {
     top: 3px; bottom: -5px; width: 8px;
-    background: repeating-linear-gradient(to right, #EFE7D8 0 1px, #CFC3AE 1px 2px);
+    background: repeating-linear-gradient(to right, #F2F1F4 0 1px, #D2D0DA 1px 2px);
   }
   .book-stack-l { left: -8px; border-radius: 3px 0 0 3px; }
   .book-stack-r { right: -8px; border-radius: 0 3px 3px 0; }
   .book-stack-b {
     left: -6px; right: -6px; bottom: -6px; height: 6px; border-radius: 0 0 3px 3px;
-    background: repeating-linear-gradient(to bottom, #EFE7D8 0 1px, #CFC3AE 1px 2px);
+    background: repeating-linear-gradient(to bottom, #F2F1F4 0 1px, #D2D0DA 1px 2px);
   }
   .book-stage { perspective: 2600px; }
+  /* At rest with the book open, nothing is tilted, so the perspective goes. Under
+     it, sheets stacked 1px apart in depth come out a fraction larger than 1:1 and
+     the browser resamples their text, which blurs it on standard screens. It is
+     back the moment a page starts to turn. */
+  .book-stage[data-still='true'] { perspective: none; }
   /* The pages turn when clicked, so they show a hand; controls show a pointing hand. */
   .book { cursor: grab; }
   .book figure { cursor: default; }
@@ -133,14 +138,17 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
     flex: none;
     width: ${BOOK_W}px;
     height: ${BOOK_H}px;
-    transform: translateX(var(--book-shift, 0)) scale(calc(var(--book-scale, 1) * var(--book-zoom, 1)))
+    /* Fitted to the window with zoom, not scale(): zoom lays the text out at its
+       final size, so it stays sharp; a scaled layer is drawn large and shrunk. */
+    zoom: var(--book-scale, 1);
+    transform: translateX(var(--book-shift, 0)) scale(var(--book-zoom, 1))
       rotateX(var(--book-rx, 0deg)) rotateY(var(--book-ry, 0deg));
     transition: transform ${TURN_MS}ms cubic-bezier(0.3, 0.1, 0.2, 1);
     transform-style: preserve-3d;
   }
   /* Closed: the cover sits centred and the book is tilted to show its spine. */
   .book[data-closed='true'] {
-    --book-shift: calc(-25% * var(--book-scale, 1));
+    --book-shift: -25%;
     --book-rx: 15deg;
     --book-zoom: 0.86;
     --book-ry: 30deg;
@@ -164,7 +172,7 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   .book-hc-back {
     top: 0; bottom: 0; left: 50%; width: 50%; border-radius: 2px 10px 10px 2px;
     transform: translateZ(${-COVER_DEPTH}px);
-    box-shadow: 0 30px 50px -20px rgba(44, 36, 22, 0.45);
+    box-shadow: 0 30px 50px -20px rgba(44, 38, 84, 0.45);
   }
   /* A sheet: one leaf of the book, hinged on the spine. Its front is a
      right-hand page and its back is the left-hand page of the next spread. */
@@ -194,7 +202,7 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   .book-face {
     position: absolute; inset: 0; overflow: hidden;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    box-shadow: 0 1px 2px rgba(44, 36, 22, 0.10);
+    box-shadow: 0 1px 2px rgba(44, 38, 84, 0.10);
     /* Which face shows is switched outright at the half-way point, when the
        sheet is edge-on, rather than left to backface-visibility alone: Safari
        lets images ignore that and show through mirrored. */
@@ -209,7 +217,7 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   /* Simple version (Safari): the two pages of the current spread, flat, on a
      plain background. No stacked sheets, no 3D turn, no paper grain. */
   [data-simple='true'] .book-paper, .book-paper[data-simple='true'] { background-image: none; }
-  .book-flat-page { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; box-shadow: 0 1px 2px rgba(44, 36, 22, 0.10); }
+  .book-flat-page { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; box-shadow: 0 1px 2px rgba(44, 38, 84, 0.10); }
   .book-flat-left { left: 0; border-radius: 3px 0 0 3px; }
   .book-flat-right { left: 50%; border-radius: 0 3px 3px 0; }
   /* The fold: a page turn drawn with flat 2D scaling only, hinged on the spine.
@@ -222,7 +230,7 @@ export const BOOK_CSS = `${HARDCOVER_CSS}
   @keyframes bookFoldOut { from { transform: scaleX(1); } to { transform: scaleX(0); } }
   @keyframes bookFoldIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   /* The folding page darkens as it turns away from the light. */
-  .book-fold-shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #2C2416; opacity: 0; }
+  .book-fold-shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #1B1A21; opacity: 0; }
   .book-fold-out .book-fold-shade { animation: bookShadeIn ${FOLD_HALF_MS}ms ease-in ${FOLD_LEAD_MS}ms both; }
   .book-fold-in .book-fold-shade { animation: bookShadeOut ${FOLD_HALF_MS}ms ease-out ${FOLD_LEAD_MS + FOLD_HALF_MS}ms both; }
   @keyframes bookShadeIn { from { opacity: 0; } to { opacity: 0.32; } }
@@ -331,7 +339,7 @@ function ViewToggle({
     <div
       role="group"
       aria-label="How to read this case study"
-      className="flex items-center gap-0.5 rounded-full border border-line p-0.5"
+      className="flex items-center gap-0.5 rounded-full border border-border p-0.5"
     >
       {option(!onePage, 'Book', <SteamMug steaming={onePage} className="size-4" />, false)}
       {option(onePage, 'One page', <Rows3 className="size-3.5" aria-hidden="true" />, true)}
@@ -645,7 +653,7 @@ export function StoryBook({
       onPress={() => go(index + dir)}
       isDisabled={(dir < 0 ? index === 0 : index === count - 1) || !!turn}
       aria-label={dir < 0 ? 'Previous page' : 'Next page'}
-      className={`flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-primary-strong transition-colors data-hovered:border-foreground/40 data-disabled:cursor-default data-disabled:opacity-25 ${
+      className={`flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-border text-primary-strong transition-colors data-hovered:border-foreground/40 data-disabled:cursor-default data-disabled:opacity-25 ${
         tightW ? 'size-9' : 'size-11'
       }`}
     >
@@ -670,6 +678,7 @@ export function StoryBook({
       {topBar}
       <div
         className="book-stage flex items-center justify-center gap-4 px-4"
+        data-still={!closed && !turn}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -689,9 +698,8 @@ export function StoryBook({
           data-simple={simple}
           style={
             {
+              // Applied as zoom, which resizes the layout box too, so no margin fix-up.
               '--book-scale': scale,
-              // Scaling keeps the layout box at full size; pull the margins in to match.
-              margin: `${((scale - 1) * BOOK_H) / 2}px ${((scale - 1) * BOOK_W) / 2}px`,
             } as CSSProperties
           }
           // Clicking the paper turns the page: right page forward, left page back.

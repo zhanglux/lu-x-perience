@@ -381,7 +381,7 @@ export function DesignSystemRebuildView({
                 the look to us. Colour, spacing and typography were built from the brand guidelines,
                 and icons came from Lucide.
               </Prose>
-              <figure className="overflow-hidden rounded-control border border-border bg-muted/20">
+              <figure className="overflow-hidden rounded-control border border-border bg-surface">
                 <img
                   src={img('visual-language.png')}
                   alt="The new visual language: brand messaging, UI/Core and UI/Supporting colour palettes, a spacing scale and a set of Lucide icons."
@@ -411,7 +411,7 @@ export function DesignSystemRebuildView({
                 />
               </Sheet>
               <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
-                <figure className="overflow-hidden rounded-control border border-border bg-muted/20">
+                <figure className="overflow-hidden rounded-control border border-border bg-surface">
                   <img
                     src={img('new-look.png')}
                     alt="Two product screens rebuilt with the new components: a saved search with an article list, and an article view with summary, filters and labels."

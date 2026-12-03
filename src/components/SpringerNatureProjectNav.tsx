@@ -2,7 +2,7 @@ import { homeSectionPath, projectLinks } from './springerNature';
 import { Link } from './aria';
 
 const buttonClass =
-  'inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background';
+  'inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background';
 
 /** Breadcrumb from the portfolio to the current project page. */
 export function SpringerNatureBreadcrumb({

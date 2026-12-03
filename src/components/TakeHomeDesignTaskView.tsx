@@ -14,7 +14,7 @@ export function TakeHomeDesignTaskView({
   const prototypeHref = `${siteBasePath}/take-home-design-task/prototype`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <main className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
         <nav className="text-sm text-muted-foreground flex items-center gap-2 flex-wrap">
           <a href={homeHref} className="hover:text-primary-strong transition-colors">
@@ -46,7 +46,7 @@ export function TakeHomeDesignTaskView({
         </div>
       </header>
 
-      <section className="rounded-card border border-border bg-card/40 p-6">
+      <section className="rounded-card border border-border bg-card p-6">
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">01 · Brief</p>
         <h2 className="mt-3 text-xl font-semibold text-foreground">What we&apos;re designing</h2>
         <p className="mt-3 text-base leading-7 text-foreground">
@@ -83,7 +83,7 @@ export function TakeHomeDesignTaskView({
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="rounded-card border border-border bg-card/40 p-6">
+        <article className="rounded-card border border-border bg-card p-6">
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">02 · Problem</p>
           <h2 className="mt-3 text-xl font-semibold text-foreground">What lawyers actually need</h2>
           <p className="mt-3 text-base leading-7 text-foreground">
@@ -99,31 +99,31 @@ export function TakeHomeDesignTaskView({
           </p>
         </article>
 
-        <article className="rounded-card border border-border bg-card/40 p-6">
+        <article className="rounded-card border border-border bg-card p-6">
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             02b · Where time goes
           </p>
           <h2 className="mt-3 text-xl font-semibold text-foreground">Four pain points</h2>
           <div className="mt-3 space-y-2">
-            <div className="rounded-control border border-border bg-muted/30 p-2.5">
+            <div className="rounded-control border border-line-subtle bg-surface p-2.5">
               <h3 className="text-sm font-medium text-foreground">Lease abstraction</h3>
               <p className="mt-1 text-sm leading-6 text-foreground">
                 Non-standard amendments still require careful manual reading at scale.
               </p>
             </div>
-            <div className="rounded-control border border-border bg-muted/30 p-2.5">
+            <div className="rounded-control border border-line-subtle bg-surface p-2.5">
               <h3 className="text-sm font-medium text-foreground">Title and survey</h3>
               <p className="mt-1 text-sm leading-6 text-foreground">
                 Small wording differences can create major legal exposure.
               </p>
             </div>
-            <div className="rounded-control border border-border bg-muted/30 p-2.5">
+            <div className="rounded-control border border-line-subtle bg-surface p-2.5">
               <h3 className="text-sm font-medium text-foreground">Closing checklist</h3>
               <p className="mt-1 text-sm leading-6 text-foreground">
                 Teams track 100+ deliverables with high signature mismatch risk.
               </p>
             </div>
-            <div className="rounded-control border border-border bg-muted/30 p-2.5">
+            <div className="rounded-control border border-line-subtle bg-surface p-2.5">
               <h3 className="text-sm font-medium text-foreground">Cross-document consistency</h3>
               <p className="mt-1 text-sm leading-6 text-foreground">
                 Lease, estoppel, and title details can conflict across documents.
@@ -133,7 +133,7 @@ export function TakeHomeDesignTaskView({
         </article>
       </section>
 
-      <section className="rounded-card border border-border bg-card/40 p-6">
+      <section className="rounded-card border border-border bg-card p-6">
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           03 · Design principle
         </p>
@@ -144,19 +144,19 @@ export function TakeHomeDesignTaskView({
           for a new mental model is ignored, however strong the AI is underneath.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <div className="rounded-control border border-border bg-muted/30 p-4">
+          <div className="rounded-control border border-line-subtle bg-surface p-4">
             <h3 className="text-sm font-medium text-foreground">Structure first</h3>
             <p className="mt-2 text-sm text-foreground">
               Conversations map to transactions. Projects are the core unit of work.
             </p>
           </div>
-          <div className="rounded-control border border-border bg-muted/30 p-4">
+          <div className="rounded-control border border-line-subtle bg-surface p-4">
             <h3 className="text-sm font-medium text-foreground">Context persists</h3>
             <p className="mt-2 text-sm text-foreground">
               Documents, reports, and issues stay grouped so users do not chase context across tabs.
             </p>
           </div>
-          <div className="rounded-control border border-border bg-muted/30 p-4">
+          <div className="rounded-control border border-line-subtle bg-surface p-4">
             <h3 className="text-sm font-medium text-foreground">Actions, not prompts</h3>
             <p className="mt-2 text-sm text-foreground">
               Surface the next useful move; avoid forcing users to start from blank input.
@@ -165,7 +165,7 @@ export function TakeHomeDesignTaskView({
         </div>
       </section>
 
-      <section className="rounded-card border border-border bg-card/40 p-6">
+      <section className="rounded-card border border-border bg-card p-6">
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           04 · Design decision
         </p>
@@ -178,7 +178,7 @@ export function TakeHomeDesignTaskView({
           the workflow.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-control border border-border bg-muted/30 p-4">
+          <div className="rounded-control border border-line-subtle bg-surface p-4">
             <h3 className="text-sm font-medium text-foreground">Standalone feature pitfalls</h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-foreground">
               <li>Users must remember to invoke &quot;Ask Copilot&quot; manually.</li>
@@ -186,7 +186,7 @@ export function TakeHomeDesignTaskView({
               <li>Intelligence is interaction-gated instead of workflow-driven.</li>
             </ul>
           </div>
-          <div className="rounded-control border border-border bg-muted/30 p-4">
+          <div className="rounded-control border border-line-subtle bg-surface p-4">
             <h3 className="text-sm font-medium text-foreground">What this approach achieves</h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-foreground">
               <li>Proactive suggestions per workflow stage.</li>
@@ -199,7 +199,7 @@ export function TakeHomeDesignTaskView({
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="rounded-card border border-border bg-card/40 p-6">
+        <article className="rounded-card border border-border bg-card p-6">
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             05 · Trade-offs
           </p>
@@ -231,7 +231,7 @@ export function TakeHomeDesignTaskView({
           </div>
         </article>
 
-        <article className="rounded-card border border-border bg-card/40 p-6">
+        <article className="rounded-card border border-border bg-card p-6">
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             06 · Alternative explored
           </p>
@@ -253,7 +253,7 @@ export function TakeHomeDesignTaskView({
         </article>
       </section>
 
-      <section className="rounded-card border border-border bg-card/40 p-6">
+      <section className="rounded-card border border-border bg-card p-6">
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           07 · Key screens
         </p>
@@ -261,19 +261,19 @@ export function TakeHomeDesignTaskView({
         <KeyScreensCarousel siteBasePath={siteBasePath} />
       </section>
 
-      <section className="rounded-card border border-border bg-card/40 p-6 text-sm text-muted-foreground">
+      <section className="rounded-card border border-border bg-card p-6 text-sm text-muted-foreground">
         Orbital Witness · Copilot Interface · Design Challenge 2026
       </section>
 
       <section className="pt-2 border-t border-border">
         <Link
           href={prototypeHref}
-          className="inline-flex items-center rounded-control bg-primary-strong px-4 py-2 text-sm font-medium text-primary-foreground transition-colors data-hovered:bg-primary-strong/90 outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
+          className="inline-flex items-center rounded-control bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity data-hovered:opacity-85 outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
         >
           Demo prototype →
         </Link>
       </section>
       </div>
-    </div>
+    </main>
   );
 }

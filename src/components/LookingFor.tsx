@@ -43,11 +43,11 @@ export function LookingFor() {
           </div>
         </div>
 
-        <ol className="border-b border-line">
+        <ol className="border-b border-border">
           {criteria.map((item, i) => (
             <li
               key={item}
-              className="flex gap-5 border-t border-line py-6 md:gap-8 md:py-7"
+              className="flex gap-5 border-t border-border py-6 md:gap-8 md:py-7"
             >
               <span className="pt-1 text-sm tabular-nums text-muted-foreground" aria-hidden="true">
                 0{i + 1}

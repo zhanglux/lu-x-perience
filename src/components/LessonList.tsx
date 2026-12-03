@@ -1,5 +1,5 @@
 // The numbered list of lessons at the end of a case study ("What I learned"):
-// a terracotta rule on the left, a 01/02 counter, the lesson, then the evidence.
+// a plum accent rule on the left, a 01/02 counter, the lesson, then the evidence.
 // Every case study that ends with lessons uses this, so they all look the same.
 
 export interface Lesson {

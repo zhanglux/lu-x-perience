@@ -59,12 +59,13 @@ function WorkCard({
   return (
     <Link
       href={`${siteBasePath}${project.path}`}
-      className={`group flex flex-col overflow-hidden rounded-card border border-line-subtle bg-background outline-none transition-all duration-150 data-hovered:-translate-y-0.5 data-hovered:border-line-hover data-hovered:shadow-card-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary ${
+      data-tiles-quiet
+      className={`group flex flex-col overflow-hidden rounded-card border border-line-subtle bg-card outline-none transition-all duration-150 data-hovered:-translate-y-0.5 data-hovered:border-line-strong data-hovered:shadow-card-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary ${
         featured ? 'md:col-span-6 md:flex-row' : span
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-muted/40 ${
+        className={`relative overflow-hidden ${
           featured ? 'md:w-1/2 aspect-[13/9]' : 'aspect-[16/10]'
         }`}
       >
