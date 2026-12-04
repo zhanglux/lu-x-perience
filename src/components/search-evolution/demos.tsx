@@ -262,7 +262,7 @@ export function RoleAndCost() {
           7,560
         </p>
         <p className="mt-3 text-sm leading-6 text-foreground">
-          hours our support and customer success teams spent logged in as customers in the previous 12 months
+          hours our support and sales teams spent logged in as customers in the 12 months before launch
         </p>
         <p className="mt-2 text-xs leading-[1.7] text-muted-foreground">
           They log into customer accounts to do tasks for them, and much of that time went on building searches.
@@ -844,8 +844,8 @@ export function CustomLogicChart({ mark }: { mark?: 'Nov' }) {
       </table>
       <figcaption className="mt-3 text-[12px] leading-5 text-muted-foreground">
         <span className="mr-1 inline-block size-2 rounded-[2px] bg-foreground/15" aria-hidden="true" />{' '}
-        Grey: before the launch on 11 March. The percentage under each month is Custom Logic’s
-        share of all new searches. Counts include internal and test accounts.
+        Grey: before the launch on 11 March, an older grouped search type that a few accounts
+        already used. The percentage under each month is that type’s share of all new searches. Counts include internal and test accounts.
       </figcaption>
     </figure>
   );
@@ -857,8 +857,8 @@ export function CustomLogicImpact() {
     <div className="flex h-full flex-col justify-center gap-4">
       <div className="grid grid-cols-2 gap-3">
         {[
-          ['24.9k', 'Custom Logic searches created since launch'],
-          ['21.6%', 'of all new searches in November, up from 0.5% in February'],
+          ['24.8k', 'Custom Logic searches created from launch to the end of November'],
+          ['21.6%', 'of all new searches in November, eight months after launch'],
         ].map(([value, label]) => (
           <div key={value} className="rounded-lg border border-line-subtle p-4">
             <p className="text-4xl font-semibold leading-none tracking-tight text-primary-strong">
@@ -1507,7 +1507,7 @@ export function AskAiqComplaints() {
       </ul>
       <figcaption className="mt-3 border-t border-line-subtle pt-3 text-[12px] leading-5 text-muted-foreground">
         My own reading of about 95 written comments on “not good” ratings, November 2024 to November
-        2026. A small, self-selected sample: about 450 ratings in roughly 100,000 messages, 53% of
+        2026. A small, self-selected sample: about 450 ratings in more than 110,000 messages, 53% of
         them “good”.
       </figcaption>
     </figure>

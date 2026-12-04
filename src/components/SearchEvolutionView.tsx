@@ -575,7 +575,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
             most to the handful of power users who had asked for it.
           </P>
           <P>
-            It went further than that. Monthly creation rose about tenfold in the launch month and
+            It went further than that. More than 1,500 were created in the launch month, and creation
             held steady through the summer. Its share of all new searches has grown every month
             since June.
           </P>
@@ -625,7 +625,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
             I didn’t design Custom Logic for agents. But what makes it easy for a person to read (one search, named groups, AND and OR written out) also makes it easy for an agent to write and for a person to check.
           </P>
           <P>
-            I can’t separate the timing from other causes, so I take it as evidence, not proof.
+            Most of November’s jump came from searches created in our own internal accounts. In customer accounts, creation rose by about a third. I can’t separate the timing from other causes, so I take it as evidence, not proof.
           </P>
         </>
       ),
