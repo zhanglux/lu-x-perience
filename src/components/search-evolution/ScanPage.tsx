@@ -28,8 +28,8 @@ import { HardcoverBook } from './HardcoverBook';
 import { SteamMug } from './StoryBook';
 
 const OUTCOMES = [
-  { value: '24.9k', label: 'searches built with user-defined groups since launch in March 2026' },
-  { value: '21.6%', label: 'of all new searches in November 2026, up from 0.5% before launch' },
+  { value: '24.8k', label: 'searches built with user-defined groups from launch in March 2026 to the end of November' },
+  { value: '21.6%', label: 'of all new searches in November 2026, eight months after launch' },
   { value: '23%', label: 'of active organisations asked Ask AIQ a question in November 2026' },
 ];
 
@@ -393,7 +393,7 @@ export function ScanPage({
                 7,560
               </p>
               <p className="mt-3 text-sm leading-6 text-foreground">
-                hours our support and customer success teams spent logged into customer accounts in 12 months, much of it building searches for them.
+                hours our support and sales teams spent logged into customer accounts in the 12 months before launch, much of it building searches for them.
               </p>
             </div>
             <ul className="space-y-3 text-sm leading-6 text-foreground/90">
@@ -510,7 +510,7 @@ export function ScanPage({
                       {[
                         [
                           'Adoption was immediate',
-                          'Monthly creation rose about tenfold in the launch month, then held between 2,400 and 2,950 from May to October.',
+                          'More than 1,500 were created in the launch month, then between 2,400 and 2,950 a month from May to October.',
                         ],
                         [
                           'It became a default',
@@ -557,7 +557,7 @@ export function ScanPage({
             from="a UI for people"
             to="a UI agents choose too"
             problem="Colleagues built an internal tool that lets an AI agent, Claude, set up a client’s searches from a written brief. An agent can build any kind of search. Which kind would it choose, and could a person still check its work?"
-            design="I designed Custom Logic for people. What makes it easy for a person to read (one search, named groups, AND and OR written out) also makes it easy for an agent to write and for a person to check. The agent now regularly chooses it over chaining several searches together, and November’s volume nearly doubled."
+            design="I designed Custom Logic for people. What makes it easy for a person to read (one search, named groups, AND and OR written out) also makes it easy for an agent to write and for a person to check. The agent now regularly chooses it over chaining several searches together, and November’s volume nearly doubled, mostly in our own internal accounts. In customer accounts it rose by about a third."
             designLabel="What I learned"
           >
             <AgentBuildFigure />
@@ -646,7 +646,7 @@ export function ScanPage({
             },
             {
               title: 'A healthy metric can hide an unhappy user',
-              text: 'Ask AIQ’s error rate was about 3%, and it looked fine. Reading the comments showed answers that “succeeded” while coming back empty. I now pair every number with what people say.',
+              text: 'Ask AIQ’s error rate was about 3 to 4%, and it looked fine. Reading the comments showed answers that “succeeded” while coming back empty. I now pair every number with what people say.',
             },
           ]}
         />
