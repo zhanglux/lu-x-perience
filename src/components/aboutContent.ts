@@ -22,8 +22,8 @@ export const aboutPoints: AboutPoint[] = [
   },
   {
     title: 'I keep learning.',
-    body: 'I moved from design tools to prototyping in code because it lets me test ideas properly, and I’m always trying new ways of working.',
-    evidence: 'signal-ai-innovation-week',
+    body: 'I moved from design tools to prototyping in code because it lets me test ideas properly. I built and deployed this site with Claude Code.',
+    evidence: 'the-search-evolution',
   },
   {
     title: 'I think in systems, not screens.',
