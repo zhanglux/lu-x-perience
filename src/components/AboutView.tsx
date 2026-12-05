@@ -1,21 +1,4 @@
-const howIWork = [
-  {
-    title: 'Start with the problem',
-    body: 'I want to understand what the user is trying to get done before I draw anything.',
-  },
-  {
-    title: 'Prototype in code',
-    body: 'I build ideas in React as well as Figma, so engineers and I are looking at the same thing early.',
-  },
-  {
-    title: 'Systems over screens',
-    body: 'I look for the pattern behind a feature: tokens, components and rules a team can reuse.',
-  },
-  {
-    title: 'Detail in service of the user',
-    body: 'I care about the small things when they make the product easier to use.',
-  },
-];
+import { aboutPoints } from './aboutContent';
 
 export function AboutView() {
   return (
@@ -35,7 +18,7 @@ export function AboutView() {
       <div className="pt-4 border-t border-border space-y-3">
         <div className="text-sm font-semibold text-foreground">How I work:</div>
         <div className="grid md:grid-cols-2 gap-4 text-sm">
-          {howIWork.map((item) => (
+          {aboutPoints.map((item) => (
             <div key={item.title} className="space-y-1">
               <div className="flex gap-2 text-foreground">
                 <span className="text-primary-strong" aria-hidden="true">
