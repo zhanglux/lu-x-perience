@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { HomeHero } from '@/components/HomeHero';
 import { PageTiles } from '@/components/PageTiles';
 import { WorkGrid } from '@/components/WorkGrid';
+import { About } from '@/components/About';
 import { LookingFor } from '@/components/LookingFor';
 import { CommandPrompt } from '@/components/CommandPrompt';
 import { CommandOutput } from '@/components/CommandOutput';
@@ -172,6 +173,8 @@ export default function Portfolio() {
       <HomeHero onPortraitAssembled={() => setPortraitDone(true)} />
       <main className="flex-1 pb-36">
         <WorkGrid />
+
+        <About />
 
         <LookingFor />
 
