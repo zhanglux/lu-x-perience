@@ -254,16 +254,16 @@ export const comparison = [
   },
 ];
 
-/** Phase 1 components not yet rebuilt in phase 2, ranked by files that import them (legacy imports included). */
-export const backlog = [
-  { component: 'Spinner', files: 91 },
-  { component: 'Tooltip', files: 43 },
-  { component: 'Toast', files: 28 },
-  { component: 'Dialog', files: 27 },
-  { component: 'Badge', files: 26 },
-  { component: 'Table', files: 25 },
-  { component: 'ConfirmationDialog', files: 23 },
-  { component: 'DropdownMenu', files: 20 },
+/** Arla components in the app, by files that import them outside tests: monitor-ui, 4 December 2026, components 0.16.0. */
+export const arlaUsage = [
+  { component: 'Button', files: 128 },
+  { component: 'IconButton', files: 84 },
+  { component: 'Text', files: 82 },
+  { component: 'Link', files: 70 },
+  { component: 'Toast', files: 68 },
+  { component: 'Icon', files: 61 },
+  { component: 'Heading', files: 50 },
+  { component: 'Badge', files: 16 },
 ];
 
 /** The 27 semantic typography tokens, from the Typography documentation frame. Sizes are font size / line height in px. */
