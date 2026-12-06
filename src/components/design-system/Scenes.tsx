@@ -80,9 +80,11 @@ function Bird({
 }
 
 /** The same bird as a pencil outline, before its plumage arrives. */
-function BirdOutline({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function BirdOutline({ x, y, s = 1, fadeOut }: { x: number; y: number; s?: number; /** Hide the pencil lines once the paint has covered them. */ fadeOut?: number }) {
   return (
     <g
+      className={fadeOut === undefined ? undefined : 'a-fadeout'}
+      style={fadeOut === undefined ? undefined : at(fadeOut)}
       transform={`translate(${x} ${y}) scale(${s})`}
       fill="none"
       stroke={SLATE400}
@@ -249,7 +251,7 @@ function PlumageScene() {
       <Leaf x={272} y={124} r={-50} fill={MINT_DARK} />
       <Leaf x={756} y={168} r={18} />
       <Leaf x={160} y={146} r={-10} fill={MINT_DARK} />
-      <BirdOutline x={360} y={82} s={1.15} />
+      <BirdOutline x={360} y={82} s={1.15} fadeOut={2.3} />
       <Bird x={360} y={82} s={1.15} paint={0.3} />
       <Bird x={590} y={93} s={1} flip colours={orchid} className="a-flyin" style={at(1.9, { '--fx': '-330px', '--fy': '-110px' })} />
       <Song x={360} y={82} s={1.15} d={3.6} />

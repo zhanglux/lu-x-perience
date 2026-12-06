@@ -4,7 +4,14 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-aria-components';
 
 /** Section links that follow the reader: a rail on wide screens, a row of chips on narrow ones. */
-export function SectionNav({ items }: { items: { id: string; label: string }[] }) {
+export function SectionNav({
+  items,
+  title = 'On this page',
+}: {
+  items: { id: string; label: string }[];
+  /** The rail's heading, also its accessible name. */
+  title?: string;
+}) {
   const [active, setActive] = useState(items[0].id);
 
   useEffect(() => {
@@ -23,11 +30,11 @@ export function SectionNav({ items }: { items: { id: string; label: string }[] }
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={title}
       className="sticky top-0 z-20 -mx-4 border-b border-border bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:top-8 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
     >
       <p className="mb-3 hidden text-eyebrow font-medium uppercase tracking-eyebrow text-muted-foreground lg:block">
-        On this page
+        {title}
       </p>
       <ul className="flex gap-2 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:gap-0 lg:overflow-visible">
         {items.map((item, i) => {

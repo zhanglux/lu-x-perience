@@ -38,7 +38,7 @@ export const aboutPoints: AboutPoint[] = [
 ];
 
 export const aboutQuote = {
-  text: 'She ran user testing, recorded it and showed the clips to engineers who were not convinced. They began to take a more user-centred approach, and the results showed.',
+  text: 'She ran usability testing, recorded it and showed the clips to engineers who were not convinced. They began to take a more user-centred approach, and the results showed.',
   author: 'Sean',
   role: 'my manager at Signal AI',
 };

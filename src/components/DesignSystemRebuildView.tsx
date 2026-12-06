@@ -1,6 +1,6 @@
 import { StatRow } from './StatRow';
 import { Fragment, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Egg, ExternalLink, Feather, Origami, Sunrise } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Egg, Feather, Origami, Sunrise } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import {
   Feathers,
@@ -87,7 +87,7 @@ const phases = [
     title: 'A new look, and tokens that people and AI agents can both use',
     role: 'Secondary contributor',
     team: 'With a lead designer and a lead engineer',
-    work: 'Audit, defining the token rules, and updating components such as Card, Menu and Tags and patterns such as the side navigation.',
+    work: 'Audit, defining the token rules, and updating components such as Button, Card, Menu and Tags and patterns such as the content card.',
     status: '40 components in 21 families, and the token package, released as an early (alpha) version: usable, still being tested, and may change.',
   },
 ];
@@ -335,7 +335,7 @@ export function DesignSystemRebuildView({
         </div>
 
         <div className="mt-12 lg:grid lg:grid-cols-[176px_minmax(0,1fr)] lg:gap-10">
-          <SectionNav items={sections} />
+          <SectionNav items={sections} title="The rebuild path" />
 
           <div className="mt-10 space-y-16 lg:mt-0">
             <Section
@@ -512,7 +512,7 @@ export function DesignSystemRebuildView({
               name="Twigs"
               plain="Components"
               lead="Live components, starting with two I worked on. Hover, press and tab through them."
-              myPart="Updating components such as Card, Menu and Tags, and patterns such as the side navigation."
+              myPart="Updating components such as Button, Card, Menu and Tags, and patterns such as the content card."
             >
               <Sheet label="Arla · Twigs" meta="Rebuilt from Figma values">
                 <ComponentBench />
@@ -551,6 +551,12 @@ export function DesignSystemRebuildView({
               plain="What is still to come"
               lead="From egg to flight. Arla changes as our products change: nothing in it is set in stone, and no one person owns it."
             >
+              <Prose>
+                Arla is still in alpha, so the work is not finished. We keep testing new components
+                and styles in real use cases and on different devices, learn from how people and
+                agents use them, and change them in response. Every new part goes through the same
+                steps below before it becomes part of the system.
+              </Prose>
               <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
                 <ol className="space-y-4">
                   {lifecycle.map((stage) => (
@@ -585,23 +591,13 @@ export function DesignSystemRebuildView({
               </div>
             </Section>
 
-            <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <footer className="flex flex-wrap items-center gap-4 border-t border-border pt-6">
               <Link
                 href={homeHref}
                 className="inline-flex items-center gap-2 rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary-strong data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
                 Back to portfolio
-              </Link>
-              <Link
-                href="https://gif-brush-79102480.figma.site"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary-strong data-hovered:underline outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary-strong data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
-              >
-                View the phase 1 prototype
-                <ExternalLink size={16} aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
               </Link>
             </footer>
           </div>
