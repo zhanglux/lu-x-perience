@@ -31,6 +31,18 @@ export function PlumageIcon(props: SVGProps<SVGSVGElement> & { size?: number }) 
   );
 }
 
+/** Nest: a woven bowl with its rim. */
+export function NestIcon(props: SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <Base {...props}>
+      <path d="M2 11h20" />
+      <path d="M3 11c1 5.500 4.500 8 9 8s8-2.500 9-8" />
+      <path d="M5.500 14.500c4 1.500 9 1.500 13 0" />
+      <path d="M9 8.500a2 2.500 0 0 1 3 0 2 2.500 0 0 1 3 0" />
+    </Base>
+  );
+}
+
 /** Twig: a branch with two side shoots and a leaf. */
 export function TwigIcon(props: SVGProps<SVGSVGElement> & { size?: number }) {
   return (

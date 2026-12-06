@@ -1,6 +1,6 @@
 import { StatRow } from './StatRow';
 import { Fragment, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Bird, Egg, ExternalLink, Feather, Origami, Sunrise } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Egg, ExternalLink, Feather, Origami, Sunrise } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import {
   Feathers,
@@ -10,8 +10,10 @@ import {
   ComponentBench,
   Sheet,
 } from './design-system/SpecSheet';
-import { PlumageIcon, TwigIcon } from './design-system/AviaryIcons';
-import { backlog, phase1Usage } from './design-system/data';
+import { NestIcon, PlumageIcon, TwigIcon } from './design-system/AviaryIcons';
+import { arlaUsage, phase1Usage } from './design-system/data';
+import { SkyBackdrop } from './design-system/Sky';
+import { NightSky, Scene, type SceneName } from './design-system/Scenes';
 import { Link } from './aria';
 
 interface DesignSystemRebuildViewProps {
@@ -22,6 +24,7 @@ const tags = ['Design systems', 'Design tokens', 'React Aria', 'Accessibility'];
 
 const sections = [
   { id: 'before-dawn', label: 'Before dawn · Phase 1' },
+  { id: 'dawn', label: 'Dawn · How Arla is built' },
   { id: 'feathers', label: 'Feathers · Raw tokens' },
   { id: 'plumage', label: 'Plumage · Token rules' },
   { id: 'twigs', label: 'Twigs · Components' },
@@ -29,8 +32,8 @@ const sections = [
   { id: 'fledglings', label: 'Fledglings · What’s next' },
 ];
 
-/** The three layers of the system, in the order each leans on the one before. */
-const layers = [
+/** The four layers of the system, in the order each leans on the one before. */
+const layers: { id: string; href?: string; icon: ReactNode; name: string; plain: string; detail: string }[] = [
   {
     id: 'feathers',
     icon: <Feather size={20} aria-hidden="true" />,
@@ -52,6 +55,22 @@ const layers = [
     plain: 'components',
     detail: 'Buttons, badges and inputs. They use plumage and nothing else.',
   },
+  {
+    id: 'nests',
+    href: '#twigs',
+    icon: <NestIcon size={20} />,
+    name: 'Nests',
+    plain: 'patterns and layouts',
+    detail: 'Built only from twigs, such as the side navigation.',
+  },
+];
+
+/** From egg to flight: how a part of Arla is born, grows up and retires. */
+const lifecycle = [
+  { icon: <Egg size={20} aria-hidden="true" />, name: 'Fledgling', detail: 'Brand new. Tried in a sandbox first.' },
+  { icon: <TwigIcon size={20} />, name: 'Twig', detail: 'Part of the system: tokens only, documented, checked for accessibility.' },
+  { icon: <NestIcon size={20} />, name: 'Nest', detail: 'A tested pattern or layout, built only from twigs.' },
+  { icon: <Feather size={20} aria-hidden="true" className="rotate-45 opacity-60" />, name: 'Molt', detail: 'Retired after one release of notice.' },
 ];
 
 const phases = [
@@ -69,18 +88,19 @@ const phases = [
     role: 'Secondary contributor',
     team: 'With a lead designer and a lead engineer',
     work: 'Audit, defining the token rules, and updating components such as Card, Menu and Tags and patterns such as the side navigation.',
-    status: '27 components and the token package released as an early (alpha) version: usable, still being tested, and may change.',
+    status: '40 components in 21 families, and the token package, released as an early (alpha) version: usable, still being tested, and may change.',
   },
 ];
 
+/** Arla as of 3 December 2026: components 0.16.0, tokens 0.10.0. */
 const facts = [
   { value: '45', label: 'files in the product’s code use the phase 1 button' },
-  { value: '27', label: 'components released in phase 2' },
-  { value: '27', label: 'components, each with automated tests including an accessibility check' },
-  { value: '15', label: 'usage guides' },
+  { value: '40', label: 'Arla components in 21 families, all in alpha' },
+  { value: '21', label: 'usage guides, one per family' },
+  { value: '802', label: 'tokens, from raw values to type styles' },
 ];
 
-/** Phase 1 against phase 2, counted in the two code repositories in November 2026. */
+/** Phase 1 against phase 2, counted in the two code repositories in November 2026, when Arla had 27 components. */
 const beforeAfter = [
   {
     area: 'Tokens',
@@ -150,6 +170,7 @@ function Section({
   plain,
   lead,
   myPart,
+  scene,
   children,
 }: {
   id: string;
@@ -161,10 +182,13 @@ function Section({
   plain: string;
   lead: string;
   myPart?: string;
+  /** The drawing that opens the section. */
+  scene?: SceneName;
   children: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-16 space-y-5 lg:scroll-mt-8">
+      {scene ? <Scene name={scene} /> : null}
       <div className="space-y-3">
         <div className="flex items-center gap-3">
           <span
@@ -201,20 +225,6 @@ function SubHead({ children }: { children: ReactNode }) {
   return <h3 className="pt-4 text-base font-semibold text-foreground">{children}</h3>;
 }
 
-function WideShot({ src, alt, label }: { src: string; alt: string; label: string }) {
-  return (
-    <div
-      /* off-system: Arla’s focus colour, inside the Arla specimens. */
-      className="overflow-x-auto rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#211073]"
-      tabIndex={0}
-      role="group"
-      aria-label={`${label}. Scrolls sideways.`}
-    >
-      <img src={src} alt={alt} className="block w-full min-w-[1400px]" draggable={false} />
-    </div>
-  );
-}
-
 function Bars({ rows, colour }: { rows: { component: string; files: number }[]; colour: string }) {
   const max = Math.max(...rows.map((r) => r.files));
   return (
@@ -243,7 +253,8 @@ export function DesignSystemRebuildView({
   const img = (name: string) => `${siteBasePath}/design-system/${name}`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div className="relative isolate min-h-screen text-foreground antialiased">
+      <SkyBackdrop stops={['dawn', 'twigs', 'fledglings']} />
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
@@ -261,13 +272,9 @@ export function DesignSystemRebuildView({
             </a>
           </nav>
 
-          {/* off-system: Arla brand. Dawn: the colours of the Arla cover, darkened so white text passes contrast. */}
-          <header className="relative overflow-hidden rounded-panel bg-[linear-gradient(110deg,#C53030,#913096_48%,#4F34D9)] px-6 py-8 text-white sm:px-10 sm:py-12">
-            <Bird
-              aria-hidden="true"
-              strokeWidth={1.25}
-              className="pointer-events-none absolute -bottom-6 -right-4 h-44 w-44 text-white/20 sm:h-64 sm:w-64"
-            />
+          {/* Before dawn: a night sky in Arla's colours (ds-night, in sky.css). The text sits in the dark part. */}
+          <header className="ds-night relative overflow-hidden rounded-panel px-6 pb-40 pt-8 text-white sm:px-10 sm:pb-32 sm:pt-12 lg:pb-16">
+            <NightSky />
             <div className="relative space-y-5">
               <p className="flex items-center gap-2 text-sm font-medium">
                 <Sunrise size={18} aria-hidden="true" className="shrink-0" />
@@ -292,7 +299,7 @@ export function DesignSystemRebuildView({
 
           <p className="text-base leading-7 text-foreground">
             Signal AI rebranded and the product&apos;s borrowed UI kit could not follow. I was the main
-            contributor to the library that replaced it. I am now a secondary contributor to its
+            contributor to the library that replaced it, Trion. I am now a secondary contributor to its
             successor, Arla, which refreshes the look to match the latest marketing website and
             redefines the tokens so that AI agents can use them as well as people.
           </p>
@@ -325,39 +332,6 @@ export function DesignSystemRebuildView({
             <QuickDemo moreHref="#twigs" />
           </Sheet>
 
-          {/* The one diagram: how the parts of Arla lean on each other. */}
-          <div className="rounded-card border border-border bg-white/60 p-5">
-            <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
-              How Arla is built
-            </p>
-            <p className="mt-2 text-base font-semibold">Each part leans on the one before it.</p>
-            <ol className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch">
-              {layers.map((layer, i) => (
-                <Fragment key={layer.id}>
-                  {i > 0 ? (
-                    <li aria-hidden="true" className="flex items-center justify-center text-muted-foreground">
-                      <ArrowRight size={18} className="rotate-90 md:rotate-0" />
-                    </li>
-                  ) : null}
-                  <li>
-                    <Link
-                      href={`#${layer.id}`}
-                      className="flex h-full items-start gap-3 rounded-control border border-border bg-background p-4 transition-colors data-hovered:border-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary-strong"
-                    >
-                      <span className="mt-0.5 shrink-0 text-primary-strong">{layer.icon}</span>
-                      <span>
-                        <span className="block text-sm font-semibold">
-                          {layer.name}
-                          <span className="font-normal text-muted-foreground"> · {layer.plain}</span>
-                        </span>
-                        <span className="mt-1 block text-xs leading-5 text-muted-foreground">{layer.detail}</span>
-                      </span>
-                    </Link>
-                  </li>
-                </Fragment>
-              ))}
-            </ol>
-          </div>
         </div>
 
         <div className="mt-12 lg:grid lg:grid-cols-[176px_minmax(0,1fr)] lg:gap-10">
@@ -370,16 +344,14 @@ export function DesignSystemRebuildView({
               icon={<Sunrise size={20} />}
               name="Before dawn"
               plain="Phase 1, before Arla"
-              lead="The brand changed, and Material UI could not follow it. So we built our own library."
+              lead="The brand changed, and Material UI could not follow it. So we built our own library, Trion."
               myPart="Main contributor on a team of four: audit, tokens, component design, the Figma library, and a vibe-coded button style."
             >
               <Prose>
-                Material UI made sense at the start: a complete set of components and patterns teams
-                already understood. After the rebrand, every custom override meant fighting its
-                styling. We chose React Aria, an open-source toolkit from Adobe, for behaviour: it
-                handles how components work for keyboard, touch and screen-reader users, and leaves
-                the look to us. Colour, spacing and typography were built from the brand guidelines,
-                and icons came from Lucide.
+                Material UI was the right start, but after the rebrand every style change fought its
+                defaults. We chose React Aria, Adobe&apos;s open-source toolkit, for how components
+                behave with a keyboard, touch or a screen reader, and kept the look for ourselves:
+                colour, spacing and type from the brand guidelines, icons from Lucide.
               </Prose>
               <figure className="overflow-hidden rounded-control border border-border bg-surface">
                 <img
@@ -394,35 +366,14 @@ export function DesignSystemRebuildView({
               </figure>
 
               <SubHead>What I built, and where it went</SubHead>
-              <Prose>
-                I audited what the product used, defined the tokens, designed the components, built
-                the Figma library, and vibe coded a new button style myself, submitted for engineers
-                to review. Every token and component shipped to production.
-              </Prose>
-              <Sheet label="Phase 1 · Figma library" meta="Buttons">
-                <h3 className="ds-h3">Button: every type and state on one sheet</h3>
-                <p className="ds-caption mb-4 mt-1">
-                  Default, hover, active, focus, disabled, loading and press.
-                </p>
-                <WideShot
-                  src={img('phase1-buttons.webp')}
-                  label="Phase 1 button component sheet"
-                  alt="Figma component sheet of phase 1 buttons: Default, Secondary, Primary, Danger Default, Danger Primary and Danger Subtle types, each drawn in default, hover, active, focus, disabled, loading and press states, in Normal and Small sizes."
-                />
-              </Sheet>
-              <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
-                <figure className="overflow-hidden rounded-control border border-border bg-surface">
-                  <img
-                    src={img('new-look.png')}
-                    alt="Two product screens rebuilt with the new components: a saved search with an article list, and an article view with summary, filters and labels."
-                    className="block w-full"
-                    draggable={false}
-                  />
-                  <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">
-                    The components on product screens. Indicative direction, subject to further
-                    development.
-                  </figcaption>
-                </figure>
+              <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+                <Prose>
+                  I audited what the product used, defined the tokens, designed the components,
+                  built the Figma library, and vibe coded a new button style that engineers then
+                  reviewed. Every token and component shipped. Engineers across several teams, some
+                  without front-end specialists, now pick the right component with the design file as
+                  their reference.
+                </Prose>
                 <Sheet label="Phase 1 · Adoption" meta="Code files that use each component">
                   <Bars rows={phase1Usage} colour="var(--ds-color-product-ube-500)" />
                   <p className="ds-caption mt-4">
@@ -432,11 +383,6 @@ export function DesignSystemRebuildView({
                   </p>
                 </Sheet>
               </div>
-              <Prose>
-                What it changed: engineers across several teams, including teams without front-end
-                specialists, can pick the correct component in code with the design file as their
-                reference.
-              </Prose>
 
               <SubHead>What phase 1 left open</SubHead>
               <Prose>
@@ -467,9 +413,59 @@ export function DesignSystemRebuildView({
               </ul>
             </Section>
 
+            {/* Dawn: the parent of the five sections that follow. */}
+            <section id="dawn" aria-labelledby="dawn-h" className="scroll-mt-16 space-y-5 lg:scroll-mt-8">
+              <Scene name="dawn" />
+              <div className="space-y-3">
+                <p className="text-sm font-medium uppercase tracking-eyebrow text-primary-strong">
+                  <span aria-hidden="true">02 · </span>Dawn
+                  <span className="font-normal normal-case tracking-normal text-muted-foreground"> · Phase 2, Arla</span>
+                </p>
+                <h2 id="dawn-h" className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+                  How Arla is built
+                </h2>
+                <Prose>
+                  Arla is old Swedish and Danish for &ldquo;early morning&rdquo;, tied to the first
+                  birdsong at dawn. It is also a promise: opening a file or shipping a feature should
+                  feel like the start of a good day. Nothing cluttered, and everything where you left
+                  it.
+                </Prose>
+              </div>
+              <div className="rounded-card border border-border bg-white/70 p-5">
+                <p className="text-base font-semibold">Each part leans on the one before it.</p>
+                <ol className="mt-4 grid gap-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-stretch">
+                  {layers.map((layer, i) => (
+                    <Fragment key={layer.id}>
+                      {i > 0 ? (
+                        <li aria-hidden="true" className="flex items-center justify-center text-muted-foreground">
+                          <ArrowRight size={18} className="rotate-90 xl:rotate-0" />
+                        </li>
+                      ) : null}
+                      <li>
+                        <Link
+                          href={layer.href ?? `#${layer.id}`}
+                          className="flex h-full items-start gap-3 rounded-control border border-border bg-background p-4 transition-colors data-hovered:border-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary-strong"
+                        >
+                          <span className="mt-0.5 shrink-0 text-primary-strong">{layer.icon}</span>
+                          <span>
+                            <span className="block text-sm font-semibold">
+                              {layer.name}
+                              <span className="font-normal text-muted-foreground"> · {layer.plain}</span>
+                            </span>
+                            <span className="mt-1 block text-xs leading-5 text-muted-foreground">{layer.detail}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    </Fragment>
+                  ))}
+                </ol>
+              </div>
+            </section>
+
             <Section
               id="feathers"
-              index="02"
+              scene="feathers"
+              index="03"
               icon={<Feather size={20} />}
               name="Feathers"
               plain="Primitive tokens"
@@ -489,7 +485,8 @@ export function DesignSystemRebuildView({
 
             <Section
               id="plumage"
-              index="03"
+              scene="plumage"
+              index="04"
               icon={<PlumageIcon size={20} />}
               name="Plumage"
               plain="Semantic tokens"
@@ -509,7 +506,8 @@ export function DesignSystemRebuildView({
 
             <Section
               id="twigs"
-              index="04"
+              scene="twigs"
+              index="05"
               icon={<TwigIcon size={20} />}
               name="Twigs"
               plain="Components"
@@ -523,7 +521,8 @@ export function DesignSystemRebuildView({
 
             <Section
               id="flight"
-              index="05"
+              scene="flight"
+              index="06"
               icon={<Origami size={20} />}
               name="Flight"
               plain="Code and releases"
@@ -545,21 +544,43 @@ export function DesignSystemRebuildView({
 
             <Section
               id="fledglings"
-              index="06"
+              scene="fledglings"
+              index="07"
               icon={<Egg size={20} />}
               name="Fledglings"
               plain="What is still to come"
-              lead="Arla is an early (alpha) release. Sixteen phase 1 components are still to rebuild, ranked by use."
+              lead="From egg to flight. Arla changes as our products change: nothing in it is set in stone, and no one person owns it."
             >
               <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
-                <Prose>
-                  Arla does not yet replace phase 1. The missing components are mostly pop-ups such
-                  as dialogs and tooltips, status messages such as toasts and spinners, and tables.
-                  To decide what to build next, they are ranked by how many code files in the product
-                  use each one. The chart shows the top eight.
-                </Prose>
-                <Sheet label="Arla · Backlog" meta="Code files that use each missing component">
-                  <Bars rows={backlog} colour="var(--ds-color-product-orchid-500)" />
+                <ol className="space-y-4">
+                  {lifecycle.map((stage) => (
+                    <li key={stage.name} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-white/70 text-primary-strong">
+                        {stage.icon}
+                      </span>
+                      <span>
+                        <span className="block text-base font-semibold">{stage.name}</span>
+                        <span className="block text-sm leading-6 text-muted-foreground">{stage.detail}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <Sheet label="Arla in the app" meta="4 Dec 2026">
+                  <dl className="mb-5 flex flex-wrap gap-x-8 gap-y-3">
+                    <div className="flex flex-col-reverse">
+                      <dt className="ds-caption">components in use</dt>
+                      <dd className="ds-code text-2xl font-semibold">32/40</dd>
+                    </div>
+                    <div className="flex flex-col-reverse">
+                      <dt className="ds-caption">tokens used directly</dt>
+                      <dd className="ds-code text-2xl font-semibold">48/802</dd>
+                    </div>
+                  </dl>
+                  <Bars rows={arlaUsage} colour="var(--ds-color-product-ube-500)" />
+                  <p className="ds-caption mt-4">
+                    Most used: the number of code files in the app that import each component, tests
+                    left out. Not used yet: Avatar, CheckboxCard, TextArea and five more.
+                  </p>
                 </Sheet>
               </div>
             </Section>

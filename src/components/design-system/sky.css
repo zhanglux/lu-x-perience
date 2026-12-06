@@ -1,0 +1,235 @@
+/* The Arla case study's sky: night at the top of the page, dawn at "How Arla is built",
+   morning by "Fledglings". Off-system on purpose: these are Arla's own colours.
+
+   Performance: the sky is one fixed layer. Only two of its four skies are painted at a
+   time (a base and an overlay); scrolling changes the overlay's opacity and the sun's
+   transform, nothing else, so the browser never repaints the page behind the content. */
+
+/* ---------- The sky behind the page ---------- */
+
+.ds-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  --t: 0;
+  --f: 0;
+  --s: 0;
+  --edge: max(0px, calc((100vw - 74rem) / 2));
+}
+.ds-sky-base,
+.ds-sky-over {
+  position: absolute;
+  inset: 0;
+}
+.ds-sky-over {
+  opacity: var(--f);
+  will-change: opacity;
+}
+
+/* Pre-dawn, dawn, early morning, morning. Dark text keeps at least 4.5:1 on every one. */
+.ds-sky[data-i='0'] .ds-sky-base { background: linear-gradient(180deg, #dcdff0 0%, #e7e5f3 60%, #efe8f2 100%); }
+.ds-sky[data-i='0'] .ds-sky-over,
+.ds-sky[data-i='1'] .ds-sky-base { background: linear-gradient(180deg, #f3e8f5 0%, #fbeaf0 55%, #fff0df 100%); }
+.ds-sky[data-i='1'] .ds-sky-over,
+.ds-sky[data-i='2'] .ds-sky-base { background: linear-gradient(180deg, #e9effd 0%, #f5f3fb 60%, #fff5e9 100%); }
+.ds-sky[data-i='2'] .ds-sky-over { background: linear-gradient(180deg, #f3f6fe 0%, #f9fafd 55%, #fdfdfc 100%); }
+
+/* Drawings in the margins: only where the margins are wide enough to hold them. */
+.ds-sky-edge,
+.ds-sky-sun {
+  display: none;
+}
+@media (min-width: 1360px) {
+  .ds-sky-edge,
+  .ds-sky-sun {
+    display: block;
+  }
+}
+.ds-sky-edge {
+  position: absolute;
+  top: 0;
+  width: var(--edge);
+  height: 100%;
+}
+.ds-sky-left { left: 0; }
+.ds-sky-right { right: 0; }
+
+.ds-sky-stars { opacity: clamp(0, calc(1 - var(--t) * 0.9), 1); }
+.ds-sky-moon {
+  opacity: clamp(0, calc(1 - var(--t)), 1);
+  transform: translateY(calc(var(--t) * 60px));
+}
+.ds-sky-branch { opacity: clamp(0, calc(var(--t) - 0.6), 1); }
+.ds-sky-birds { opacity: clamp(0, calc(var(--t) - 1.8), 1); }
+
+.ds-sky-sun {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--edge);
+  height: 100%;
+}
+.ds-sky-sun-body {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  opacity: clamp(0, calc(var(--s) * 3), 1);
+  transform: translate3d(0, calc(14vh + (1 - var(--s)) * 80vh), 0);
+  will-change: transform;
+}
+.ds-sky-sun-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 200, 100, 0.42), rgba(255, 200, 100, 0));
+}
+.ds-sky-sun-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #ffd27a, #efaf38 70%);
+}
+
+/* ---------- The night hero ---------- */
+
+.ds-night {
+  background:
+    radial-gradient(60% 70% at 86% 118%, rgba(238, 147, 92, 0.95), rgba(169, 80, 109, 0.45) 45%, rgba(69, 36, 96, 0) 75%),
+    linear-gradient(180deg, #0b0d24 0%, #15163a 45%, #241b46 78%, #2e1f50 100%);
+}
+.ds-night-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The branch and birds keep their size on phones, and sit under the text there. */
+.ds-night-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max(100%, 640px);
+  height: auto;
+  aspect-ratio: 1200 / 370;
+}
+
+/* ---------- Scenes between sections ---------- */
+
+.ds-scene {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 20vw, 200px);
+  overflow: hidden;
+  /* Fade the sides so each scene melts into the sky instead of ending in a box. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+/* Only the moving parts turn about their own centre. Elements placed with an SVG
+   transform attribute keep the attribute's own origin. */
+.ds-scene [class*='a-'],
+.ds-night-stars [class*='a-'],
+.ds-night-art [class*='a-'] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Scenes wait until they scroll into view. Without scripts they simply play. */
+.ds-scene * {
+  animation-play-state: paused;
+}
+.ds-scene[data-play] * {
+  animation-play-state: running;
+}
+@media (scripting: none) {
+  .ds-scene * {
+    animation-play-state: running;
+  }
+}
+
+/* Every keyframe starts from its first frame; the plain rule is the finished picture,
+   which is also what anyone with reduced motion sees. */
+.a-fade { animation: ds-fade 900ms ease-out var(--d, 0s) both; }
+.a-rise { animation: ds-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+.a-pop { animation: ds-pop 520ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0s) both; }
+.a-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ds-draw 650ms ease-out var(--d, 0s) both;
+}
+.a-sun { animation: ds-sun 2200ms cubic-bezier(0.25, 0.6, 0.2, 1) var(--d, 0s) both; }
+.a-fall { animation: ds-fall 2400ms ease-in-out var(--d, 0s) both; }
+.a-flyin { animation: ds-flyin 1700ms cubic-bezier(0.3, 0.6, 0.3, 1) var(--d, 0s) both; }
+.a-migrate { animation: ds-migrate 3000ms cubic-bezier(0.35, 0.1, 0.25, 1) var(--d, 0s) both; }
+.a-flap { animation: ds-flap 420ms ease-in-out var(--d, 0s) 8 alternate both; }
+.a-note { animation: ds-note 1500ms ease-out var(--d, 0s) 3 both; }
+.a-twinkle { animation: ds-twinkle 2600ms ease-in-out var(--d, 0s) 4 alternate both; }
+.a-wobble {
+  animation: ds-wobble 1100ms ease-in-out var(--d, 0s) 2 both;
+}
+.ds-scene .a-wobble {
+  transform-origin: 50% 100%;
+}
+.ds-shell {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transform: translate(-6px, -14px) rotate(-34deg);
+  animation: ds-unshell 700ms cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0s) both;
+}
+
+@keyframes ds-fade { from { opacity: 0; } }
+@keyframes ds-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ds-pop { from { opacity: 0; transform: translateY(10px) scale(0.85); } }
+@keyframes ds-draw { from { stroke-dashoffset: 1; } }
+@keyframes ds-sun { from { transform: translateY(72px); } }
+@keyframes ds-fall {
+  0% { opacity: 0; transform: translate(var(--dx, 30px), -150px) rotate(-25deg); }
+  12% { opacity: 1; }
+  40% { transform: translate(calc(var(--dx, 30px) * -0.7), -95px) rotate(18deg); }
+  70% { transform: translate(calc(var(--dx, 30px) * 0.35), -40px) rotate(-10deg); }
+}
+@keyframes ds-flyin {
+  0% { opacity: 0; transform: translate(var(--fx, 300px), var(--fy, -100px)); }
+  15% { opacity: 1; }
+  55% { transform: translate(calc(var(--fx, 300px) * 0.4), calc(var(--fy, -100px) * 0.9)); }
+}
+@keyframes ds-migrate {
+  0% { opacity: 0; transform: translate(-380px, 70px); }
+  12% { opacity: 1; }
+}
+@keyframes ds-flap { to { transform: scaleY(0.45); } }
+@keyframes ds-note {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, -14px); }
+}
+@keyframes ds-twinkle { to { opacity: 0.2; } }
+@keyframes ds-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+@keyframes ds-unshell { from { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-scene *,
+  .ds-night-stars *,
+  .ds-night-art * {
+    animation: none !important;
+  }
+  /* The sun still appears as the page brightens, but it stays put. */
+  .ds-sky-sun-body {
+    transform: translate3d(0, 14vh, 0);
+  }
+  .ds-sky-moon {
+    transform: none;
+  }
+}
