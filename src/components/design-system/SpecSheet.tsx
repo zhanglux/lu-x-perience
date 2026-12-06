@@ -234,6 +234,17 @@ export function ComponentBench() {
       label="Twigs"
       tabs={[
         {
+          id: 'button',
+          label: 'Button',
+          content: (
+            <Row title="Button · six types, three sizes" stage={<ButtonSpecimen />}>
+              Hover, press and tab through them. Labels use control/button (Poppins Medium 14/20), or
+              control/button-sm (12/16) at the small size. Radius is radius/button-sm (6px) or
+              radius/button-md (8px). The size switch above is the library&apos;s own Button/Group.
+            </Row>
+          ),
+        },
+        {
           id: 'card',
           label: 'Card',
           content: (
@@ -284,17 +295,6 @@ export function ComponentBench() {
             >
               Functional tags can be removed, read-only tags carry a positive or negative meaning, and
               AI tags have a gradient outline. Remove one, then reset.
-            </Row>
-          ),
-        },
-        {
-          id: 'button',
-          label: 'Button',
-          content: (
-            <Row title="Button · six types, three sizes" stage={<ButtonSpecimen />}>
-              Hover, press and tab through them. Labels use control/button (Poppins Medium 14/20), or
-              control/button-sm (12/16) at the small size. Radius is radius/button-sm (6px) or
-              radius/button-md (8px). The size switch above is the library&apos;s own Button/Group.
             </Row>
           ),
         },
