@@ -1,0 +1,98 @@
+/* Stage accents for the five "How I work with AI" child pages.
+   off-system: each page's scene has its own accent colour so the topic reads at a
+   glance, the way the design system rebuild page uses Arla's colours. Text in an
+   accent colour meets WCAG AA on both the page background and the wash.
+   --stage: text, strokes and markers. --stage-mid: secondary strokes.
+   --stage-soft: fills and the page wash. */
+
+.wwai-stage-input { --stage: #8a4f0c; --stage-mid: #d8a259; --stage-soft: #f7ecdc; }
+.wwai-stage-review { --stage: #1d6670; --stage-mid: #6fb5bd; --stage-soft: #e0f0f1; }
+.wwai-stage-share { --stage: #2b6e45; --stage-mid: #7cbf94; --stage-soft: #e2f2e7; }
+.wwai-stage-ship { --stage: #6e1173; --stage-mid: #c47ac8; --stage-soft: #fbe6fc; }
+.wwai-stage-monitor { --stage: #3a3f9a; --stage-mid: #8f95e0; --stage-soft: #e6e7fb; }
+
+.dark .wwai-stage-input { --stage: #ecb872; --stage-mid: #9a6a2c; --stage-soft: #2c2114; }
+.dark .wwai-stage-review { --stage: #86d3da; --stage-mid: #3f7f86; --stage-soft: #142b2e; }
+.dark .wwai-stage-share { --stage: #97d9ad; --stage-mid: #4b8a60; --stage-soft: #15291c; }
+.dark .wwai-stage-ship { --stage: #f0b8f2; --stage-mid: #9b55a0; --stage-soft: #2f1731; }
+.dark .wwai-stage-monitor { --stage: #b3b8f7; --stage-mid: #5a5fb5; --stage-soft: #1c1d3b; }
+
+/* A soft wash of the stage colour at the top of the page. */
+.wwai-wash {
+  background: linear-gradient(to bottom, var(--stage-soft), var(--background) 640px) no-repeat,
+    var(--background);
+}
+
+/* The scene's own backdrop inside the hero card. */
+.wwai-scene-bg {
+  background:
+    radial-gradient(circle at 30% 20%, var(--surface) 0, transparent 60%),
+    var(--stage-soft);
+}
+
+/* Each animated part plays once, from the state its keyframe names to where it is drawn.
+   --d is its delay. Under reduced motion nothing animates, so every part simply sits
+   in its final place. */
+.wwai-anim {
+  animation-duration: var(--dur, 900ms);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  transform-box: fill-box;
+}
+
+.wwai-fade { animation-name: wwai-fade; }
+@keyframes wwai-fade { from { opacity: 0; } }
+
+/* A drawer front pulled out towards the reader. */
+.wwai-pull { animation-name: wwai-pull; transform-origin: center top; }
+@keyframes wwai-pull { from { transform: translateY(-22px) scale(0.89); } }
+
+/* The inside of the drawer, opening downwards. */
+.wwai-open { animation-name: wwai-open; transform-origin: center top; }
+@keyframes wwai-open { from { transform: scaleY(0); } }
+
+/* A card rising from the drawer to its place: --fx, --fy and --fr say where it starts. */
+.wwai-rise { animation-name: wwai-rise; transform-origin: center; }
+@keyframes wwai-rise {
+  from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg)) scale(0.6); }
+  25% { opacity: 1; }
+}
+
+/* A letter drawn stroke by stroke. Paths set pathLength="1". */
+.wwai-draw { animation-name: wwai-draw; stroke-dasharray: 1; }
+@keyframes wwai-draw { from { stroke-dashoffset: 1; } }
+
+/* A part sliding in from an offset: --fx and --fy. */
+.wwai-move { animation-name: wwai-move; }
+@keyframes wwai-move { from { transform: translate(var(--fx, 0), var(--fy, 0)); } }
+
+/* A marker popping into place. */
+.wwai-pop { animation-name: wwai-pop; transform-origin: center; }
+@keyframes wwai-pop {
+  from { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.12); }
+}
+
+/* A line growing from its left end. */
+.wwai-grow { animation-name: wwai-grow; transform-origin: left center; }
+@keyframes wwai-grow { from { transform: scaleX(0); } }
+
+/* A part turning about a point in the scene (--ox, --oy) from --from to where it is drawn. */
+.wwai-anim.wwai-spin {
+  animation-name: wwai-spin;
+  transform-box: view-box;
+  transform-origin: var(--ox) var(--oy);
+}
+@keyframes wwai-spin { from { transform: rotate(var(--from, -330deg)); } }
+
+/* A ring spreading out and fading. Drawn at opacity 0, so it stays hidden without motion. */
+.wwai-ping { animation-name: wwai-ping; transform-origin: center; }
+@keyframes wwai-ping {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwai-anim { animation: none !important; }
+}

@@ -5,6 +5,7 @@ import { siteBasePath } from '@/lib/siteBasePath';
 import { homeGroups, type Project } from './projects';
 import { SearchCardCover } from './search-evolution/SearchCardCover';
 import { CardAnimation } from './question-to-system/CardAnimation';
+import { LoopDiagram } from './working-with-ai/LoopDiagram';
 
 /** Column spans on the six-column grid, so rows of two or three cards fill the width. */
 function spansFor(count: number): string[] {
@@ -55,6 +56,8 @@ function WorkCard({
   const asCover = project.childKey === 'the-search-evolution';
   // The question-to-system study is about a concept, so its card plays it.
   const asAnimation = project.childKey === 'question-to-system';
+  // The working-with-AI study is about a loop, so its card draws it.
+  const asLoop = project.childKey === 'working-with-ai';
   const placement = PLACEMENT[project.childKey];
   return (
     <Link
@@ -73,6 +76,10 @@ function WorkCard({
           <SearchCardCover className="size-full" />
         ) : asAnimation ? (
           <CardAnimation className="size-full" />
+        ) : asLoop ? (
+          <div className="absolute inset-0 flex items-center justify-center p-5">
+            <LoopDiagram compact className="h-full" />
+          </div>
         ) : (
           <img
             src={`${siteBasePath}${placement?.src ?? project.image}`}

@@ -2,6 +2,7 @@
 export type ChildPageKey =
   | 'the-search-evolution'
   | 'question-to-system'
+  | 'working-with-ai'
   | 'design-system-rebuild'
   | 'take-home-design-task'
   | 'manuscript-tracking-author-view'
