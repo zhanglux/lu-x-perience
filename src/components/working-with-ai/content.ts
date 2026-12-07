@@ -617,7 +617,7 @@ export const CARDS: StoryCard[] = [
       'what-happened': [
         'I limited it to one finding a day on purpose. That kept the Slack channel from filling up with UX bugs, and gave me time to understand each issue and work out a fix.',
         'Finding #1 was rated S1, evidence integrity. In an AI summary’s source drawer, six numbered citations all resolved to a single article, and two of them quoted the same sentence. A reader would take three markers after a claim as three sources agreeing, when there was only one.',
-        'The first version stopped after a few days, because it needed my JumpCloud login and an open Chrome window. In December 2026 I rebuilt it to use the browser built into the Claude desktop app, which keeps its sign-in, and to post “scan skipped, sign-in needed” when a session has expired. Its first run is on 8 December 2026.',
+        'The first version stopped after a few days, because it needed my JumpCloud login and an open Chrome window. In December 2026 I rebuilt it to use the browser built into the Claude desktop app, which keeps its sign-in, and to post “scan skipped, sign-in needed” when a session has expired. It first ran on 8 December 2026.',
       ],
       'what-id-change': [
         'Finish solving access. The rebuild still needs my computer on and the desktop app open, so the next step is a staging environment or a service account.',
@@ -673,7 +673,7 @@ export const NEXT = {
 
 /** One closing line at the foot of the main page. */
 export const COLOPHON =
-  'This site was built the same way: with Claude Code, on my own small design system, over 9 merged PRs.';
+  'This site was built the same way: with Claude Code, on my own small design system, over 12 merged PRs.';
 
 /** The four sections every deep-dive page has. Lu writes the content. */
 export const DEEP_DIVE_SECTIONS = [
