@@ -263,7 +263,7 @@ export const CARDS: StoryCard[] = [
     },
     deepMedia: {
       'what-i-built': {
-        src: '/working-with-ai/ui-polish-prs.png',
+        src: '/working-with-ai/ui-polish-merged-prs.png',
         width: 780,
         alt: 'Three of my merged pull requests in the production UI repo: matching the Advanced Search key message step to Figma, adding UI and UX change guidelines to CLAUDE.md, and correcting a comment about the trash button.',
         caption: 'Three of my 14 merged PRs, from September and October 2026.',
@@ -271,7 +271,7 @@ export const CARDS: StoryCard[] = [
       },
     },
     media: {
-      src: '/working-with-ai/ui-polish-prs.png',
+      src: '/working-with-ai/ui-polish-merged-prs.png',
       width: 780,
       alt: 'Three of my merged pull requests in the production UI repo: matching the Advanced Search key message step to Figma, adding UI and UX change guidelines to CLAUDE.md, and correcting a comment about the trash button.',
       caption: 'Three of my 14 merged PRs, from September and October 2026.',
