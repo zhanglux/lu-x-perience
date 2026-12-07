@@ -3,20 +3,23 @@
 //
 // Written for a design hiring manager with two minutes. The hero states the
 // point and draws the loop the work runs in; each stage of the loop links to
-// its card. Cards are grouped by how far the work got: in daily use, or still
-// an experiment. Every card links to a deeper page. All copy lives in
+// its card. Cards run in loop order, 01 Input to 05 Monitor, and a badge beside
+// each title says how far the work got: in daily use, or still an experiment.
+// Every card links to a deeper page. As you scroll, LoopScroll draws a line from
+// card to card and unfolds each card once. All copy lives in
 // working-with-ai/content.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ArrowLeft, ArrowUp } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from './aria';
-import { CARDS, COLOPHON, GROUPS, HERO, NEXT } from './working-with-ai/content';
+import { CARDS, COLOPHON, HERO, NEXT, STAGES, STORIES } from './working-with-ai/content';
 import { LoopDiagram } from './working-with-ai/LoopDiagram';
+import { LoopScroll } from './working-with-ai/LoopScroll';
 import { StageCard, eyebrow, focusRing } from './working-with-ai/StageCard';
 
 export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBasePath?: string }) {
-  let shown = 0;
+  const cards = STAGES.map((stage) => CARDS.find((card) => card.stage === stage.id)!);
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
@@ -48,32 +51,24 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
             <LoopDiagram />
           </header>
 
-          {GROUPS.map((group) => (
-            <section
-              key={group.id}
-              id={group.anchor}
-              aria-labelledby={`${group.anchor}-h`}
-              className="mt-16 scroll-mt-6"
+          <section
+            id={STORIES.anchor}
+            aria-labelledby={`${STORIES.anchor}-h`}
+            className="mt-16 scroll-mt-6"
+          >
+            <h2
+              id={`${STORIES.anchor}-h`}
+              className="text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
             >
-              <h2
-                id={`${group.anchor}-h`}
-                className="text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
-              >
-                {group.heading}
-              </h2>
-              <p className="mt-2 text-base leading-7 text-foreground/85">{group.intro}</p>
-              <div className="mt-8 space-y-8">
-                {CARDS.filter((card) => card.group === group.id).map((card) => (
-                  <StageCard
-                    key={card.slug}
-                    card={card}
-                    siteBasePath={siteBasePath}
-                    flip={shown++ % 2 === 1}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
+              {STORIES.heading}
+            </h2>
+            <p className="mt-2 text-base leading-7 text-foreground/85">{STORIES.intro}</p>
+            <LoopScroll stages={cards.map((card) => card.stage)}>
+              {cards.map((card, i) => (
+                <StageCard key={card.slug} card={card} siteBasePath={siteBasePath} flip={i % 2 === 1} />
+              ))}
+            </LoopScroll>
+          </section>
 
           <section id="whats-next" aria-labelledby="whats-next-h" className="mt-16 scroll-mt-6">
             <p className={`${eyebrow} text-primary-strong`}>The next turn of the loop</p>

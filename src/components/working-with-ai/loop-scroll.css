@@ -1,0 +1,113 @@
+/*
+ * Scrolling through the loop on /working-with-ai (see LoopScroll.tsx).
+ *
+ * Each card keeps its full height. Only the parts marked .wwai-unfold open, so the
+ * page never changes height. Closed parts are clipped and transparent, never
+ * display: none, so screen readers and find-in-page still reach them.
+ */
+
+.wwai-item {
+  position: relative;
+  /* Where the dot sits: beside the stage label from md up, on the card's top edge below. */
+  --dot-top: 0px;
+}
+
+@media (min-width: 768px) {
+  .wwai-item {
+    padding-left: 2.5rem;
+    --dot-top: 2.25rem;
+  }
+}
+
+.wwai-gap {
+  height: 4rem;
+}
+
+@media (min-width: 768px) {
+  .wwai-gap {
+    height: 5rem;
+  }
+}
+
+/* The dashed line from the previous dot to this card's dot. JS sets its height and --p. */
+.wwai-seg {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--dot-top));
+  width: 0;
+  border-left: 2px dashed var(--primary-strong);
+  transform: scaleY(var(--p, 0));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.wwai-dot {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: var(--dot-top);
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem 0 0 -0.4375rem;
+  border-radius: 9999px;
+  border: 2px solid var(--line-strong);
+  background: var(--background);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.wwai-item[data-reached] > .wwai-dot {
+  border-color: var(--primary-strong);
+  background: var(--primary-strong);
+}
+
+@media (min-width: 768px) {
+  .wwai-seg,
+  .wwai-dot {
+    left: 1.25rem;
+  }
+  .wwai-seg {
+    margin-left: -1px;
+  }
+}
+
+/* Unfolding. */
+.wwai-unfold {
+  transition:
+    clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-fold='closed'] .wwai-unfold {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+}
+
+[data-fold='closed'] figure.wwai-unfold {
+  transform: translateY(-0.875rem);
+}
+
+/* Opened by a link or by keyboard focus: show it at once. */
+[data-instant] .wwai-unfold {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwai-unfold,
+  .wwai-dot {
+    transition: none;
+  }
+}
+
+/* On paper, every card prints in full and the tracker stays off the page. */
+@media print {
+  [data-fold='closed'] .wwai-unfold {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [data-loop-tracker] {
+    display: none;
+  }
+}
