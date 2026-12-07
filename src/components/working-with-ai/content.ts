@@ -409,7 +409,7 @@ export const CARDS: StoryCard[] = [
         placeholder: 'skill overview page',
       },
       'what-happened': {
-        src: '/working-with-ai/design-qa-claude-md-slack.png',
+        src: '/working-with-ai/design-qa-claude-md-slack-v2.png',
         width: 638,
         alt: 'My Slack post to the engineers on 27 October. It says I added a small UI and UX Changes section to CLAUDE.md so Claude follows consistent design practices, and lists what it covers: working from Figma or screenshots, planning bigger changes, using design system components and tokens, covering interaction states and WCAG 2.1 AA, checking changes against the design, and small iterations with before and after screenshots. It asks whether the top-level file is the right place for it. The post has 4 replies.',
         caption: 'Asking the engineers before changing a file that every Claude Code session reads. I blurred the PR link and colleagues’ photos.',
