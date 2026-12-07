@@ -40,7 +40,7 @@ function scrollToWork(event: React.MouseEvent<Element>) {
 /** `onPortraitAssembled` fires once, when the portrait's tiles have landed. */
 export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => void }) {
   return (
-    <header data-tiles-hover className="relative px-6 pt-12 pb-10 md:pt-20 md:pb-14">
+    <header data-tiles-hover className="relative overflow-x-clip px-6 pt-12 pb-10 md:pt-20 md:pb-14">
       <div className="relative max-w-7xl mx-auto flex flex-col-reverse gap-8 md:flex-row md:items-start md:justify-between">
         <div data-tiles-quiet className="max-w-3xl space-y-5">
           <p className="font-mono text-sm text-muted-foreground">London, UK</p>

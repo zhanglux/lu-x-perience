@@ -39,7 +39,16 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {/* The first stop for keyboard users: jumps past the page's links to its content. */}
+        <a
+          href="#main"
+          className="sr-only rounded-control bg-foreground px-3 py-2 font-mono text-sm font-medium text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

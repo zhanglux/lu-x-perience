@@ -846,7 +846,20 @@ function BackfillModal({ frame, reduced }: { frame: Frame; reduced: boolean }) {
 
 // ── The cursor ───────────────────────────────────────────────────────────────
 
-export function Cursor({ x, y, pressing, reduced }: { x: number; y: number; pressing: boolean; reduced: boolean }) {
+export function Cursor({
+  x,
+  y,
+  pressing,
+  reduced,
+  ring = C.primary,
+}: {
+  x: number;
+  y: number;
+  pressing: boolean;
+  reduced: boolean;
+  /** Colour of the ripple when it clicks. */
+  ring?: string;
+}) {
   return (
     <div
       style={{
@@ -873,7 +886,7 @@ export function Cursor({ x, y, pressing, reduced }: { x: number; y: number; pres
               width: 32,
               height: 32,
               borderRadius: 99,
-              background: C.primary,
+              background: ring,
             }}
           />
         )}

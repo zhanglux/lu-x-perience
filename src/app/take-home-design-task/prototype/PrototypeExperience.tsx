@@ -798,7 +798,7 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
           </Button>
         </aside>
 
-        <main
+        <main id="main" tabIndex={-1}
           className={`flex-1 px-10 py-8 min-h-0 flex flex-col ${
             step === 'workspace'
               ? 'overflow-hidden max-xl:overflow-x-auto'

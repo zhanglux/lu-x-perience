@@ -846,7 +846,7 @@ export function SearchEvolutionView({
     <div className="min-h-screen bg-background text-foreground antialiased">
       <style>{BOOK_CSS}</style>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <StoryBook
           build={build}
           chapters={CHAPTERS}

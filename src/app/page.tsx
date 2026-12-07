@@ -171,7 +171,7 @@ export default function Portfolio() {
     <div className="relative isolate min-h-screen flex flex-col bg-background">
       <PageTiles play={portraitDone} />
       <HomeHero onPortraitAssembled={() => setPortraitDone(true)} />
-      <main className="flex-1 pb-36">
+      <main id="main" tabIndex={-1} className="flex-1 pb-36">
         <WorkGrid />
 
         <About />
