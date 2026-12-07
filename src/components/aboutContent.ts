@@ -17,7 +17,7 @@ export interface AboutPoint {
 export const aboutPoints: AboutPoint[] = [
   {
     title: 'I go looking for the problem.',
-    body: 'I start with users and the business, not the screen.',
+    body: 'Before I design anything, I find out what users need and what the business needs.',
     evidence: 'journal-onboarding',
   },
   {

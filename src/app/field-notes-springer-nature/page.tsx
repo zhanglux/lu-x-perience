@@ -17,7 +17,7 @@ export default function FieldNotesSpringerNatureRedirect() {
   return (
     <>
       <meta httpEquiv="refresh" content={`0; url=${target}`} />
-      <main className="mx-auto max-w-xl px-6 py-24 text-sm text-muted-foreground">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-xl px-6 py-24 text-sm text-muted-foreground">
         <p>
           The Springer Nature projects now each have their own page.{' '}
           <Link href={target} className="text-foreground underline decoration-primary decoration-2 underline-offset-4">

@@ -823,25 +823,27 @@ export function CustomLogicChart({ mark }: { mark?: 'Nov' }) {
           </div>
         ))}
       </div>
-      <table className="sr-only">
-        <caption>Custom Logic searches created per month in 2026</caption>
-        <thead>
-          <tr>
-            <th scope="col">Month</th>
-            <th scope="col">Searches created</th>
-            <th scope="col">Share of all new searches</th>
-          </tr>
-        </thead>
-        <tbody>
-          {CUSTOM_LOGIC_MONTHS.map((m) => (
-            <tr key={m.month}>
-              <th scope="row">{m.month}</th>
-              <td>{m.count}</td>
-              <td>{m.share}%</td>
+      <div className="sr-only">
+        <table>
+          <caption>Custom Logic searches created per month in 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              <th scope="col">Searches created</th>
+              <th scope="col">Share of all new searches</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {CUSTOM_LOGIC_MONTHS.map((m) => (
+              <tr key={m.month}>
+                <th scope="row">{m.month}</th>
+                <td>{m.count}</td>
+                <td>{m.share}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <figcaption className="mt-3 text-[12px] leading-5 text-muted-foreground">
         <span className="mr-1 inline-block size-2 rounded-[2px] bg-foreground/15" aria-hidden="true" />{' '}
         Grey: before the launch on 11 March, an older grouped search type that a few accounts

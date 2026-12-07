@@ -456,7 +456,7 @@ export function QuickDemo({ moreHref }: { moreHref: string }) {
         </p>
         <a
           href={moreHref}
-          className="ds-focus mt-2 inline-block rounded text-[13px] font-semibold underline"
+          className="ds-focus mt-1.5 inline-block rounded py-0.5 text-[13px] font-semibold underline"
           style={{ color: 'var(--ds-color-product-ube-800)' }}
         >
           See every size and component

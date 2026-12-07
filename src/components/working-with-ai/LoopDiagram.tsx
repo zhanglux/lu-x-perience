@@ -79,8 +79,8 @@ export function LoopDiagram({ compact = false, className = '' }: { compact?: boo
 
   const ring = (
     <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-      <circle cx="50" cy="50" r={R - 9} fill="var(--pink-soft)" opacity="0.55" />
-      <circle cx="50" cy="50" r={R} fill="none" stroke="var(--line-strong)" strokeWidth="0.5" />
+      <circle cx="50" cy="50" r={R - 9} fill="var(--card-hover)" />
+      <circle cx="50" cy="50" r={R} fill="none" stroke="var(--primary)" strokeWidth="0.6" />
       {ARROWS.map((arrow) => (
         <path
           key={arrow.deg}
@@ -95,8 +95,8 @@ export function LoopDiagram({ compact = false, className = '' }: { compact?: boo
       ))}
       {!reduced && (
         <g ref={dot}>
-          <circle cx="50" cy={50 - R} r="3.6" fill="var(--pink-glow)" />
-          <circle cx="50" cy={50 - R} r="1.7" fill="var(--pink)" />
+          <circle cx="50" cy={50 - R} r="3.6" fill="var(--primary-strong)" opacity="0.18" />
+          <circle cx="50" cy={50 - R} r="1.7" fill="var(--primary-strong)" />
         </g>
       )}
     </svg>
@@ -125,7 +125,7 @@ export function LoopDiagram({ compact = false, className = '' }: { compact?: boo
             className={`absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border font-mono text-2xs transition-colors duration-300 ${
               i === active
                 ? 'border-primary-strong bg-primary-strong text-primary-foreground'
-                : 'border-line-strong bg-surface text-muted-foreground'
+                : 'border-primary bg-surface text-muted-foreground'
             }`}
           >
             {i + 1}
@@ -163,7 +163,7 @@ export function LoopDiagram({ compact = false, className = '' }: { compact?: boo
                 className={`block whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium outline-none transition-colors duration-300 data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary ${
                   i === active
                     ? 'border-primary-strong bg-primary-strong text-primary-foreground'
-                    : 'border-line-strong bg-surface text-foreground data-hovered:border-primary-strong'
+                    : 'border-primary bg-surface text-foreground data-hovered:border-primary-strong'
                 }`}
               >
                 {node.stage.label}
