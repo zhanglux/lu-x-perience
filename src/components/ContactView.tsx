@@ -29,7 +29,7 @@ export function ContactView() {
               rel="noopener noreferrer"
               className="break-all text-foreground hover:text-primary-strong transition-colors"
             >
-              @zhanglux
+              @zhanglux <span className="sr-only">(opens in a new tab)</span>
             </a>
             <div className="text-xs text-muted-foreground">
               Source code for this site
@@ -47,7 +47,7 @@ export function ContactView() {
               rel="noopener noreferrer"
               className="break-all text-foreground hover:text-primary-strong transition-colors"
             >
-              www.linkedin.com/in/zhanglux
+              www.linkedin.com/in/zhanglux <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </div>

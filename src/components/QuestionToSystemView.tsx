@@ -145,7 +145,7 @@ export function QuestionToSystemView({
           </span>
         </nav>
 
-        <main>
+        <main id="main" tabIndex={-1}>
           <header className="mt-10 max-w-3xl lg:mt-14">
             <p className="text-sm font-medium text-primary-strong">Signal AI · Search 2.0 · 2026</p>
             {/* Same size and weight as the other case study headings. From md up the

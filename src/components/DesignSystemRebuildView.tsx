@@ -260,7 +260,7 @@ export function DesignSystemRebuildView({
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
         precedence="default"
       />
-      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="space-y-8">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <a href={homeHref} className="transition-colors hover:text-primary-strong">

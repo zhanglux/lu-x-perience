@@ -338,7 +338,7 @@ export function ScanPage({
       </div>
 
       {/* ── Hero: the outcome, my role and the before / after, in one view ──── */}
-      <header className="mt-10 grid items-start gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <header className="mt-10 grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div>
           <p className="text-sm font-medium text-primary-strong">
             Signal AI · Search redesign · 2021–2026

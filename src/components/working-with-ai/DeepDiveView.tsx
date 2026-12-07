@@ -60,7 +60,7 @@ export function DeepDiveView({
           </span>
         </nav>
 
-        <main>
+        <main id="main" tabIndex={-1}>
           <header className="mt-8 overflow-hidden rounded-panel border border-line-subtle bg-surface lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:items-stretch">
             <div className="wwai-scene-bg order-2 flex items-center px-4 py-6 sm:px-8 lg:border-l lg:border-line-subtle lg:py-8">
               <StageScene stage={card.stage} />

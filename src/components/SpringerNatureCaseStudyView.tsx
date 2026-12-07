@@ -27,7 +27,7 @@ export function SpringerNatureCaseStudyView({
   const href = `/${study.slug}`;
 
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6">
         <SpringerNatureBreadcrumb siteBasePath={siteBasePath} href={href} title={study.title} />
 

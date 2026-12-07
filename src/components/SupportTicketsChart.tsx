@@ -101,23 +101,25 @@ export function SupportTicketsChart() {
           )}
         </div>
 
-        <table className="sr-only">
-          <caption>Support tickets from authors, per week</caption>
-          <thead>
-            <tr>
-              <th scope="col">Week of</th>
-              <th scope="col">Tickets</th>
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((w) => (
-              <tr key={w.label}>
-                <td>{w.label}</td>
-                <td>{w.count}</td>
+        <div className="sr-only">
+          <table>
+            <caption>Support tickets from authors, per week</caption>
+            <thead>
+              <tr>
+                <th scope="col">Week of</th>
+                <th scope="col">Tickets</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {weeks.map((w) => (
+                <tr key={w.label}>
+                  <td>{w.label}</td>
+                  <td>{w.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
       <figcaption className="text-xs leading-5 text-muted-foreground">
         Weekly tickets climbed from around 60 in autumn 2019 to a peak of 375 in the week of 3 May

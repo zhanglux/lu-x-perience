@@ -15,6 +15,8 @@ export interface Project {
   /** Card image, relative to the site base path. */
   image: string;
   imageAlt: string;
+  /** Up to three headline results, shown on the homepage card. Short labels: they sit in narrow columns. */
+  highlights?: { value: string; label: string }[];
 }
 
 /** Single source of truth for the case studies, in display order. */
@@ -196,19 +198,42 @@ export interface ProjectGroup {
   projects: Project[];
 }
 
-/** Homepage groups, in display order. The first project of the first group is the large featured card. */
-export const homeGroups: ProjectGroup[] = [
-  {
-    id: 'recent-work',
-    heading: 'Recent work',
-    projects: [
-      byKey('working-with-ai'),
-      byKey('question-to-system'),
-      byKey('the-search-evolution'),
-      byKey('design-system-rebuild'),
-      takeHomeProject,
-    ],
-  },
+/** Short headline results for the homepage cards, taken from each case study's own figures. */
+const highlights: Partial<Record<ChildPageKey, Project['highlights']>> = {
+  'working-with-ai': [
+    { value: '89', label: 'Prototypes since January 2025' },
+    { value: '19', label: 'Projects prototyped' },
+    { value: '14', label: 'UI polish PRs merged in 2026' },
+  ],
+  'question-to-system': [
+    { value: '$1.15M', label: 'Renewal revenue influenced in beta' },
+    { value: '~35×', label: 'Cheaper to run' },
+    { value: '5 → 106', label: 'Clients, from beta to rollout' },
+  ],
+  'the-search-evolution': [
+    { value: '24.8k', label: 'Searches built with groups' },
+    { value: '21.6%', label: 'Of new searches in November' },
+    { value: '23%', label: 'Of organisations used Ask AIQ' },
+  ],
+  'design-system-rebuild': [
+    { value: '40', label: 'Components in 21 families' },
+    { value: '802', label: 'Design tokens' },
+    { value: '21', label: 'Usage guides' },
+  ],
+};
+
+const featured = (key: ChildPageKey): Project => ({ ...byKey(key), highlights: highlights[key] });
+
+/** Recent work: the large staggered cards at the top of the homepage. */
+export const homeFeatured: Project[] = [
+  featured('working-with-ai'),
+  featured('question-to-system'),
+  featured('the-search-evolution'),
+  featured('design-system-rebuild'),
+];
+
+/** Earlier work: the compact list with a preview. Each group's id is an anchor on the homepage. */
+export const homeEarlier: ProjectGroup[] = [
   {
     id: 'springer-nature',
     heading: 'Springer Nature · 2018 – 2021',
@@ -220,5 +245,10 @@ export const homeGroups: ProjectGroup[] = [
       byKey('journal-onboarding'),
       byKey('designing-with-the-team'),
     ],
+  },
+  {
+    id: 'interview-task',
+    heading: 'Interview task',
+    projects: [takeHomeProject],
   },
 ];

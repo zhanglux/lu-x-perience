@@ -392,25 +392,27 @@ export function JourneyMapChart({
           </div>
         </div>
 
-        <table className="sr-only">
-          <caption>Author satisfaction at each stage, before the project and after the first release</caption>
-          <thead>
-            <tr>
-              <th scope="col">Stage</th>
-              <th scope="col">Before</th>
-              <th scope="col">After</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stages.map((s) => (
-              <tr key={s.short}>
-                <th scope="row">{s.need}</th>
-                <td>{levels[s.before.level].label}</td>
-                <td>{levels[s.after.level].label}</td>
+        <div className="sr-only">
+          <table>
+            <caption>Author satisfaction at each stage, before the project and after the first release</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {stages.map((s) => (
+                <tr key={s.short}>
+                  <th scope="row">{s.need}</th>
+                  <td>{levels[s.before.level].label}</td>
+                  <td>{levels[s.after.level].label}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
       <figcaption className="text-xs leading-5 text-muted-foreground">
         {caption ??

@@ -1,0 +1,39 @@
+/* The homepage card's Arla animation (ArlaCardAnimation.tsx). Every element's
+   resting style is the last frame; the keyframes only say where it starts. So
+   with reduced motion (animations off) the card shows the finished dawn. */
+
+.ac * { transform-box: fill-box; }
+.ac-paused * { animation-play-state: paused !important; }
+
+.ac-fadein { animation: ac-fadein 900ms ease-out var(--d, 0s) both; }
+.ac-fadeout { opacity: 0; animation: ac-fadeout 700ms ease-out var(--d, 0s) both; }
+.ac-pop { transform-origin: 50% 100%; animation: ac-pop 520ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0s) both; }
+.ac-rise { animation: ac-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+.ac-sun { animation: ac-sun 2000ms cubic-bezier(0.25, 0.6, 0.2, 1) var(--d, 0s) both; }
+.ac-dawn { animation: ac-fadein 1800ms ease-in-out var(--d, 0s) both; }
+.ac-feather { opacity: 0; transform-origin: 50% 50%; animation: ac-feather 1500ms ease-in-out var(--d, 0s) both; }
+.ac-fly { animation: ac-fly 1600ms cubic-bezier(0.3, 0.6, 0.3, 1) var(--d, 0s) both; }
+.ac-flap { transform-origin: 50% 50%; animation: ac-flap 380ms ease-in-out var(--d, 0s) 6 alternate both; }
+
+@keyframes ac-fadein { from { opacity: 0; } }
+@keyframes ac-fadeout { from { opacity: 1; } }
+@keyframes ac-pop { from { opacity: 0; transform: translateY(8px) scale(0.6); } }
+@keyframes ac-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ac-sun { from { transform: translateY(70px); } }
+@keyframes ac-feather {
+  0% { opacity: 0; transform: translate(30px, -40px) rotate(-30deg); }
+  15% { opacity: 1; }
+  45% { transform: translate(10px, -14px) rotate(18deg); }
+  85% { opacity: 1; transform: translate(0, 0) rotate(-6deg); }
+  100% { opacity: 0; transform: translate(0, 4px) rotate(0deg); }
+}
+@keyframes ac-fly { from { opacity: 0; transform: translate(-150px, 50px) scale(0.6); } }
+@keyframes ac-flap { to { transform: scaleY(0.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ac * { animation: none !important; }
+}
+
+/* An invisible timer the length of the story; the step labels read its clock. */
+.ac-clock { animation: ac-clock 7200ms linear both; }
+@keyframes ac-clock { from { opacity: 0; } to { opacity: 0; } }

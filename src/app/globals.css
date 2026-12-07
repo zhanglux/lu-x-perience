@@ -16,10 +16,15 @@ body {
    buttons, code and uppercase labels. In the base layer so font-body / font-mono
    utilities can still override it. */
 @layer base {
-  /* Selected text: the blush wash with plum ink. */
+  /* Selected text: slate with primary-foreground ink. */
   ::selection {
-    background: var(--pink-soft);
-    color: var(--primary-strong);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* The skip link moves focus to <main>; the page itself needs no ring. */
+  main:focus {
+    outline: none;
   }
 
   h1, h2, h3, h4, h5, h6,

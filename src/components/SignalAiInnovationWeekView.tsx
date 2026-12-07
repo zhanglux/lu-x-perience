@@ -47,7 +47,7 @@ export function SignalAiInnovationWeekView({
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
         <nav className="text-sm text-muted-foreground flex items-center gap-2 flex-wrap">
           <a href={homeHref} className="hover:text-primary-strong transition-colors">
@@ -116,7 +116,7 @@ export function SignalAiInnovationWeekView({
                   >
                     <img
                       src={project.image}
-                      alt={`${project.name} — click to watch the walkthrough`}
+                      alt={`${project.name}: watch the walkthrough. Opens in a new tab.`}
                       className="w-full"
                       draggable={false}
                     />
@@ -176,7 +176,7 @@ export function SignalAiInnovationWeekView({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm font-medium text-primary-strong transition-colors data-hovered:underline outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
                   >
-                    {project.linkLabel ?? 'View deck'} ↗
+                    {project.linkLabel ?? 'View deck'} ↗ <span className="sr-only">(opens in a new tab)</span>
                   </Link>
                 )}
               </div>

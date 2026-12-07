@@ -14,7 +14,7 @@ export function TakeHomeDesignTaskView({
   const prototypeHref = `${siteBasePath}/take-home-design-task/prototype`;
 
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-background text-foreground antialiased">
       <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
         <nav className="text-sm text-muted-foreground flex items-center gap-2 flex-wrap">
           <a href={homeHref} className="hover:text-primary-strong transition-colors">

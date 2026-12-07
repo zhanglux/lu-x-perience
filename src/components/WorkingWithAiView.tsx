@@ -34,7 +34,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
           </span>
         </nav>
 
-        <main>
+        <main id="main" tabIndex={-1}>
           <header
             id="loop"
             className="mt-10 grid scroll-mt-6 items-center gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16"

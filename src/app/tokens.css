@@ -3,7 +3,8 @@
 :root {
   --background: #fdfdfc;
   --surface: #ffffff;
-  --card: rgba(190, 112, 165, 0.1);
+  --card: #f7f6f8;
+  --card-hover: rgba(190, 112, 165, 0.1);
   --secondary: #f2f1f4;
   --muted: #dcdae2;
   --foreground: #1b1a21;
@@ -37,6 +38,7 @@
 .dark {
   --background: #121117;
   --surface: #1b1a21;
+  --card: #1e1d25;
   --secondary: #22212a;
   --muted: #2e2c38;
   --foreground: #f2f1f4;
@@ -177,6 +179,7 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-foreground: var(--foreground);
