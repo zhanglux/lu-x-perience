@@ -36,6 +36,21 @@ export const projects: Project[] = [
   },
   {
     id: '002',
+    name: 'How I work with AI as a solo designer',
+    description:
+      'Experiments since January 2025 in working with AI as the only designer on a team with no frontend specialist: which ones the team came to rely on, and which are still version 1.',
+    company: 'Signal AI',
+    tags: ['AI workflow', 'Design QA', 'Prototyping in code'],
+    status: 'In progress',
+    year: '2025 to 2026',
+    path: '/working-with-ai',
+    childKey: 'working-with-ai',
+    // The card plays the design loop instead of showing a picture.
+    image: '',
+    imageAlt: '',
+  },
+  {
+    id: '003',
     name: 'Redesigning search',
     description:
       'Five years taking search from hand-written Boolean strings to asking a plain question.',
@@ -50,7 +65,7 @@ export const projects: Project[] = [
       'Before and after: the old dark Boolean search screen behind the new key message analysis flow.',
   },
   {
-    id: '003',
+    id: '004',
     name: 'Design System Rebuild',
     description:
       'Replacing Material UI with a token system and component library built on React Aria after a rebrand.',
@@ -64,7 +79,7 @@ export const projects: Project[] = [
     imageAlt: 'Colour palettes, spacing scale and icon set from the new visual language.',
   },
   {
-    id: '004',
+    id: '005',
     name: 'Innovation Week Prototypes',
     description:
       'Two AI tools from company hack weeks: a chat-based search builder, and demo workspaces generated from a Slack voice note.',
@@ -78,7 +93,7 @@ export const projects: Project[] = [
     imageAlt: 'Saved Search Wizard building a structured search from a chat prompt.',
   },
   {
-    id: '005',
+    id: '006',
     name: 'Nature article collections: grid vs list',
     description:
       'Usage data suggested the collection page grid slowed readers down. A timed test showed the new list was faster on every viewport.',
@@ -93,7 +108,7 @@ export const projects: Project[] = [
       'The redesigned Nature Outlook collection page on lymphoma, shown as a list of articles on two phones, a laptop and a tablet.',
   },
   {
-    id: '006',
+    id: '007',
     name: 'Manuscript tracking for authors',
     description:
       'Making peer review status visible to authors on a platform handling 4,000+ submissions a month.',
@@ -108,7 +123,7 @@ export const projects: Project[] = [
       'The Submissions Manager author dashboard: manuscripts in progress with their current status and next action, a mobile view of the same list, and close-ups of the status tabs and requests for amendments, payment details and licence.',
   },
   {
-    id: '007',
+    id: '008',
     name: 'Springer journal redesign',
     description:
       'Research to find the real user problems behind a new platform for thousands of journals, then a journal homepage released step by step.',
@@ -123,7 +138,7 @@ export const projects: Project[] = [
       'The redesigned Springer journal homepage, showing the journal Rare Metals on a laptop, a phone and a tablet.',
   },
   {
-    id: '008',
+    id: '009',
     name: 'End-to-end journal onboarding',
     description:
       'Mapped how journals get onto a new peer review platform, then helped the team decide what to solve first and how to measure it.',
@@ -138,7 +153,7 @@ export const projects: Project[] = [
       'The journal onboarding admin tool: user goals and tasks beside wireframes for choosing a journal pattern and configuring its settings.',
   },
   {
-    id: '009',
+    id: '010',
     name: 'Designing with the team',
     description:
       'Getting delivery teams to share the design work: habits that kept users in view, remote sketching sessions, and design sessions that reached across teams.',
@@ -188,6 +203,7 @@ export const homeGroups: ProjectGroup[] = [
     heading: 'Recent work',
     projects: [
       byKey('question-to-system'),
+      byKey('working-with-ai'),
       byKey('the-search-evolution'),
       byKey('design-system-rebuild'),
       takeHomeProject,
