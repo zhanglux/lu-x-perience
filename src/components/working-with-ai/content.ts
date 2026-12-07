@@ -76,7 +76,7 @@ export interface StoryCard {
   slug: string;
   stage: StageId;
   group: 'daily' | 'experiment';
-  /** Small tag beside the stage: how far along this piece of work is. */
+  /** Badge beside the title: how far along this piece of work is. */
   status: string;
   heading: string;
   /** A second line under the heading, set in code type. */
@@ -109,10 +109,12 @@ export const HERO = {
   role: 'Sole product designer · Team with no frontend specialist',
 };
 
-export const GROUPS: { id: StoryCard['group']; anchor: string; heading: string; intro: string }[] = [
-  { id: 'daily', anchor: 'in-daily-use', heading: 'In daily use', intro: 'Work the team relied on.' },
-  { id: 'experiment', anchor: 'experiments', heading: 'Experiments', intro: 'Tools that are still early versions.' },
-];
+/** The heading over the cards, which run in loop order: 01 Input to 05 Monitor. */
+export const STORIES = {
+  anchor: 'the-loop',
+  heading: 'The loop, stage by stage',
+  intro: 'Each card shows where the work got to: in daily use, or still an experiment.',
+};
 
 export const CARDS: StoryCard[] = [
   {

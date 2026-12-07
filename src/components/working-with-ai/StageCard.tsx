@@ -147,6 +147,23 @@ export function ComparisonTable({
   );
 }
 
+/** How far along the work is: a solid badge for daily use, a dashed one for an experiment. */
+export function StatusBadge({ card, className = '' }: { card: StoryCard; className?: string }) {
+  const experiment = card.group === 'experiment';
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono text-2xs ${
+        experiment
+          ? 'border-dashed border-line-strong bg-background text-foreground'
+          : 'border-primary-strong bg-primary-strong text-primary-foreground'
+      } ${className}`}
+    >
+      {card.status}
+    </span>
+  );
+}
+
+// scroll-mt-14 keeps a card clear of the loop tracker's top bar when you jump to it.
 export function StageCard({
   card,
   siteBasePath,
@@ -165,11 +182,11 @@ export function StageCard({
     <article
       id={card.slug}
       aria-labelledby={`${card.slug}-h`}
-      className={`flex scroll-mt-6 flex-col overflow-hidden rounded-card border bg-card ${
+      className={`flex scroll-mt-14 flex-col overflow-hidden 2xl:scroll-mt-6 rounded-card border bg-card ${
         experiment ? 'border-dashed border-line-strong' : 'border-line-subtle'
       } ${wide ? '' : flip ? 'md:flex-row-reverse' : 'md:flex-row'}`}
     >
-      <figure className={`flex flex-col gap-2 p-4 md:p-6 ${wide ? 'md:pb-0' : 'md:w-5/12'}`}>
+      <figure className={`wwai-unfold flex flex-col gap-2 p-4 md:p-6 ${wide ? 'md:pb-0' : 'md:w-5/12'}`}>
         <MediaSlot
           media={card.media}
           siteBasePath={siteBasePath}
@@ -192,21 +209,22 @@ export function StageCard({
           <p className={`${eyebrow} text-primary-strong`}>
             {stage.n} · {stage.label}
           </p>
-          <p className="rounded-full border border-line-strong bg-background px-2.5 py-0.5 font-mono text-2xs text-foreground">
-            {card.status}
-          </p>
         </div>
 
-        <h3
-          id={`${card.slug}-h`}
-          className="mt-3 text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl"
-        >
-          {card.heading}
-        </h3>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3
+            id={`${card.slug}-h`}
+            className="text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl"
+          >
+            {card.heading}
+          </h3>
+          <StatusBadge card={card} />
+        </div>
         {card.subheading && (
           <p className="mt-1 font-mono text-xs text-muted-foreground">{card.subheading}</p>
         )}
 
+        <div className="wwai-unfold flex flex-1 flex-col">
         <p className="mt-4 text-sm leading-6 text-foreground">
           {card.problem} {card.built}
         </p>
@@ -247,6 +265,7 @@ export function StageCard({
             aria-hidden="true"
           />
         </Link>
+        </div>
       </div>
     </article>
   );

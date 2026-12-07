@@ -8,7 +8,7 @@ import { Link } from '../aria';
 import { Placeholder } from './Placeholder';
 import { SectionMenu } from './SectionMenu';
 import { StageScene, stageClass } from './scenes/StageScene';
-import { ComparisonTable, MediaSlot, MiniRing, eyebrow, focusRing } from './StageCard';
+import { ComparisonTable, MediaSlot, MiniRing, StatusBadge, eyebrow, focusRing } from './StageCard';
 import { BASE_PATH, DEEP_DIVE_SECTIONS, STAGES, cardBySlug, stageOf, type Media, type StoryCard } from './content';
 
 /** An image within a deep-dive section, shown whole beside the section's text from lg up. */
@@ -71,11 +71,9 @@ export function DeepDiveView({
                 <p className={`${eyebrow} text-[color:var(--stage)]`}>
                   {stage.n} · {stage.label}
                 </p>
-                <p className="rounded-full border border-line-strong bg-background px-2.5 py-0.5 font-mono text-2xs text-foreground">
-                  {card.status}
-                </p>
               </div>
               <h1 className="mt-5 text-balance text-page-title-sm sm:text-page-title">{card.heading}</h1>
+              <StatusBadge card={card} className="mt-3 w-fit" />
               {card.subheading && (
                 <p className="mt-2 font-mono text-sm text-muted-foreground">{card.subheading}</p>
               )}
