@@ -21,21 +21,6 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: '001',
-    name: 'From a customer’s question to the coverage that matters, cheaply and at scale',
-    description:
-      'A tagging agent that guides customers from a plain question to the coverage they need: four problems, what we designed, and what testing taught us.',
-    company: 'Signal AI',
-    tags: ['Product Design', 'AI/LLM', 'Interactive prototype'],
-    status: 'In progress',
-    year: '2026',
-    path: '/question-to-system',
-    childKey: 'question-to-system',
-    // The card plays an animation instead of showing a picture.
-    image: '',
-    imageAlt: '',
-  },
-  {
-    id: '002',
     name: 'How I work with AI as a solo designer',
     description:
       'Experiments since January 2025 in working with AI as the only designer on a team with no frontend specialist: which ones the team came to rely on, and which are still version 1.',
@@ -46,6 +31,21 @@ export const projects: Project[] = [
     path: '/working-with-ai',
     childKey: 'working-with-ai',
     // The card plays the design loop instead of showing a picture.
+    image: '',
+    imageAlt: '',
+  },
+  {
+    id: '002',
+    name: 'From a customer’s question to the coverage that matters, cheaply and at scale',
+    description:
+      'A tagging agent that guides customers from a plain question to the coverage they need: four problems, what we designed, and what testing taught us.',
+    company: 'Signal AI',
+    tags: ['Product Design', 'AI/LLM', 'Interactive prototype'],
+    status: 'In progress',
+    year: '2026',
+    path: '/question-to-system',
+    childKey: 'question-to-system',
+    // The card plays an animation instead of showing a picture.
     image: '',
     imageAlt: '',
   },
@@ -202,8 +202,8 @@ export const homeGroups: ProjectGroup[] = [
     id: 'recent-work',
     heading: 'Recent work',
     projects: [
-      byKey('question-to-system'),
       byKey('working-with-ai'),
+      byKey('question-to-system'),
       byKey('the-search-evolution'),
       byKey('design-system-rebuild'),
       takeHomeProject,
