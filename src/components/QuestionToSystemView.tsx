@@ -15,9 +15,9 @@ import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from './aria';
 import {
   CHAPTERS,
-  LEARN_METHOD,
   OUTCOMES,
   PRINCIPLES,
+  RESEARCH,
   type Chapter,
 } from './question-to-system/content';
 import { CardAnimation } from './question-to-system/CardAnimation';
@@ -39,8 +39,11 @@ const DEMOS: Record<Chapter['id'], (className: string) => ReactNode> = {
 function ChapterCard({ chapter }: { chapter: Chapter }) {
   const lines = [
     { label: 'Problem', text: chapter.problem },
+    { label: 'Limit', text: chapter.limit },
     { label: 'Design', text: chapter.solution },
-    { label: 'Learning', text: chapter.learning, note: 'From research synthesis' },
+    chapter.status === 'proposal'
+      ? { label: 'Next', text: chapter.change }
+      : { label: 'Testing', text: chapter.change },
   ];
   return (
     <section
@@ -53,9 +56,16 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
       </div>
 
       <div className="flex flex-1 flex-col justify-center p-6 md:p-8">
-        <p className={`${eyebrow} text-primary-strong`}>
-          {chapter.n} · {chapter.name}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className={`${eyebrow} text-primary-strong`}>
+            {chapter.n} · {chapter.name}
+          </p>
+          {chapter.status === 'proposal' && (
+            <span className="rounded-full border border-line-strong px-2.5 py-0.5 font-mono text-2xs text-muted-foreground">
+              Design proposal, not live yet
+            </span>
+          )}
+        </div>
         <h2
           id={`${chapter.id}-h`}
           className="mt-2 text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl"
@@ -67,14 +77,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
           {lines.map((line) => (
             <div key={line.label} className="grid gap-x-4 gap-y-1 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
               <dt className={`${eyebrow} pt-1 text-muted-foreground`}>{line.label}</dt>
-              <dd className="text-sm leading-6 text-foreground">
-                {line.text}
-                {line.note && (
-                  <span className="mt-1.5 block font-mono text-2xs text-primary-strong">
-                    {line.note}
-                  </span>
-                )}
-              </dd>
+              <dd className="text-sm leading-6 text-foreground">{line.text}</dd>
             </div>
           ))}
         </dl>
@@ -102,17 +105,46 @@ function Outcomes() {
   );
 }
 
+function Research() {
+  return (
+    <section id="research" aria-labelledby="research-h" className="scroll-mt-6 pt-4">
+      <p className={`${eyebrow} text-primary-strong`}>05 · Research</p>
+      <h2
+        id="research-h"
+        className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
+      >
+        How much research is enough?
+      </h2>
+      <p className="mt-3 max-w-2xl text-base leading-7 text-foreground/85">
+        Enough to answer the questions that matter at each stage. Here, that meant small, quick rounds
+        on the real product, not one big study.
+      </p>
+      <StatRow className="mt-8 max-w-2xl" stats={RESEARCH.stats} />
+      <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+        {RESEARCH.points.map((point) => (
+          <div key={point.title}>
+            <dt className={`${eyebrow} text-muted-foreground`}>{point.title}</dt>
+            <dd className="mt-2 text-sm leading-6 text-foreground">{point.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function Learn() {
   return (
     <section id="learn" aria-labelledby="learn-h" className="scroll-mt-6 pt-4">
-      <p className={`${eyebrow} text-primary-strong`}>05 · Learn</p>
+      <p className={`${eyebrow} text-primary-strong`}>06 · Learn</p>
       <h2
         id="learn-h"
         className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
       >
         What I’d take to the next AI product.
       </h2>
-      <p className="mt-3 max-w-2xl text-base leading-7 text-foreground/85">{LEARN_METHOD}</p>
+      <p className="mt-3 max-w-2xl text-base leading-7 text-foreground/85">
+        From two rounds of usability testing, and the synthesis after each.
+      </p>
 
       <LessonList
         className="mt-8"
@@ -156,10 +188,11 @@ export function QuestionToSystemView({
               <span className="md:block">cheaply and at scale</span>
             </h1>
             <p className="mt-6 text-base leading-7 text-foreground/80">
-              Signal AI tracks news coverage for companies. I led the design of a tagging agent: a
-              customer asks a question in plain words, and the agent guides them step by step to the
-              coverage they’re really after. Here are four problems we found, what we designed for
-              each, and what testing taught us next.
+              Signal AI tracks news coverage for companies. A retailer asks: “Find coverage about our
+              womenswear.” I led the design of an AI assistant that turns a question like that into
+              an AI tag: the AI reads each article and decides if it belongs. Setup has four steps:
+              define, instruct, evolve and process. For each one, here’s the problem, what I designed
+              and what testing changed.
             </p>
             <p className="mt-6 text-sm leading-6 text-muted-foreground">
               Sole product designer · 1 PM, 3–4 engineers · Discovery through delivery
@@ -172,6 +205,10 @@ export function QuestionToSystemView({
             {CHAPTERS.map((chapter) => (
               <ChapterCard key={chapter.id} chapter={chapter} />
             ))}
+          </div>
+
+          <div className="mt-16">
+            <Research />
           </div>
 
           <div className="mt-16">
