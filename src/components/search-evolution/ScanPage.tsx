@@ -12,7 +12,7 @@ import { StatRow } from '../StatRow';
 import { LessonList } from '../LessonList';
 import { useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
-import { Button, ToggleButton } from 'react-aria-components';
+import { ToggleButton } from 'react-aria-components';
 import { ToggleGroup } from '../ToggleGroup';
 import {
   AgentBuildFigure,
@@ -71,17 +71,6 @@ function Eyebrow({ children }: { children: ReactNode }) {
     <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary-strong">
       {children}
     </p>
-  );
-}
-
-function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className="space-y-2">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="max-w-3xl text-xl font-semibold leading-snug text-foreground sm:text-2xl">
-        {title}
-      </h2>
-    </div>
   );
 }
 
