@@ -172,8 +172,6 @@ export function token(name: string): string {
   return found ? primitiveValue(found.alias) : '';
 }
 
-export const cssVar = (name: string) => `var(--ds-${name.replace(/\//g, '-')})`;
-
 export const spacing = [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80];
 
 export const namingGrammar = [

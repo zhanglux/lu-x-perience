@@ -942,7 +942,7 @@ export function AgentBuildFigure() {
                       Before · 3 searches
                     </p>
                     <div className="mt-2 space-y-1">
-                      {['Search A: the brands', 'Search B: the sources', 'Search C: A within B'].map(
+                      {['Search A: the brands', 'Search B: the products', 'Search C: (A + B) within the sources'].map(
                         (t) => (
                           <p
                             key={t}
@@ -968,8 +968,13 @@ export function AgentBuildFigure() {
                       Now · Custom Logic
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <Chip label="Group 1: brands" />
-                      <OperatorToggle value="AND" label="Operator" />
+                      <Chip label="Group 1: (brands + products)" />
+                      <span
+                        className="rounded px-2 py-0.5 text-[11px] font-semibold tracking-wider"
+                        style={{ background: `${ACCENT}1A`, color: ACCENT }}
+                      >
+                        within
+                      </span>
                       <Chip label="Group 2: sources" />
                     </div>
                     <p className="mt-2 text-[11px] leading-4 text-foreground/80">
