@@ -426,8 +426,7 @@ export function ManuscriptTrackingAuthorView({
           </Body>
           <JourneyMapChart
             id="journey-map"
-            initialMode="before"
-            caption="Author experience before the project: satisfaction and pain points at each stage. Switch to After or Compare to see the map we redrew after the first release."
+            caption="Author satisfaction at each stage, before the project and after the first release. Switch to Before or After to see each map on its own, with its pain points."
           />
         </Section>
 
