@@ -23,7 +23,6 @@ import {
   MessageCircle,
   Minus,
   PanelLeftClose,
-  PanelRightClose,
   ScanLine,
   Search,
   Send,
@@ -682,6 +681,7 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
   const [artifactsOpen, setArtifactsOpen] = useState(false);
 
   const threadBottomRef = useRef<HTMLDivElement>(null);
+  const compareTimer = useRef<number | null>(null);
   const selectedCount = selectedDocs.length;
   const totalCount = allKbDocuments.length;
 
@@ -692,10 +692,12 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
   }, []);
 
   const runCompare = useCallback(() => {
-    if (selectedDocs.length !== 2) return;
+    // Ignore repeat presses while a compare is already running.
+    if (selectedDocs.length !== 2 || compareTimer.current !== null) return;
     setComparePhase('thinking');
     setThinkingExpanded(true);
-    setTimeout(() => {
+    compareTimer.current = window.setTimeout(() => {
+      compareTimer.current = null;
       setThinkingExpanded(false);
       setComparePhase('done');
       const artifact: CompareArtifact = {
@@ -708,6 +710,14 @@ export function PrototypeExperience({ siteBasePath }: PrototypeExperienceProps) 
       setArtifactsOpen(true);
     }, 2800);
   }, [selectedDocs]);
+
+  // Stop a pending compare if the user leaves the page mid-way.
+  useEffect(
+    () => () => {
+      if (compareTimer.current !== null) window.clearTimeout(compareTimer.current);
+    },
+    [],
+  );
 
   // Auto-scroll thread to bottom when new content is added
   useEffect(() => {
