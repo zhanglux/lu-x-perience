@@ -18,8 +18,10 @@ import {
   OUTCOMES,
   PRINCIPLES,
   RESEARCH,
+  SCREENS,
   type Chapter,
 } from './question-to-system/content';
+import { ScreensViewer } from './question-to-system/ScreensViewer';
 import { CardAnimation } from './question-to-system/CardAnimation';
 import { DefineDemo, InstructDemo, ProcessDemo } from './question-to-system/MiniDemos';
 
@@ -101,6 +103,25 @@ function Outcomes() {
   return (
     <section aria-label="Outcomes" className="mt-10">
       <StatRow stats={OUTCOMES} />
+    </section>
+  );
+}
+
+function Screens({ basePath }: { basePath: string }) {
+  return (
+    <section id="screens" aria-labelledby="screens-h" className="scroll-mt-6 pt-4">
+      <p className={`${eyebrow} text-primary-strong`}>Design exploration</p>
+      <h2
+        id="screens-h"
+        className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
+      >
+        Design ideas along the way.
+      </h2>
+      <p className="mt-3 mb-8 max-w-2xl text-base leading-7 text-foreground/85">
+        Six screens, in the order you meet them when you set up a key message analysis. Step 2 is an
+        early idea, labelled as such. Pick a step to see its screen.
+      </p>
+      <ScreensViewer screens={SCREENS} basePath={basePath} />
     </section>
   );
 }
@@ -205,6 +226,10 @@ export function QuestionToSystemView({
             {CHAPTERS.map((chapter) => (
               <ChapterCard key={chapter.id} chapter={chapter} />
             ))}
+          </div>
+
+          <div className="mt-16">
+            <Screens basePath={siteBasePath} />
           </div>
 
           <div className="mt-16">

@@ -138,3 +138,60 @@ export const OUTCOMES = [
     label: 'Early release with the 5 hardest cases. Now ready to roll out to all 106 accounts worth $100k+.',
   },
 ];
+
+/** Screens from the design, in the order a person meets them during setup. */
+export interface Screen {
+  /** File name in public/search-2.0/screens. */
+  file: string;
+  title: string;
+  caption: string;
+  alt: string;
+  /** Set for an early exploration, so the page labels it. */
+  status?: 'early-idea';
+}
+
+export const SCREENS: Screen[] = [
+  {
+    file: 'start-point.png',
+    title: 'Start from a task, not a blank box',
+    caption:
+      'You pick a common PR task, such as key message analysis or share of voice. The assistant writes the first draft for you. Custom setup is there if none fit.',
+    alt: 'Advanced search start page with a prompt box and two starting points: Key message analysis and Share of Voice comparison.',
+  },
+  {
+    file: 'one-sentence-setup.png',
+    title: 'Set up the search in one sentence',
+    status: 'early-idea',
+    caption:
+      'An early idea: build the dataset and the key messages together. One sentence reads “Track these messages for this company in these sources”, and each part is a chip you can change.',
+    alt: 'Key message analysis set up as one sentence: Track three key message chips, for Signal AI, in a source picker, with plus buttons to add more.',
+  },
+  {
+    file: 'finding-questions.png',
+    title: 'Show the work while the AI checks articles',
+    caption:
+      'After you write a key message, the assistant checks it against real articles. Each step appears as it runs, so the wait never looks stuck.',
+    alt: 'Key message setup with a progress list: finding articles, checking 322 articles, spotting borderline ones, turning them into questions. A side panel previews tagged articles.',
+  },
+  {
+    file: 'borderline-questions.png',
+    title: 'Ask only about the borderline cases',
+    caption:
+      'Instead of reviewing every sample, you answer 3 yes-or-no questions. The side panel shows which articles would be tagged, so you can check before you commit.',
+    alt: 'Three questions such as “Should we tag articles about AI-driven job cuts?”, each with Tag and Don’t tag buttons. A side panel lists 25 articles that would be tagged.',
+  },
+  {
+    file: 'cost-estimate.png',
+    title: 'Show the cost before anything runs',
+    caption:
+      'You see the monthly and setup cost in credits, and what’s left in your quota. If it’s over budget, you can email your account manager with the estimate in one click.',
+    alt: 'Estimate cost step: about 13,200 credits a month, over budget with only 4,100 of 100,000 left, and a button to email the account manager.',
+  },
+  {
+    file: 'tagged-results.png',
+    title: 'Tagged coverage, ready to filter',
+    caption:
+      'New articles arrive already tagged. You combine tags to filter, and flag a wrong tag or suggest a missing one, so the tags keep getting better.',
+    alt: 'Search results with AI tag filters, an article showing its AI tags with feedback buttons, and a summary panel with tag counts.',
+  },
+];
