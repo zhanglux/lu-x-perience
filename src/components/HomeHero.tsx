@@ -262,7 +262,7 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
             >
               What do customers actually ask? Start there, not with the query builder.
             </p>
-            <Cursor name="You" tone="plum" active={tool === 'pointer'} className="flex right-2 -bottom-7" />
+            <Cursor name="Designer" tone="plum" active={tool === 'pointer'} className="flex right-2 -bottom-7" />
           </div>
 
           {/* A small flow that links to the case study it comes from. */}
