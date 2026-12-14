@@ -373,7 +373,7 @@ export function ManuscriptTrackingAuthorView({
                 <span className="text-4xl font-semibold text-foreground">10</span>
                 <span className="text-sm text-muted-foreground">authors</span>
               </p>
-              <div className="flex h-3 gap-[2px] overflow-hidden rounded-full" aria-hidden="true">
+              <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
                 {careerStages.map((c, i) => (
                   <div
                     key={c.label}

@@ -47,7 +47,7 @@ export function SupportTicketsChart() {
             </div>
           ))}
 
-          <div className="absolute inset-0 flex items-end gap-[2px]">
+          <div className="absolute inset-0 flex items-end gap-0.5">
             {weeks.map((w, i) => (
               <div
                 key={w.label}

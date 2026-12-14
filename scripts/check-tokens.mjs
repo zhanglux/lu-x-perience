@@ -1,6 +1,7 @@
 // Fails when a page outside the showcase list styles itself with something that is
 // not a design token: a Tailwind palette colour, a hard-coded colour, an arbitrary
-// font size or letter-spacing, or one of Tailwind's own radius, shadow or font names.
+// font size, letter-spacing, spacing, line width or zoom, or one of Tailwind's own
+// radius, shadow or font names.
 // Runs before every build. To use a one-off value on purpose (another brand's colours
 // in a case study, say), put an `off-system:` comment on that line or the line above,
 // saying why.
@@ -33,6 +34,9 @@ const RULES = [
   [/^rounded(?:-[trblse]{1,2})?-\[/, 'arbitrary radius: use a radius token'],
   [/^shadow-(?:2xs|xs|sm|md|lg|xl|2xl|inner)$/, 'Tailwind shadow: use shadow-card-hover or shadow-panel'],
   [/^font-(?:sans|serif|\[.*)$/, 'font family: use font-body or font-mono'],
+  [/^-?(?:p[trblxyse]?|m[trblxyse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end)-\[-?[\d.]+(?:px|rem)\]$/, 'arbitrary spacing: use the spacing scale (p-4, gap-6: steps of 4px)'],
+  [/^(?:border|ring|ring-offset|outline|outline-offset|divide)(?:-[trblxyse])?-\[[\d.]+px\]$/, 'arbitrary line width: use border, border-2, ring-2 or outline-2'],
+  [/^scale-\[(?!1\.03\])/, 'arbitrary zoom: the system has one hover zoom, scale-[1.03]'],
 ];
 const BARE = new Map([
   ['rounded', 'bare rounded: use rounded-chip / control / card / panel'],
