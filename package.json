@@ -5,9 +5,10 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "check:ds": "node scripts/check-design-system.mjs",
     "predev": "npm run tokens",
     "dev": "next dev",
-    "prebuild": "npm run tokens && npm run check:tokens",
+    "prebuild": "npm run tokens && npm run check:tokens && npm run check:ds",
     "build": "next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll && echo 'Build complete! Ready for GitHub Pages deployment.'",
     "preview:pages": "node scripts/preview-pages.mjs && npx --yes serve .preview-pages -l 3000",
     "start": "next start",

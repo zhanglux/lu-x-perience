@@ -14,7 +14,7 @@
 .dark .wwai-stage-input { --stage: #ecb872; --stage-mid: #9a6a2c; --stage-soft: #2c2114; }
 .dark .wwai-stage-review { --stage: #86d3da; --stage-mid: #3f7f86; --stage-soft: #142b2e; }
 .dark .wwai-stage-share { --stage: #97d9ad; --stage-mid: #4b8a60; --stage-soft: #15291c; }
-.dark .wwai-stage-ship { --stage: #f0b8f2; --stage-mid: #9b55a0; --stage-soft: #2f1731; }
+.dark .wwai-stage-ship { --stage: #dfb7d2; --stage-mid: #9b55a0; --stage-soft: #2f1731; }
 .dark .wwai-stage-monitor { --stage: #b3b8f7; --stage-mid: #5a5fb5; --stage-soft: #1c1d3b; }
 
 /* A soft wash of the stage colour at the top of the page. */

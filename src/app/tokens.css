@@ -19,7 +19,7 @@
   --output-rule: rgba(74, 89, 133, 0.3);
   --tint: #b9b3d2;
   --pink: #be70a5;
-  --pink-soft: #fddeff;
+  --pink-soft: #efdbe9;
   --pink-glow: rgba(190, 112, 165, 0.42);
   --white: #ffffff;
   --black: #000000;
@@ -44,7 +44,7 @@
   --foreground: #f2f1f4;
   --muted-foreground: #a19fab;
   --primary: #9aa7d4;
-  --primary-strong: #f0b8f2;
+  --primary-strong: #dfb7d2;
   --primary-foreground: #121117;
   --border: rgba(242, 241, 244, 0.15);
   --line-subtle: rgba(242, 241, 244, 0.1);

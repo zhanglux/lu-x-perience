@@ -142,7 +142,7 @@ function Bullets({ items }: { items: { lead: string; rest: string }[] }) {
           className="flex gap-3 text-book-body leading-[1.8] text-foreground/90"
         >
           <span
-            className="mt-[9px] size-1.5 shrink-0 rounded-full bg-primary-strong"
+            className="mt-2 size-1.5 shrink-0 rounded-full bg-primary-strong"
             aria-hidden="true"
           />
           <span>
