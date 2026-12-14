@@ -38,9 +38,9 @@ export const aboutPoints: AboutPoint[] = [
 ];
 
 export const aboutQuote = {
-  text: 'She ran usability testing, recorded it and showed the clips to engineers who were not convinced. They began to take a more user-centred approach, and the results showed.',
-  author: 'Sean',
-  role: 'my manager at Signal AI',
+  text: 'She consistently goes after the REAL user experience problem, which changed what we built more than once, saving us from solving the wrong problem well. She is fully objective about solving a problem, and isn’t afraid to rip it up and start from scratch when new information comes in.',
+  author: 'Anwen',
+  role: 'Senior Product Manager at Signal AI',
 };
 
 export function evidenceProject(key: ChildPageKey) {
