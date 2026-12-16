@@ -15,25 +15,27 @@ import type { CSSProperties, ReactNode } from 'react';
 export const BOOK_TITLE = 'Redesigning search';
 export const BOOK_SUBTITLE = 'From hand-written Boolean queries to plain questions, over five years';
 
-// Dusty pink cloth (the pink token), printed in ink. Fixed values, so the book
-// looks the same in both themes. Ink on the pink is 5.0:1 at full strength; it
-// is never faded, because at 70–80% it drops to 3.2–3.8:1.
-const CLOTH = '#BE70A5';
-const FOIL = '#1B1A21';
-// Plum keyword pills: 3.0:1 on the pink, enough for decoration.
-const ACCENT = '#6E1173';
+// Dark plum cloth, stamped in pale pink foil. Fixed values, so the book looks
+// the same in both themes. The foil on the cloth is 9.0:1.
+const CLOTH = '#3D1A40';
+const FOIL = '#DFB7D2';
+// The two foils of the tile motif: a pale one and a deeper pink one.
+const TILE_PALE = 'linear-gradient(120deg, #F7EAF3, #EFDBE9 55%, #DFB7D2)';
+const TILE_PINK = 'linear-gradient(120deg, #E6B3D4, #D48FBD 55%, #B9709F)';
+// Stamped foil sits a little below the cloth: a dark edge above, a light one below.
+const STAMP = '0 -0.03em 0 rgba(0,0,0,0.55), 0 0.03em 0 rgba(255,255,255,0.12)';
 
 export const HARDCOVER_CSS = `
   /* Woven cloth: two faint line patterns crossed over the cover colour. */
   .hc-cloth {
     background-color: ${CLOTH};
     background-image:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px),
       repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0 1px, transparent 1px 3px);
   }
   /* Edges of the page block: thin lines running along the pages. */
-  .hc-pages-x { background: repeating-linear-gradient(to right, #F4F3F6 0 1px, #D6D4DE 1px 2px); }
-  .hc-pages-y { background: repeating-linear-gradient(to bottom, #F4F3F6 0 1px, #D6D4DE 1px 2px); }
+  .hc-pages-x { background: repeating-linear-gradient(to right, #ECE7DC 0 1px, #CFC8BA 1px 2px); }
+  .hc-pages-y { background: repeating-linear-gradient(to bottom, #ECE7DC 0 1px, #CFC8BA 1px 2px); }
 
   .hc-scene { perspective: 1500px; position: relative; display: flex; align-items: center; justify-content: center; }
   .hc-float { animation: hcFloat 7s ease-in-out infinite; transform-style: preserve-3d; }
@@ -49,6 +51,9 @@ export const HARDCOVER_CSS = `
     transform: rotateX(22deg) rotateY(36deg) rotateZ(-5deg);
     transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
+  /* Standing straight, turned to show the spine. */
+  .hc-upright .hc-book { transform: rotateY(30deg); }
+  .hc-upright .hc-shadow { bottom: 0; }
   .group:hover .hc-book, .group:focus-visible .hc-book {
     transform: rotateX(10deg) rotateY(16deg) rotateZ(0deg) translateZ(20px);
   }
@@ -83,34 +88,55 @@ export const HARDCOVER_CSS = `
   }
 `;
 
-/** Five rows of search terms, fewer each time: the story of the book in one mark. */
-function QueryMotif() {
-  const rows = [9, 6, 4, 2, 1];
+// The tile motif: 6 rows of 13 tiles that thin out on the way down, like the
+// homepage's pixel field. A fixed seed keeps the pattern the same on every render.
+const TILES = (() => {
+  const density = [1, 1, 0.86, 0.6, 0.34, 0.14];
+  let seed = 7;
+  const next = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  return density.flatMap((share) =>
+    Array.from({ length: 13 }, () => {
+      const on = next() < share;
+      const pale = next() < 0.4;
+      const opacity = 0.55 + next() * 0.45;
+      return { pale, opacity: on ? opacity : 0 };
+    }),
+  );
+})();
+
+/** Many tiles thinning out to one plain prompt: the story of the book in one mark. */
+function TileMotif() {
   return (
-    <div className="flex flex-col gap-[0.42em]" aria-hidden="true">
-      {rows.map((count, r) => (
-        <div key={count} className="flex gap-[0.3em]">
-          {Array.from({ length: count }, (_, i) => (
-            <span
-              key={i}
-              className="h-[0.42em] rounded-full"
-              style={{
-                // Uneven widths so the early rows read as a jumble of keywords.
-                width: `${count === 1 ? 5.2 : 1 + ((i * 7 + r * 3) % 4) * 0.45}em`,
-                background: count === 1 ? FOIL : ACCENT,
-                opacity: count === 1 ? 1 : 0.55 + r * 0.1,
-              }}
-            />
-          ))}
-        </div>
-      ))}
+    <div className="flex flex-col gap-[0.8em]" aria-hidden="true">
+      <div className="grid w-fit grid-cols-[repeat(13,1em)] gap-[0.2em]">
+        {TILES.map((tile, i) => (
+          <span
+            key={i}
+            className="size-[1em]"
+            style={{
+              borderRadius: '0.1em',
+              background: tile.pale ? TILE_PALE : TILE_PINK,
+              opacity: tile.opacity,
+              boxShadow: STAMP,
+            }}
+          />
+        ))}
+      </div>
+      <p /* off-system: cover type is sized in em */ className="flex items-center gap-[0.5em] text-[1.2em] font-medium leading-snug">
+        <span>❯</span>
+        <span>ask a question</span>
+        <span className="h-[1.15em] w-[0.55em]" style={{ background: TILE_PALE }} />
+      </p>
     </div>
   );
 }
 
 /**
  * The front cover. `heading` renders the title as the page's h1. `minimal` keeps
- * only the motif and the title, for small covers: the other lines would come out
+ * only the motif, the title and the author, for small covers: the other lines would come out
  * 3–8px tall, too small to draw sharply, and the page beside them says the same.
  */
 export function CoverArt({
@@ -129,8 +155,8 @@ export function CoverArt({
   const Title = heading ? 'h1' : 'p';
   return (
     <div
-      className={`hc-cloth relative flex h-full flex-col justify-between p-[2.3em] pl-[3em] ${className}`}
-      style={{ color: FOIL, ...style }}
+      className={`hc-cloth relative flex h-full flex-col justify-between p-[2em] pl-[3em] font-mono ${className}`}
+      style={{ color: FOIL, textShadow: STAMP, ...style }}
     >
       {/* The hinge: the groove a hardcover has beside its spine. */}
       <span
@@ -141,58 +167,48 @@ export function CoverArt({
         }}
         aria-hidden="true"
       />
-      <p /* off-system: cover type is sized in em so it scales with the book */ className="text-[0.62em] uppercase tracking-[0.2em]">
-        {!minimal && 'Signal AI · 2021 – present'}
+      {/* A soft sheen across the cloth, lighter at the top left. */}
+      <span
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'linear-gradient(105deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 38%, rgba(0,0,0,0.22))' }}
+        aria-hidden="true"
+      />
+      <p /* off-system: cover type is sized in em so it scales with the book */ className="relative text-[0.75em] font-medium uppercase leading-tight tracking-[0.16em]">
+        {!minimal && 'Signal AI · 2021 to present'}
       </p>
-      <div>
-        <QueryMotif />
-        <Title /* off-system: cover type is sized in em */ className="mt-[0.9em] text-[2.55em] font-semibold leading-[1.08] tracking-tight">
+      <div className="relative">
+        <TileMotif />
+        <Title /* off-system: cover type is sized in em */ className="mt-[0.65em] text-[2.4em] font-semibold leading-[1.08] tracking-tight">
           Redesigning
           <br />
           search
         </Title>
         {!minimal && (
-          <p /* off-system: cover type is sized in em */ className="mt-[0.9em] max-w-[19em] text-[0.9em] leading-snug">
+          <p /* off-system: cover type is sized in em */ className="mt-[1em] max-w-[16em] font-body text-[0.95em] leading-snug">
             {BOOK_SUBTITLE}
           </p>
         )}
       </div>
-      <div className="flex items-end justify-between gap-[1em]">
-        <p /* off-system: cover type is sized in em */ className="text-[0.8em] leading-snug">{!minimal && 'Lu Zhang'}</p>
+      <div className="relative flex items-end justify-between gap-[1em]">
+        <p /* off-system: cover type is sized in em */ className={`font-medium leading-snug ${minimal ? 'text-[1.3em]' : 'text-[1em]'}`}>Lu Zhang</p>
         {action}
       </div>
     </div>
   );
 }
 
-// The spine pattern, drawn in a 44 × 270 box (the spine's proportions).
-// Rows of keyword pills thin out on the way down, from a jumble of terms to a
-// single plain question, the same story the cover's motif tells.
-const SPINE_ROWS = [3, 3, 2, 3, 3, 2, 3, 2, 2, 3, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1];
-const SPINE_ROW_TOP = 62;
-const SPINE_ROW_STEP = 7.6;
-
-/** One row of pills, centred on the spine, with uneven widths. */
-function spinePills(count: number, row: number) {
-  const gap = 2.2;
-  const widths = Array.from({ length: count }, (_, i) =>
-    count === 1 ? 12 + ((row * 5) % 3) * 4 : 5.5 + ((i * 7 + row * 3) % 4) * 1.5,
-  );
-  const total = widths.reduce((sum, w) => sum + w, 0) + gap * (count - 1);
-  let x = (44 - total) / 2;
-  return widths.map((width) => {
-    const pill = { x, width };
-    x += width + gap;
-    return pill;
-  });
-}
-
 /**
- * The spine: a magnifying glass, a column of search terms that narrows to one
- * question, and the spark of an answer. Pure decoration, no lettering.
+ * The spine, drawn in a 44 × 270 box (the spine's proportions): four tiles from
+ * the cover's motif, then the title and the author running down it.
+ * Decoration only: the page beside the book says both in real text.
  */
 export function SpineArt() {
-  const lastRow = SPINE_ROWS.length - 1;
+  const label = {
+    fill: FOIL,
+    fontFamily: 'var(--font-mono)',
+    textAnchor: 'middle',
+    dominantBaseline: 'central',
+  } as const;
   return (
     <svg
       viewBox="0 0 44 270"
@@ -201,39 +217,15 @@ export function SpineArt() {
       fill="none"
       aria-hidden="true"
     >
-      {/* Foil bands, as on a bound book. */}
-      {[14, 17.5, 252.5, 256].map((y) => (
-        <rect key={y} x="5" y={y} width="34" height="1" fill={FOIL} opacity="0.55" />
-      ))}
-
-      {/* Magnifying glass. */}
-      <circle cx="20.5" cy="36" r="7" stroke={FOIL} strokeWidth="2" />
-      <path d="M25.8 41.3 L31.5 47" stroke={FOIL} strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M17 33.6 A4.2 4.2 0 0 1 21 31.8" stroke={ACCENT} strokeWidth="1.4" strokeLinecap="round" />
-
-      {/* Keywords narrowing into one question. */}
-      {SPINE_ROWS.map((count, row) =>
-        spinePills(count, row).map((pill, i) => (
-          <rect
-            key={`${row}-${i}`}
-            x={pill.x}
-            y={SPINE_ROW_TOP + row * SPINE_ROW_STEP}
-            width={pill.width}
-            height="3.2"
-            rx="1.6"
-            fill={row === lastRow ? FOIL : ACCENT}
-            opacity={row === lastRow ? 1 : 0.5 + (row / lastRow) * 0.45}
-          />
-        )),
-      )}
-
-      {/* The answer: a four-point spark with two small ones beside it. */}
-      <path
-        d="M22 220 C23 227 25 229 32 230 C25 231 23 233 22 240 C21 233 19 231 12 230 C19 229 21 227 22 220 Z"
-        fill={FOIL}
-      />
-      <path d="M32.5 218 C32.9 220.4 33.6 221.1 36 221.5 C33.6 221.9 32.9 222.6 32.5 225 C32.1 222.6 31.4 221.9 29 221.5 C31.4 221.1 32.1 220.4 32.5 218 Z" fill={ACCENT} />
-      <path d="M11.5 237 C11.8 238.7 12.3 239.2 14 239.5 C12.3 239.8 11.8 240.3 11.5 242 C11.2 240.3 10.7 239.8 9 239.5 C10.7 239.2 11.2 238.7 11.5 237 Z" fill={ACCENT} />
+      <rect x="14" y="18" width="7" height="7" fill="#EFDBE9" />
+      <rect x="23" y="18" width="7" height="7" fill="#D48FBD" />
+      <rect x="14" y="27" width="7" height="7" fill="#D48FBD" opacity="0.6" />
+      <text {...label} fontSize="13" fontWeight="600" transform="translate(22 128) rotate(90)">
+        {BOOK_TITLE}
+      </text>
+      <text {...label} fontSize="10" fontWeight="500" transform="translate(22 228) rotate(90)">
+        Lu Zhang
+      </text>
     </svg>
   );
 }
@@ -242,10 +234,19 @@ export function SpineArt() {
  * A closed hardcover, floating. `unit` sets its size: the book is 19.5 units
  * wide, 27 tall and 4.4 thick. It is decorative, so pair it with real text.
  */
-export function HardcoverBook({ unit, className = '' }: { unit?: number; className?: string }) {
+export function HardcoverBook({
+  unit,
+  upright,
+  className = '',
+}: {
+  unit?: number;
+  /** Stand the book straight, turned to show its spine, in place of the laid-back tilt. */
+  upright?: boolean;
+  className?: string;
+}) {
   return (
     <div
-      className={`hc-scene ${className}`}
+      className={`hc-scene ${upright ? 'hc-upright' : ''} ${className}`}
       // Without `unit`, set the size from the outside with a `[--u:…]` class.
       style={unit ? ({ '--u': `${unit}px` } as CSSProperties) : undefined}
       aria-hidden="true"

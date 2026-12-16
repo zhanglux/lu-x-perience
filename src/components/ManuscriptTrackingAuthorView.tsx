@@ -8,7 +8,7 @@ import {
   SpringerNatureProjectNav,
   SpringerNatureSkill,
 } from './SpringerNatureProjectNav';
-import { Link } from './aria';
+import { Link } from './Link';
 
 const pageHref = '/manuscript-tracking-author-view';
 
@@ -579,7 +579,7 @@ export function ManuscriptTrackingAuthorView({
           <Body>
             We also mapped the author experience again after the first release. Four of the five
             stages moved up, and none moved down.{' '}
-            <Link href="#journey-map-compare" className="text-primary-strong underline decoration-primary decoration-2 underline-offset-4 data-hovered:decoration-primary-strong">
+            <Link href="#journey-map-compare">
               Compare before and after in the journey map
             </Link>
             .

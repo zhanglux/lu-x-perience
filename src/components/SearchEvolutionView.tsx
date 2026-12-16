@@ -12,6 +12,7 @@
 import { useCallback, type ReactNode } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button, Link } from 'react-aria-components';
+import { Button as SiteButton } from './Button';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import {
   BOOK_CSS,
@@ -855,10 +856,11 @@ export function SearchEvolutionView({
             <ScanPage
               basePath={siteBasePath}
               viewToggle={viewToggle}
-              bookLink={(children, className) => (
-                <Button onPress={openBook} className={className}>
+              chapters={CHAPTERS.slice(1).map((c) => c.title)}
+              bookLink={(children, variant) => (
+                <SiteButton variant={variant} onPress={openBook}>
                   {children}
-                </Button>
+                </SiteButton>
               )}
             />
           )}

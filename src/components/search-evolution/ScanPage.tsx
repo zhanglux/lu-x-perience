@@ -8,10 +8,9 @@
 // its animated demos, stays in the book (see StoryBook).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { StatRow } from '../StatRow';
 import { LessonList } from '../LessonList';
 import { useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
 import { ToggleButton } from 'react-aria-components';
 import { ToggleGroup } from '../ToggleGroup';
 import {
@@ -24,47 +23,10 @@ import {
   CustomLogicChart,
   Shot,
 } from './demos';
+import { Link } from '../Link';
+import { AskCaseStudy } from './AskCaseStudy';
 import { HardcoverBook } from './HardcoverBook';
 import { SteamMug } from './StoryBook';
-
-const OUTCOMES = [
-  { value: '24.8k', label: 'searches built with user-defined groups from launch in March 2026 to the end of November' },
-  { value: '21.6%', label: 'of all new searches in November 2026, eight months after launch' },
-  { value: '23%', label: 'of active organisations asked Ask AIQ a question in November 2026' },
-];
-
-/** One half of the hero's before / after pair: a labelled card around a product screenshot. */
-function HeroShot({
-  label,
-  by,
-  after,
-  children,
-}: {
-  label: string;
-  by: string;
-  after?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <figure
-      className={`rounded-xl bg-white p-4 sm:p-5 ${
-        after ? 'border-2 border-primary-strong' : 'border border-border'
-      }`}
-    >
-      <figcaption className="mb-3 flex items-baseline justify-between gap-4 text-xs">
-        <span
-          className={`font-semibold uppercase tracking-[0.14em] ${
-            after ? 'text-primary-strong' : 'text-muted-foreground'
-          }`}
-        >
-          {label}
-        </span>
-        <span className="text-muted-foreground">{by}</span>
-      </figcaption>
-      {children}
-    </figure>
-  );
-}
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -234,6 +196,7 @@ function ShotOrDemo({ shot, demo }: { shot: ReactNode; demo: ReactNode }) {
 /** One design shift: a short text column beside one large visual. */
 function ShiftRow({
   n,
+  id,
   when,
   from,
   to,
@@ -244,6 +207,8 @@ function ShiftRow({
   children,
 }: {
   n: string;
+  /** An anchor, when another part of the page links here. */
+  id?: string;
   when: string;
   from: string;
   to: string;
@@ -255,7 +220,7 @@ function ShiftRow({
   children: ReactNode;
 }) {
   return (
-    <article className="border-t border-line-subtle pt-8">
+    <article id={id} className="scroll-mt-6 border-t border-line-subtle pt-8">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
       <div>
         <p className="flex items-baseline gap-3 text-xs text-muted-foreground">
@@ -294,6 +259,7 @@ function ShiftRow({
 export function ScanPage({
   basePath,
   bookLink,
+  chapters,
   viewToggle,
 }: {
   basePath: string;
@@ -304,12 +270,15 @@ export function ScanPage({
    * The className styles hover with `data-hovered:`, so render a React Aria
    * Button or Link.
    */
-  bookLink: (children: ReactNode, className: string) => ReactNode;
+  bookLink: (children: ReactNode, variant: 'primary' | 'secondary') => ReactNode;
+  /** The book's chapter titles, in order, for the contents list in the book invite. */
+  chapters: string[];
 }) {
   const img = (name: string) => `${basePath}/search-2.0/${name}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-3.5 sm:px-6">
+    <div>
+      <div className="mx-auto max-w-6xl px-4 pt-3.5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <nav
           aria-label="Breadcrumb"
@@ -326,46 +295,15 @@ export function ScanPage({
         {viewToggle}
       </div>
 
-      {/* ── Hero: the outcome, my role and the before / after, in one view ──── */}
-      <header className="mt-10 grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div>
-          <p className="text-sm font-medium text-primary-strong">
-            Signal AI · Search redesign · 2021–2026
-          </p>
-          <h1 className="mt-5 text-page-title-sm sm:text-page-title">
-            Customers used to need us to set up their search. Now they ask a question.
-          </h1>
-          <p className="mt-6 text-base leading-7 text-foreground/80">
-            For five years I was the only product designer on search. I took it from long keyword lists our own teams wrote by hand, to searches customers build themselves, to questions they ask in plain language.
-          </p>
-          <p className="mt-6 text-sm leading-6 text-muted-foreground">
-            Only product designer · 1 product manager, 3–4 engineers · From research to launch
-          </p>
-        </div>
+      {/* ── Search the case study, then the story in order ─────────────────── */}
+      <div className="mt-10 lg:mt-12">
+        <AskCaseStudy basePath={basePath} />
+      </div>
 
-        <div>
-          <HeroShot label="Before" by="Written by our services team">
-            <img
-              src={img('structure-before.webp')}
-              alt="The old search builder: a dark wall of about forty keyword, source and list chips, such as Business Wire, PR Newswire, Benzinga and Zacks, with no grouping or labels."
-              className="block w-full rounded-lg bg-[#22242E]"
-              draggable={false}
-            />
-          </HeroShot>
-          <p className="flex items-center gap-2.5 px-5 py-4 text-sm font-medium text-primary-strong">
-            <ArrowDown className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-            Redesigned around the question the customer is asking
-          </p>
-          <HeroShot after label="After" by="Asked by the customer">
-            <AskAiqDemo />
-          </HeroShot>
-        </div>
-      </header>
-
-      <StatRow className="mt-10" stats={OUTCOMES} />
+      <div id="story" className="scroll-mt-6" />
 
       {/* ── The problem ────────────────────────────────────────────────────── */}
-      <section aria-labelledby="problem-h" className="mt-20 space-y-6">
+      <section id="problem" aria-labelledby="problem-h" className="mt-20 scroll-mt-6 space-y-6">
         <div className="space-y-2">
           <Eyebrow>The problem</Eyebrow>
           <h2
@@ -428,7 +366,7 @@ export function ScanPage({
       </section>
 
       {/* ── Five design shifts ─────────────────────────────────────────────── */}
-      <section aria-labelledby="shifts-h" className="mt-20">
+      <section id="shifts" aria-labelledby="shifts-h" className="mt-20 scroll-mt-6">
         <div className="mb-8 space-y-2">
           <Eyebrow>What I did</Eyebrow>
           <h2
@@ -542,6 +480,7 @@ export function ScanPage({
 
           <ShiftRow
             n="04"
+            id="agents"
             when="November 2026"
             from="a UI for people"
             to="a UI agents choose too"
@@ -567,7 +506,7 @@ export function ScanPage({
       </section>
 
       {/* ── Where it ran out, and the bridge to the next case study ─────────── */}
-      <section aria-labelledby="next-h" className="mt-20 space-y-6">
+      <section id="next" aria-labelledby="next-h" className="mt-20 scroll-mt-6 space-y-6">
         <div className="space-y-2">
           <Eyebrow>What came next</Eyebrow>
           <h2
@@ -586,7 +525,7 @@ export function ScanPage({
             <p>
               A chat answer finds what it can in the moment. When it misses, nobody can see what it searched. And a question people want answered every week gets answered from scratch every time.
             </p>
-            <div className="rounded-xl border-2 border-primary-strong bg-white/60 p-5">
+            <div id="bridge" className="scroll-mt-6 rounded-xl border-2 border-primary-strong bg-white/60 p-5">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary-strong">
                 The bridge · Search 2.0
               </p>
@@ -596,26 +535,26 @@ export function ScanPage({
               <p className="mt-2">
                 Search 2.0 is designed to close that gap. The user first chooses the coverage to look at, then describes what they’re looking for, and the AI labels every matching article as it arrives. Users can always see what was searched, and the answer stays up to date.
               </p>
-              <a
-                href={`${basePath}/question-to-system`}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
+              <Link href={`${basePath}/question-to-system`} className="mt-4 inline-block text-sm font-medium">
                 Read the case study: From a customer’s question to the coverage that matters, cheaply and at scale
-                <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── What I learned ─────────────────────────────────────────────────── */}
-      <section aria-labelledby="learned-h" className="mt-20 space-y-6">
-        <div className="space-y-2">
-          <Eyebrow>What I learned</Eyebrow>
-          <h2
-            id="learned-h"
-            className="max-w-3xl text-xl font-semibold leading-snug text-foreground sm:text-2xl"
-          >
+      </div>
+
+      {/* ── What I learned: a dark band, whatever theme the rest of the page is in ── */}
+      <section
+        id="learned"
+        aria-labelledby="learned-h"
+        className="dark mt-20 scroll-mt-6 bg-muted text-foreground"
+      >
+        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6">
+        <div className="flex max-w-3xl flex-col gap-3">
+          <p className="font-mono text-eyebrow uppercase text-primary-strong">What I learned</p>
+          <h2 id="learned-h" className="text-page-title-sm sm:text-h2">
             Four things I’d take to the next product.
           </h2>
         </div>
@@ -639,50 +578,82 @@ export function ScanPage({
             },
           ]}
         />
+        </div>
       </section>
 
+      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
       {/* ── The way into the book ──────────────────────────────────────────── */}
+      {/* Drawn as terminal output: a "book" command, then the invite and the contents as a file tree. */}
       <section
         aria-labelledby="book-invite"
-        className="group/invite mt-20 grid items-center gap-x-10 gap-y-6 overflow-hidden rounded-2xl border border-line-subtle bg-gradient-to-b from-secondary to-tint px-6 py-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:px-10"
+        className="group mt-16 rounded-panel border border-line-subtle bg-secondary"
       >
-        <div className="mx-auto h-52 w-44 transition-transform duration-500 ease-out group-hover/invite:-translate-y-1.5 group-hover/invite:rotate-[-2deg] motion-reduce:transition-none sm:mx-0">
-          <HardcoverBook className="size-full [--u:5.5px]" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary-strong">
-            Got time for a coffee?
-          </p>
-          <h2 id="book-invite" className="mt-2 text-xl font-semibold leading-snug text-foreground">
-            Want the reasoning behind each step?
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-foreground/80">
-            The full story is told as a short book, with demos you can try.
-          </p>
-          {bookLink(
-            <>
-              <SteamMug steaming className="size-[18px]" />
-              Read it as a book
-              <ArrowRight
-                className="size-4 transition-transform group-data-hovered/cta:translate-x-1 motion-reduce:transition-none"
-                strokeWidth={2.25}
-                aria-hidden="true"
-              />
-            </>,
-            'group/cta mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-shadow data-hovered:shadow-lg',
-          )}
+        <p className="flex items-center gap-2 border-b border-line-subtle px-5 py-4 font-mono text-sm text-foreground sm:px-8">
+          <span aria-hidden="true" className="text-primary-strong">❯</span>
+          <span>book</span>
+        </p>
+        <div className="flex flex-wrap-reverse items-end gap-10 p-5 sm:p-8">
+          <div className="flex min-w-0 flex-1 basis-96 flex-col gap-6 sm:pl-5">
+            <div className="flex flex-col gap-3">
+              <p className="font-mono text-eyebrow uppercase text-primary-strong">Got time for a coffee?</p>
+              <h2 id="book-invite" className="font-mono text-h3 text-foreground sm:text-page-title-sm">
+                Want the reasoning behind each step?
+              </h2>
+              <p className="max-w-xl text-body text-foreground">
+                The full story is told as a short book, with demos you can try.
+              </p>
+            </div>
+            <ol className="font-mono text-xs leading-6 text-foreground">
+              {chapters.map((title, i) => (
+                <li key={title} className="flex gap-2">
+                  <span aria-hidden="true" className="shrink-0 text-muted-foreground">
+                    {i === chapters.length - 1 ? '└─' : '├─'}
+                  </span>
+                  <span>
+                    {String(i + 1).padStart(2, '0')} {title}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="flex">
+              {bookLink(
+                <>
+                  <SteamMug steaming className="size-4 shrink-0" />
+                  Read it as a book
+                  <ArrowRight className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                </>,
+                'primary',
+              )}
+            </div>
+          </div>
+          {/* The book stands on the panel and rises above its top edge. */}
+          <div className="relative mx-auto -mt-28 flex h-80 w-72 shrink-0 items-center justify-center">
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-28">
+              <span className="absolute left-0 top-3 size-2 bg-primary/30" />
+              <span className="absolute left-3 top-3 size-2 bg-pink/45" />
+              <span className="absolute left-3 top-6 size-2 bg-primary/50" />
+              <span className="absolute left-9 top-0 size-2 bg-primary/20" />
+              <span className="absolute left-0 top-16 size-2 bg-primary/25" />
+              <span className="absolute left-12 top-9 size-2 bg-pink/30" />
+              <span className="absolute bottom-3 right-0 size-2 bg-primary/40" />
+              <span className="absolute bottom-3 right-3 size-2 bg-primary/25" />
+              <span className="absolute bottom-6 right-3 size-2 bg-pink/50" />
+              <span className="absolute bottom-0 right-9 size-2 bg-primary/30" />
+              <span className="absolute bottom-12 right-0 size-2 bg-pink/25" />
+              <span className="absolute bottom-9 right-12 size-2 bg-primary/20" />
+            </div>
+            <HardcoverBook unit={10} upright className="relative size-full" />
+          </div>
         </div>
       </section>
 
       {/* ── The way out ────────────────────────────────────────────────────── */}
       <footer className="mt-10 border-t border-line-subtle pt-6">
-        <a
-          href={`${basePath}/`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
-        >
-          <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" /> Back to portfolio
-        </a>
+        <Link href={`${basePath}/`} iconBefore={ArrowLeft} className="text-sm font-medium">
+          Back to portfolio
+        </Link>
       </footer>
+      </div>
     </div>
   );
 }

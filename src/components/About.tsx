@@ -1,6 +1,6 @@
 'use client';
 
-import { Link } from 'react-aria-components';
+import { Link } from './Link';
 import { siteBasePath } from '@/lib/siteBasePath';
 import {
   aboutHeading,
@@ -66,7 +66,6 @@ export function About() {
                     Seen in:{' '}
                     <Link
                       href={`${siteBasePath}${project.path}`}
-                      className="text-foreground underline decoration-line-strong underline-offset-4 outline-none data-hovered:decoration-primary data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary"
                     >
                       {project.name}
                     </Link>
