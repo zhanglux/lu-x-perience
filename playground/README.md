@@ -11,7 +11,7 @@ Each app lives in its own folder and has its own dependencies. It can look like 
 
 | App | What it is |
 | --- | --- |
-| [boltz-lab](boltz-lab/) | A prototype of an improvement to Boltz Lab (placeholder) |
+| [boltz-lab](boltz-lab/) | Boltz Lab: turning a 1,001-row ranked screen into a shortlist you can defend |
 
 ## Work on an app
 

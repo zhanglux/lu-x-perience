@@ -1,19 +1,21 @@
 {
   "name": "boltz-lab",
-  "title": "Boltz Lab",
-  "description": "A prototype of an improvement to Boltz Lab, for my application to Boltz.",
-  "status": "In progress",
+  "title": "Boltz Lab: shortlist triage",
+  "description": "Turning a 1,001-row ranked screen into a shortlist you can defend.",
+  "status": "Prototype",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "data": "node scripts/generate-data.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "smiles-drawer": "^2.4.2"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
