@@ -157,7 +157,7 @@ function StepsNav() {
   return (
     <nav aria-label="Setup steps" className={`${wrap} flex flex-col gap-4 pt-16`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="text-page-title-sm sm:text-h2">Setup in four steps</h2>
+        <h2 className="text-h3 sm:text-h2">Setup in four steps</h2>
         <p className="font-mono text-xs text-muted-foreground">
           For each one: the problem, what I designed and what testing changed.
         </p>
@@ -202,7 +202,7 @@ function ChapterCard({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
             <span className={pill}>Design proposal, not live yet</span>
           )}
         </div>
-        <h2 id={`${chapter.id}-h`} className="max-w-[26ch] text-page-title-sm text-foreground sm:text-h2">
+        <h2 id={`${chapter.id}-h`} className="max-w-[26ch] text-h3 text-foreground sm:text-h2">
           {chapter.heading}
         </h2>
       </div>
@@ -255,7 +255,7 @@ function Screens({ basePath }: { basePath: string }) {
     <section id="screens" aria-labelledby="screens-h" className={`${wrap} flex scroll-mt-6 flex-col gap-8 pt-24`}>
       <div className="flex max-w-3xl flex-col gap-3">
         <p className={`${eyebrow} text-primary-strong`}>Design exploration</p>
-        <h2 id="screens-h" className="text-page-title-sm sm:text-h2">
+        <h2 id="screens-h" className="text-h3 sm:text-h2">
           Design ideas along the way.
         </h2>
         <p className="text-base">
@@ -304,7 +304,7 @@ function Research() {
       <div className={`${wrap} flex flex-wrap gap-x-16 gap-y-12 py-24`}>
         <div className="flex min-w-0 flex-1 basis-96 flex-col gap-3">
           <p className={`${eyebrow} text-primary-strong`}>05 · Research</p>
-          <h2 id="research-h" className="text-page-title-sm sm:text-h2">
+          <h2 id="research-h" className="text-h3 sm:text-h2">
             How much research is enough?
           </h2>
           <p className="text-base">
@@ -340,7 +340,7 @@ function Learn() {
       <div className={`${wrap} flex flex-col gap-10 py-24`}>
         <div className="flex max-w-3xl flex-col gap-3">
           <p className={`${eyebrow} text-primary-strong`}>06 · Learn</p>
-          <h2 id="learn-h" className="text-page-title-sm sm:text-h2">
+          <h2 id="learn-h" className="text-h3 sm:text-h2">
             What I’d take to the next AI product.
           </h2>
           <p className="text-base">

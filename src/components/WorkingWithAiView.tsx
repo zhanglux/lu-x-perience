@@ -61,7 +61,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
           >
             <h2
               id={`${STORIES.anchor}-h`}
-              className="text-page-title-sm text-foreground sm:text-h2"
+              className="text-h3 text-foreground sm:text-h2"
             >
               {STORIES.heading}
             </h2>
@@ -84,7 +84,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
           <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6">
             <div className="flex max-w-3xl flex-col gap-3">
               <p className={`${eyebrow} text-primary-strong`}>The next turn of the loop</p>
-              <h2 id="whats-next-h" className="text-page-title-sm sm:text-h2">
+              <h2 id="whats-next-h" className="text-h3 sm:text-h2">
                 {NEXT.heading}
               </h2>
               <p className="text-base">{NEXT.intro}</p>

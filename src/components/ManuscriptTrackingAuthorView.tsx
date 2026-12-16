@@ -158,7 +158,7 @@ function Section({
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           {number} · {eyebrow}
         </p>
-        <h2 className="text-page-title-sm text-foreground sm:text-h2">{title}</h2>
+        <h2 className="text-h3 text-foreground sm:text-h2">{title}</h2>
       </div>
       {children}
     </section>

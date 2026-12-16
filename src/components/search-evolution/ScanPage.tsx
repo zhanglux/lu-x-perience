@@ -309,7 +309,7 @@ export function ScanPage({
           <Eyebrow>The problem</Eyebrow>
           <h2
             id="problem-h"
-            className="max-w-3xl text-page-title-sm text-foreground sm:text-h2"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Search was too hard for customers to run themselves. We were asking them to be search architects.
           </h2>
@@ -372,7 +372,7 @@ export function ScanPage({
           <Eyebrow>What I did</Eyebrow>
           <h2
             id="shifts-h"
-            className="max-w-3xl text-page-title-sm text-foreground sm:text-h2"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Five design shifts, each taking work off the user.
           </h2>
@@ -512,7 +512,7 @@ export function ScanPage({
           <Eyebrow>What came next</Eyebrow>
           <h2
             id="next-h"
-            className="max-w-3xl text-page-title-sm text-foreground sm:text-h2"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Asking a question proved the demand. It also showed where a chat answer runs out.
           </h2>
@@ -555,7 +555,7 @@ export function ScanPage({
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6">
         <div className="flex max-w-3xl flex-col gap-3">
           <p className="font-mono text-eyebrow uppercase text-primary-strong">What I learned</p>
-          <h2 id="learned-h" className="text-page-title-sm sm:text-h2">
+          <h2 id="learned-h" className="text-h3 sm:text-h2">
             Four things I’d take to the next product.
           </h2>
         </div>

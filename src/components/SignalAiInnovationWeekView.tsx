@@ -79,7 +79,7 @@ export function SignalAiInnovationWeekView({
                 key={project.name}
                 className="rounded-card border border-border bg-card p-6 space-y-3"
               >
-                <h2 className="flex items-baseline gap-3 text-h3 text-foreground">
+                <h2 className="flex items-baseline gap-3 text-xl font-semibold text-foreground sm:text-h3">
                   <span className="text-primary-strong">
                     {String(index + 1).padStart(2, '0')}
                   </span>

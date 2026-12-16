@@ -205,7 +205,7 @@ function Section({
             <span className="font-normal normal-case tracking-normal text-muted-foreground"> · {plain}</span>
           </h2>
         </div>
-        <p className="text-page-title-sm text-foreground sm:text-h2">{lead}</p>
+        <p className="text-h3 text-foreground sm:text-h2">{lead}</p>
         {myPart ? (
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm leading-6">
             <span className="rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">My part</span>
@@ -422,7 +422,7 @@ export function DesignSystemRebuildView({
                   <span aria-hidden="true">02 · </span>Dawn
                   <span className="font-normal normal-case tracking-normal text-muted-foreground"> · Phase 2, Arla</span>
                 </p>
-                <h2 id="dawn-h" className="text-page-title-sm text-foreground sm:text-h2">
+                <h2 id="dawn-h" className="text-h3 text-foreground sm:text-h2">
                   How Arla is built
                 </h2>
                 <Prose>

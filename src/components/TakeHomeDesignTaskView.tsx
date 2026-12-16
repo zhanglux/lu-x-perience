@@ -48,7 +48,7 @@ export function TakeHomeDesignTaskView({
 
       <section className="rounded-card border border-border bg-card p-6">
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">01 · Brief</p>
-        <h2 className="mt-3 text-h3 text-foreground">What we&apos;re designing</h2>
+        <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">What we&apos;re designing</h2>
         <p className="mt-3 text-base leading-7 text-foreground">
           Orbital Copilot is an AI-first assistant for property due diligence, built primarily for
           real estate lawyers. The task is to design an interface covering the full journey: from
@@ -85,7 +85,7 @@ export function TakeHomeDesignTaskView({
       <section className="grid gap-4 md:grid-cols-2">
         <article className="rounded-card border border-border bg-card p-6">
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">02 · Problem</p>
-          <h2 className="mt-3 text-h3 text-foreground">What lawyers actually need</h2>
+          <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">What lawyers actually need</h2>
           <p className="mt-3 text-base leading-7 text-foreground">
             Due diligence means finding legal landmines buried in messy documents under extreme
             time pressure. Lawyers hold context across title registers, leases, surveys, planning
@@ -103,7 +103,7 @@ export function TakeHomeDesignTaskView({
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             02b · Where time goes
           </p>
-          <h2 className="mt-3 text-h3 text-foreground">Four pain points</h2>
+          <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">Four pain points</h2>
           <div className="mt-3 space-y-2">
             <div className="rounded-control border border-line-subtle bg-surface p-2.5">
               <h3 className="text-sm font-medium text-foreground">Lease abstraction</h3>
@@ -137,7 +137,7 @@ export function TakeHomeDesignTaskView({
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           03 · Design principle
         </p>
-        <h2 className="mt-3 text-h3 text-foreground">Follow how lawyers already work</h2>
+        <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">Follow how lawyers already work</h2>
         <p className="mt-3 text-base leading-7 text-foreground">
           Lawyers think in transaction stages: documents, issues, negotiations, and closing. The
           process can often be messy. A product that maps to this model gets adopted; one that asks
@@ -169,7 +169,7 @@ export function TakeHomeDesignTaskView({
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           04 · Design decision
         </p>
-        <h2 className="mt-3 text-h3 text-foreground">
+        <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">
           Organise around the deal, not the chat
         </h2>
         <p className="mt-3 text-base leading-7 text-foreground">
@@ -203,7 +203,7 @@ export function TakeHomeDesignTaskView({
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             05 · Trade-offs
           </p>
-          <h2 className="mt-3 text-h3 text-foreground">What I left out, and why</h2>
+          <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">What I left out, and why</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div>
               <h3 className="text-eyebrow font-medium uppercase tracking-eyebrow text-muted-foreground">
@@ -235,7 +235,7 @@ export function TakeHomeDesignTaskView({
           <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
             06 · Alternative explored
           </p>
-          <h2 className="mt-3 text-h3 text-foreground">A mobile version for lawyers on site</h2>
+          <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">A mobile version for lawyers on site</h2>
           <p className="mt-3 text-base leading-7 text-foreground">
             Lawyers are often on-site, in meetings, or in transit. A mobile thread focuses on
             voice-to-query, document-lite risk views, and action cards to flag, approve, or
@@ -257,7 +257,7 @@ export function TakeHomeDesignTaskView({
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           07 · Key screens
         </p>
-        <h2 className="mt-3 text-h3 text-foreground">What the prototype covers</h2>
+        <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-h3">What the prototype covers</h2>
         <KeyScreensCarousel siteBasePath={siteBasePath} />
       </section>
 

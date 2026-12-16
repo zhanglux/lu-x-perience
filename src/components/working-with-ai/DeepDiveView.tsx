@@ -114,7 +114,7 @@ export function DeepDiveView({
                 </p>
                 <h2
                   id={`${section.id}-h`}
-                  className="mt-2 text-page-title-sm text-foreground sm:text-h2"
+                  className="mt-2 text-h3 text-foreground sm:text-h2"
                 >
                   {section.heading}
                 </h2>
