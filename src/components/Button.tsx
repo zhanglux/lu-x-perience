@@ -16,19 +16,32 @@ export const BUTTON_VARIANTS = {
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
 
+/**
+ * The two button sizes.
+ * - md: the default. 16px type, 8/16 padding, 40px tall.
+ * - sm: for tight rows and for actions inside a panel. 14px type, 6/12 padding, 32px tall.
+ */
+export const BUTTON_SIZES = {
+  md: 'gap-2 px-4 py-2 text-sm',
+  sm: 'gap-1.5 px-3 py-1.5 text-xs',
+} as const;
+
+export type ButtonSize = keyof typeof BUTTON_SIZES;
+
 const FOCUS =
   'outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary';
 
 /** A button in one of the site's styles, built on React Aria's Button. */
 export function Button({
   variant = 'secondary',
+  size = 'md',
   className = '',
   ...props
-}: AriaButtonProps & { variant?: ButtonVariant; className?: string }) {
+}: AriaButtonProps & { variant?: ButtonVariant; size?: ButtonSize; className?: string }) {
   return (
     <AriaButton
       {...props}
-      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control px-3 py-1.5 font-mono text-xs font-medium transition-colors duration-150 data-pressed:translate-y-px ${FOCUS} ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control font-mono font-medium transition-colors duration-150 data-pressed:translate-y-px ${FOCUS} ${BUTTON_SIZES[size]} ${BUTTON_VARIANTS[variant]} ${className}`}
     />
   );
 }

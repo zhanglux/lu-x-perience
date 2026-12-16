@@ -18,7 +18,7 @@ export function CommandOutput({ command, children, onClose }: CommandOutputProps
             <span className="text-foreground">{command}</span>
           </div>
           {onClose && (
-            <Button variant="secondary" onPress={onClose}>
+            <Button variant="secondary" size="sm" onPress={onClose}>
               Close
             </Button>
           )}

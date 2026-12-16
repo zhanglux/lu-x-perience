@@ -12,6 +12,8 @@
   --primary: #4a5985;
   --primary-strong: #6e1173;
   --primary-foreground: #ffffff;
+  --link: var(--muted-foreground);
+  --link-hover: var(--primary-strong);
   --border: rgba(27, 26, 33, 0.15);
   --line-subtle: rgba(27, 26, 33, 0.1);
   --line-strong: rgba(27, 26, 33, 0.25);
@@ -187,6 +189,8 @@
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --color-border: var(--border);
   --color-line-subtle: var(--line-subtle);
   --color-line-strong: var(--line-strong);

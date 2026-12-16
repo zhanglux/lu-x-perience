@@ -5,6 +5,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from '../aria';
+import { Link as TextLink } from '../Link';
 import { Placeholder } from './Placeholder';
 import { SectionMenu } from './SectionMenu';
 import { StageScene, stageClass } from './scenes/StageScene';
@@ -181,12 +182,7 @@ export function DeepDiveView({
                   <p className="mt-6 text-sm leading-7 text-foreground">
                     {card.resource.label}:{' '}
                     {card.resource.href ? (
-                      <a
-                        href={card.resource.href}
-                        className="underline decoration-primary decoration-2 underline-offset-4"
-                      >
-                        {card.resource.href}
-                      </a>
+                      <TextLink href={card.resource.href}>{card.resource.href}</TextLink>
                     ) : (
                       <Placeholder>URL</Placeholder>
                     )}

@@ -5,6 +5,7 @@
 
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../aria';
+import { Link as TextLink } from '../Link';
 import { Clip } from './Clip';
 import { Placeholder } from './Placeholder';
 import { BASE_PATH, STAGES, stageOf, type Media, type StageId, type StoryCard } from './content';
@@ -256,18 +257,14 @@ export function StageCard({
           </div>
         </div>
 
-        <Link
+        <TextLink
           href={`${siteBasePath}${BASE_PATH}/${card.slug}`}
           aria-label={`Read the full story: ${card.heading}`}
-          className={`group mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 data-hovered:decoration-foreground ${focusRing}`}
+          iconAfter={ArrowRight}
+          className="mt-6 w-fit text-sm font-medium"
         >
           Read the full story
-          <ArrowRight
-            className="size-4 transition-transform group-data-hovered:translate-x-0.5"
-            strokeWidth={2.25}
-            aria-hidden="true"
-          />
-        </Link>
+        </TextLink>
         </div>
       </div>
     </article>

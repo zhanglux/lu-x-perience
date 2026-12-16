@@ -13,6 +13,23 @@ interface CommandPromptProps {
   onCommand?: (command: string) => void;
 }
 
+/**
+ * The look of a dock command button: outlined, with an icon before its name.
+ * Shared with other sets of command buttons. A selected one fills slate.
+ * It has no size: use COMMAND_BUTTON or COMMAND_BUTTON_COMPACT.
+ */
+export const COMMAND_BUTTON_BASE =
+  'inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-control border border-line-strong bg-background font-mono font-medium text-foreground outline-none transition-colors duration-150 data-hovered:border-tint data-hovered:bg-tint data-selected:border-primary data-selected:bg-primary data-selected:text-primary-foreground data-pressed:translate-y-px data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary motion-reduce:transition-none';
+
+/** The small size: 14px type with 6/10 padding. */
+const COMMAND_SMALL = 'px-2.5 py-1.5 text-xs';
+
+/** A dock button: small on phones, full size (16px type, 8/12 padding) from 640px. */
+export const COMMAND_BUTTON = `${COMMAND_BUTTON_BASE} ${COMMAND_SMALL} sm:px-3 sm:py-2 sm:text-sm`;
+
+/** For a row of command buttons inside a page column: small until 1024px, so the row fits on one line. */
+export const COMMAND_BUTTON_COMPACT = `${COMMAND_BUTTON_BASE} ${COMMAND_SMALL} lg:px-3 lg:py-2 lg:text-sm`;
+
 type AnimatedIconHandle = {
   startAnimation: () => void;
   stopAnimation: () => void;
@@ -57,7 +74,7 @@ function ShortcutButton({
         onFocus={() => iconRef.current?.startAnimation()}
         onBlur={() => iconRef.current?.stopAnimation()}
         aria-label={label}
-        className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-control border border-line-strong bg-background px-2.5 py-1.5 text-xs font-medium sm:px-3 sm:py-2 sm:text-sm text-foreground outline-none transition-colors duration-150 data-hovered:border-tint data-hovered:bg-tint data-pressed:translate-y-px data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary"
+        className={COMMAND_BUTTON}
       >
         <Icon ref={iconRef} size={16} className="shrink-0" />
         <span className="capitalize">{cmd}</span>

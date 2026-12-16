@@ -18,8 +18,10 @@ const strip = (name, prefix) => (name.startsWith(prefix) ? name.slice(prefix.len
 
 const themes = tokens.color.themes.map((t) => t.id);
 const [first, ...rest] = themes;
+// A value like "{muted-foreground}" is an alias: it follows that token in every theme.
+const resolve = (v) => (typeof v === 'string' ? v.replace(/^\{(.+)\}$/, 'var(--$1)') : v);
 const colorValue = (tok, theme) =>
-  typeof tok.value === 'string' ? (theme === first ? tok.value : undefined) : tok.value[theme];
+  resolve(typeof tok.value === 'string' ? (theme === first ? tok.value : undefined) : tok.value[theme]);
 
 const out = [];
 out.push('/* GENERATED from design-tokens/tokens.json by scripts/build-tokens.mjs. Do not edit by hand. */', '');
