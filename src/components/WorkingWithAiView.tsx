@@ -23,7 +23,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-3.5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pt-3.5 sm:px-6">
         <nav
           aria-label="Breadcrumb"
           className="flex min-h-[30px] flex-wrap items-center gap-2 text-sm text-muted-foreground"
@@ -36,8 +36,10 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
             How I work with AI
           </span>
         </nav>
+      </div>
 
-        <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <header
             id="loop"
             className="mt-10 grid scroll-mt-6 items-center gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16"
@@ -70,42 +72,52 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
             </LoopScroll>
           </section>
 
-          <section id="whats-next" aria-labelledby="whats-next-h" className="mt-16 scroll-mt-6">
-            <p className={`${eyebrow} text-primary-strong`}>The next turn of the loop</p>
-            <h2
-              id="whats-next-h"
-              className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
-            >
-              {NEXT.heading}
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-foreground/85">{NEXT.intro}</p>
+        </div>
+
+        {/* A dark band, whatever theme the rest of the page is in: the same close as the other case studies. */}
+        <section
+          id="whats-next"
+          aria-labelledby="whats-next-h"
+          className="dark mt-20 scroll-mt-6 bg-muted text-foreground"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6">
+            <div className="flex max-w-3xl flex-col gap-3">
+              <p className={`${eyebrow} text-primary-strong`}>The next turn of the loop</p>
+              <h2 id="whats-next-h" className="text-page-title-sm sm:text-h2">
+                {NEXT.heading}
+              </h2>
+              <p className="text-base">{NEXT.intro}</p>
+            </div>
             {[
               { id: 'started', heading: NEXT.startedHeading, items: NEXT.started, done: true },
               { id: 'next-steps', heading: NEXT.itemsHeading, items: NEXT.items, done: false },
             ].map((list) => (
-              <div key={list.id} className="mt-10">
+              <div key={list.id} className="flex flex-col gap-5">
                 <h3 id={`${list.id}-h`} className="text-lg font-semibold leading-snug text-foreground">
                   {list.heading}
                 </h3>
-                <ul aria-labelledby={`${list.id}-h`} className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                  {list.items.map((item) => (
+                <ol aria-labelledby={`${list.id}-h`} className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                  {list.items.map((item, i) => (
                     <li
                       key={item}
-                      className={`border-l-2 pl-5 text-base leading-7 text-foreground/85 ${
+                      className={`border-l-2 pl-5 ${
                         list.done ? 'border-primary-strong' : 'border-dashed border-line-strong'
                       }`}
                     >
-                      {item}
+                      <p className="font-mono text-xs text-primary-strong">{String(i + 1).padStart(2, '0')}</p>
+                      <p className="mt-1 text-base leading-7 text-foreground/85">{item}</p>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
             ))}
-            <p className="mt-12 text-sm leading-6 text-muted-foreground">{COLOPHON}</p>
-          </section>
-        </main>
+            <p className="text-sm leading-6 text-muted-foreground">{COLOPHON}</p>
+          </div>
+        </section>
+      </main>
 
-        <footer className="mt-20 flex flex-col gap-4 border-t border-line-strong pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <footer className="flex flex-col gap-4 pt-16 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={`${siteBasePath}/`}
             className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-foreground/50 ${focusRing}`}
