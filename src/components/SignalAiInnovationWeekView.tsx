@@ -1,5 +1,6 @@
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from './aria';
+import { BackToPortfolio } from './BackToPortfolio';
 
 interface SignalAiInnovationWeekViewProps {
   siteBasePath?: string;
@@ -185,12 +186,7 @@ export function SignalAiInnovationWeekView({
         </section>
 
         <section className="pt-2 border-t border-border">
-          <Link
-            href={homeHref}
-            className="inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
-          >
-            ← Back to portfolio
-          </Link>
+          <BackToPortfolio href={homeHref} />
         </section>
       </div>
     </main>

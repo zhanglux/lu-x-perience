@@ -10,7 +10,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, type ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import { BackToPortfolio } from './BackToPortfolio';
 import { Button, Link } from 'react-aria-components';
 import { Button as SiteButton } from './Button';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
@@ -821,12 +822,7 @@ function buildSpreads(basePath: string, go: (spread: number) => void): Spread[] 
             The direction remains the same: less effort spent telling the system how to work, and
             more time spent understanding what matters.
           </P>
-          <Link
-            href={`${basePath}/`}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-foreground/50"
-          >
-            <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" /> Back to portfolio
-          </Link>
+          <BackToPortfolio href={`${basePath}/`} className="mt-4" />
         </div>
       ),
     },

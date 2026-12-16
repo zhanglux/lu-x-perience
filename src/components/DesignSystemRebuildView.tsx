@@ -1,6 +1,6 @@
 import { StatRow } from './StatRow';
 import { Fragment, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Egg, Feather, Origami, Sunrise } from 'lucide-react';
+import { ArrowRight, Egg, Feather, Origami, Sunrise } from 'lucide-react';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import {
   Feathers,
@@ -15,6 +15,7 @@ import { arlaUsage, phase1Usage } from './design-system/data';
 import { SkyBackdrop } from './design-system/Sky';
 import { NightSky, Scene, type SceneName } from './design-system/Scenes';
 import { Link } from './aria';
+import { BackToPortfolio } from './BackToPortfolio';
 
 interface DesignSystemRebuildViewProps {
   siteBasePath?: string;
@@ -592,13 +593,7 @@ export function DesignSystemRebuildView({
             </Section>
 
             <footer className="flex flex-wrap items-center gap-4 border-t border-border pt-6">
-              <Link
-                href={homeHref}
-                className="inline-flex items-center gap-2 rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary-strong data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background"
-              >
-                <ArrowLeft size={16} aria-hidden="true" />
-                Back to portfolio
-              </Link>
+              <BackToPortfolio href={homeHref} />
             </footer>
           </div>
         </div>

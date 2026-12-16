@@ -10,8 +10,8 @@
 
 import { LessonList } from '../LessonList';
 import { useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
-import { Link as AriaLink, ToggleButton } from 'react-aria-components';
+import { ArrowRight, ChevronsLeftRight, MousePointerClick } from 'lucide-react';
+import { ToggleButton } from 'react-aria-components';
 import { ToggleGroup } from '../ToggleGroup';
 import {
   AgentBuildFigure,
@@ -25,6 +25,7 @@ import {
 } from './demos';
 import { Link } from '../Link';
 import { AskCaseStudy } from './AskCaseStudy';
+import { BackToPortfolio } from '../BackToPortfolio';
 import { HardcoverBook } from './HardcoverBook';
 import { SteamMug } from './StoryBook';
 
@@ -650,12 +651,7 @@ export function ScanPage({
       {/* ── The way out ────────────────────────────────────────────────────── */}
       {/* The same outlined pill as the other case studies' footers. */}
       <footer className="pt-16">
-        <AriaLink
-          href={`${basePath}/`}
-          className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground outline-none transition-colors data-hovered:border-foreground/50 data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary"
-        >
-          <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" /> Back to portfolio
-        </AriaLink>
+        <BackToPortfolio href={`${basePath}/`} />
       </footer>
       </div>
     </div>

@@ -8,7 +8,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, Tag } from 'lucide-react';
+import { ArrowDown, ArrowRight, Tag } from 'lucide-react';
+import { BackToPortfolio } from './BackToPortfolio';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from './aria';
 import { LessonList } from './LessonList';
@@ -434,12 +435,7 @@ export function QuestionToSystemView({
       <div className={`${wrap} pb-20`}>
         {/* ── Onward ─────────────────────────────────────────────────────────── */}
         <footer className="flex flex-col gap-6 pt-16 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href={`${siteBasePath}/`}
-            className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-foreground/50 ${focusRing}`}
-          >
-            <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" /> Back to portfolio
-          </Link>
+          <BackToPortfolio href={`${siteBasePath}/`} />
           <Link
             href={`${siteBasePath}/the-search-evolution`}
             className={`group flex max-w-xl items-center gap-4 rounded-card border border-line-subtle bg-card p-6 transition duration-150 data-hovered:-translate-y-0.5 data-hovered:border-line-strong data-hovered:bg-card-hover data-hovered:shadow-card-hover motion-reduce:transition-none motion-reduce:data-hovered:translate-y-0 ${focusRing}`}
