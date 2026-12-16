@@ -10,7 +10,8 @@
 // working-with-ai/content.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { ArrowLeft, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import { BackToPortfolio } from './BackToPortfolio';
 import { siteBasePath as defaultBasePath } from '@/lib/siteBasePath';
 import { Link } from './aria';
 import { CARDS, COLOPHON, HERO, NEXT, STAGES, STORIES } from './working-with-ai/content';
@@ -118,12 +119,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
 
       <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <footer className="flex flex-col gap-4 pt-16 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href={`${siteBasePath}/`}
-            className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-foreground/50 ${focusRing}`}
-          >
-            <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" /> Back to portfolio
-          </Link>
+          <BackToPortfolio href={`${siteBasePath}/`} />
           <Link
             href="#loop"
             className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-foreground/50 ${focusRing}`}

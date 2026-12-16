@@ -1,8 +1,6 @@
 import { homeSectionPath, projectLinks } from './springerNature';
 import { Link } from './aria';
-
-const buttonClass =
-  'inline-flex items-center rounded-control border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors data-hovered:border-primary data-hovered:text-primary-strong outline-none data-focus-visible:ring-2 data-focus-visible:ring-primary data-focus-visible:ring-offset-2 data-focus-visible:ring-offset-background';
+import { BackToPortfolio } from './BackToPortfolio';
 
 /** Breadcrumb from the portfolio to the current project page. */
 export function SpringerNatureBreadcrumb({
@@ -83,9 +81,7 @@ export function SpringerNatureProjectNav({
           )}
         </div>
       )}
-      <Link href={`${siteBasePath}${homeSectionPath}`} className={buttonClass}>
-        ← Back to portfolio
-      </Link>
+      <BackToPortfolio href={`${siteBasePath}${homeSectionPath}`} />
     </nav>
   );
 }
