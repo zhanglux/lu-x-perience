@@ -433,7 +433,7 @@ export function DefineDemo({ className }: { className?: string }) {
       label="A keyword search called Womenswear, with 38 keywords and 9 exclusions, is replaced by two steps: where to look, set to Acme Inc. across all sources, and what it means, one sentence in plain language."
     >
       {(frame, reduced) => (
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait">
           <motion.div key={frame.phase} {...fade(reduced)}>
             {frame.phase === 'keywords' ? <KeywordScreen reduced={reduced} /> : <TwoStepScreen frame={frame} />}
           </motion.div>
