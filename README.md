@@ -20,6 +20,7 @@ I'm a Senior Product Designer in London. The site holds my case studies and is a
 | `src/components/projects.ts` | Project names, summaries and card images, used by the homepage and the terminal |
 | `src/components/ui/` | Animated icons |
 | `public/` | Images |
+| `playground/` | Standalone apps, such as interview prototypes. See `playground/README.md` |
 | `docs/` | The built site that GitHub Pages serves |
 
 ## Run it locally

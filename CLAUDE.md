@@ -45,3 +45,9 @@ How to sync:
 6. Tell the user what you changed in the design system.
 
 `npm run check:ds` warns when `tokens.json` has changed since the last publish. The build runs it.
+
+## Playground apps
+
+`playground/<app>/` holds standalone apps, such as interview prototypes. Each one has its own `package.json` and builds to `docs/playground/<app>/`. See `playground/README.md`.
+
+The token rules above cover the portfolio site, not these apps: an app shows another product's look, like the showcase pages. The list page at `src/app/playground/` is part of the site, so it follows the token rules.
