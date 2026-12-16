@@ -4,6 +4,7 @@
 // with a warning: it never stops the main site from building.
 //
 // Build one app only: node scripts/build-playground.mjs boltz-lab
+// Build into another folder (Vercel uses out/): PLAYGROUND_SITE_DIR=out node scripts/build-playground.mjs
 
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -12,7 +13,8 @@ import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const playground = join(root, 'playground');
-const out = join(root, 'docs', 'playground');
+const siteDir = join(root, process.env.PLAYGROUND_SITE_DIR || 'docs');
+const out = join(siteDir, 'playground');
 
 const only = process.argv[2];
 const apps = readdirSync(playground, { withFileTypes: true })
@@ -31,7 +33,7 @@ for (const app of apps) {
     rmSync(join(out, app), { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
     cpSync(join(dir, 'dist'), join(out, app), { recursive: true });
-    console.log(`Playground: ${app} is in docs/playground/${app}/`);
+    console.log(`Playground: ${app} is in ${join(siteDir, 'playground', app)}/`);
   } catch {
     failed.push(app);
   }
@@ -39,7 +41,7 @@ for (const app of apps) {
 
 // The list page is built by Next.js as docs/playground.html. Copy it to
 // docs/playground/index.html so /playground/ works as well as /playground.
-const listPage = join(root, 'docs', 'playground.html');
+const listPage = join(siteDir, 'playground.html');
 if (existsSync(listPage)) {
   mkdirSync(out, { recursive: true });
   cpSync(listPage, join(out, 'index.html'));

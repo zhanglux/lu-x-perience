@@ -46,6 +46,8 @@ To rebuild one app only: `npm run build:playground -- boltz-lab`.
 
 If an app fails to build, the script skips it and says so. The rest of the site still builds.
 
+Vercel pull-request previews build the apps too, so you can check an app before you merge.
+
 ## Rules
 
 - Apps are outside `src/`, so the design-token check doesn't cover them. An app shows another product's look, like the showcase pages.

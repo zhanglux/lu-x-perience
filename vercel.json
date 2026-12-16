@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "NEXT_PUBLIC_BASE_PATH= next build",
+  "buildCommand": "NEXT_PUBLIC_BASE_PATH= next build && PLAYGROUND_SITE_DIR=out node scripts/build-playground.mjs",
   "outputDirectory": "out",
   "installCommand": "npm install",
   "cleanUrls": true
