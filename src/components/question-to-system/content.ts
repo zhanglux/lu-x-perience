@@ -11,6 +11,8 @@ export interface Chapter {
   name: string;
   /** The chapter in one plain sentence. */
   heading: string;
+  /** The chapter in a few words, for the list of steps at the top. */
+  summary: string;
   /** Set when the design isn't live yet, so the page says so. */
   status?: 'proposal';
   /** The UX skills this chapter shows, as short chips. */
@@ -29,6 +31,7 @@ export const CHAPTERS: Chapter[] = [
     n: '01',
     name: 'Define',
     heading: 'First, say where to look. Then say what counts.',
+    summary: '38 keywords become one plain sentence.',
     skills: ['Workflow redesign', 'Information architecture', 'Content design'],
     problem:
       'People came with a business question and were handed a keyword builder. One real search needed 38 keywords, guessed and kept up by hand.',
@@ -44,6 +47,7 @@ export const CHAPTERS: Chapter[] = [
     n: '02',
     name: 'Instruct',
     heading: 'See what the AI would tag before you save anything.',
+    summary: '20 real articles previewed before anything is saved.',
     skills: ['AI interaction design', 'Designing for trust', 'Prototyping'],
     problem:
       'People couldn’t tell how well the AI understood their sentence until they saw the articles it picked.',
@@ -58,6 +62,7 @@ export const CHAPTERS: Chapter[] = [
     n: '03',
     name: 'Evolve',
     heading: 'Settle the grey areas by answering questions, not by editing instructions.',
+    summary: '2 answers settled 39 borderline articles.',
     skills: ['AI interaction design', 'Designing for uncertainty', 'Research synthesis'],
     problem: '20 random articles didn’t give a fair mix of matches and misses.',
     limit:
@@ -72,6 +77,7 @@ export const CHAPTERS: Chapter[] = [
     n: '04',
     name: 'Process',
     heading: 'Show the cost before people commit.',
+    summary: 'The cost is shown before people commit.',
     status: 'proposal',
     skills: ['Designing for cost', 'System states', 'Coded prototype'],
     problem:
@@ -131,9 +137,10 @@ export const PRINCIPLES: { title: string; evidence: string }[] = [
 ];
 
 export const OUTCOMES = [
-  { value: '$1.15M', label: 'of renewal revenue influenced in Q3 2026, in early release' },
-  { value: '~35× cheaper', label: 'to run per 10k articles, from ~$80 to ~$2.30' },
+  { kicker: 'Revenue', value: '$1.15M', label: 'of renewal revenue influenced in Q3 2026, in early release' },
+  { kicker: 'Cost', value: '~35× cheaper', label: 'to run per 10k articles, from ~$80 to ~$2.30' },
   {
+    kicker: 'Rollout',
     value: '5 → 106',
     label: 'Early release with the 5 hardest cases. Now ready to roll out to all 106 accounts worth $100k+.',
   },
