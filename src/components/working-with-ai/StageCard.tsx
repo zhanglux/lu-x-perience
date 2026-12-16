@@ -246,11 +246,14 @@ export function StageCard({
           </ul>
         </div>
 
-        <div className="mt-6 border-l-2 border-primary-strong pl-4">
-          <p className={`${eyebrow} text-muted-foreground`}>What I learned</p>
-          <p className="mt-1 text-sm leading-6 text-foreground">
-            {card.learned ?? <Placeholder>what I learned</Placeholder>}
-          </p>
+        {/* A dark panel in either theme, like the lessons band that closes the other case studies. */}
+        <div className="dark mt-6 rounded-control bg-muted p-5 text-foreground">
+          <div className="border-l-2 border-primary-strong pl-5">
+            <p className={`${eyebrow} text-primary-strong`}>What I learned</p>
+            <p className="mt-1 text-base leading-7 text-foreground">
+              {card.learned ?? <Placeholder>what I learned</Placeholder>}
+            </p>
+          </div>
         </div>
 
         <Link
