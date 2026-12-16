@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Frame, MessageCircle, MousePointer2, Type } from 'lucide-react';
 import { Link, ToggleButton } from 'react-aria-components';
 import { siteBasePath } from '@/lib/siteBasePath';
+import { playToolSound } from '@/lib/toolSound';
 import { ArrowDownIcon } from '@/components/ui/arrow-down';
 import { FileTextIcon } from '@/components/ui/file-text';
 import { GithubIcon } from '@/components/ui/github';
@@ -156,7 +157,10 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
               key={id}
               excludeFromTabOrder
               isSelected={pinned === id}
-              onChange={(on) => setPinned(on ? id : null)}
+              onChange={(on) => {
+                setPinned(on ? id : null);
+                playToolSound(on ? 'on' : 'off');
+              }}
               onHoverStart={() => setHovered(id)}
               onHoverEnd={() => setHovered((now) => (now === id ? null : now))}
               className={`${className} size-9 cursor-pointer items-center justify-center rounded-control outline-none transition-colors data-pressed:translate-y-px ${
