@@ -94,7 +94,7 @@ export function SpringerNatureCaseStudyView({
 
           {study.background && (
             <div>
-              <h2 className="text-base font-semibold text-foreground">Background</h2>
+              <h2 className="text-page-title-sm text-foreground sm:text-h2">Background</h2>
               <p className="mt-1 text-base leading-7 text-foreground">
                 {study.background}
               </p>
@@ -104,7 +104,7 @@ export function SpringerNatureCaseStudyView({
           {study.phases?.map((phase) => (
             <div key={phase.title} className="rounded-card border border-line-subtle bg-card p-3 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 className="text-base font-semibold text-foreground">{phase.title}</h2>
+                <h2 className="text-page-title-sm text-foreground sm:text-h2">{phase.title}</h2>
                 {phase.when && (
                   <span className="text-xs text-muted-foreground">{phase.when}</span>
                 )}
@@ -135,7 +135,7 @@ export function SpringerNatureCaseStudyView({
                       key={finding.label}
                       className="grid gap-x-4 gap-y-0.5 text-sm leading-6 sm:grid-cols-[88px_minmax(0,1fr)]"
                     >
-                      <dt className="text-xs font-medium uppercase leading-6 tracking-eyebrow text-primary-strong">
+                      <dt className="font-mono text-eyebrow uppercase text-primary-strong">
                         {finding.label}
                       </dt>
                       <dd className="text-foreground">{finding.text}</dd>

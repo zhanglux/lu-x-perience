@@ -140,7 +140,7 @@ function Outcomes() {
         {OUTCOMES.map((outcome, i) => (
           <div key={outcome.kicker} className={`${surfaceCard} flex flex-col gap-3`}>
             <p className={`${eyebrow} text-muted-foreground`}>{outcome.kicker}</p>
-            <p className="text-4xl font-semibold tracking-tight text-primary-strong lg:text-5xl">
+            <p className="text-stat text-primary-strong">
               {outcome.value}
             </p>
             <p className="text-sm">{outcome.label}</p>
@@ -157,7 +157,7 @@ function StepsNav() {
   return (
     <nav aria-label="Setup steps" className={`${wrap} flex flex-col gap-4 pt-16`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="text-h3 tracking-tight">Setup in four steps</h2>
+        <h2 className="text-page-title-sm sm:text-h2">Setup in four steps</h2>
         <p className="font-mono text-xs text-muted-foreground">
           For each one: the problem, what I designed and what testing changed.
         </p>
@@ -193,21 +193,18 @@ function ChapterCard({ chapter, flip }: { chapter: Chapter; flip: boolean }) {
       aria-labelledby={`${chapter.id}-h`}
       className="flex scroll-mt-6 flex-col gap-8 rounded-card border border-line-subtle bg-card p-5 md:p-10"
     >
-      <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
-        <span aria-hidden="true" className="font-mono text-display leading-none text-primary-strong">
-          {chapter.n}
-        </span>
-        <div className="flex min-w-0 flex-1 basis-96 flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className={`${eyebrow} text-primary-strong`}>{chapter.name}</p>
-            {chapter.status === 'proposal' && (
-              <span className={pill}>Design proposal, not live yet</span>
-            )}
-          </div>
-          <h2 id={`${chapter.id}-h`} className="max-w-[26ch] text-page-title-sm text-foreground">
-            {chapter.heading}
-          </h2>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <p className={`${eyebrow} text-primary-strong`}>
+            {chapter.n} · {chapter.name}
+          </p>
+          {chapter.status === 'proposal' && (
+            <span className={pill}>Design proposal, not live yet</span>
+          )}
         </div>
+        <h2 id={`${chapter.id}-h`} className="max-w-[26ch] text-page-title-sm text-foreground sm:text-h2">
+          {chapter.heading}
+        </h2>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-2">
@@ -441,7 +438,7 @@ export function QuestionToSystemView({
             className={`group flex max-w-xl items-center gap-4 rounded-card border border-line-subtle bg-card p-6 transition duration-150 data-hovered:-translate-y-0.5 data-hovered:border-line-strong data-hovered:bg-card-hover data-hovered:shadow-card-hover motion-reduce:transition-none motion-reduce:data-hovered:translate-y-0 ${focusRing}`}
           >
             <span>
-              <span className="block font-mono text-xs uppercase tracking-eyebrow text-muted-foreground">
+              <span className="block font-mono text-eyebrow uppercase text-muted-foreground">
                 The five-year story
               </span>
               <span className="mt-1 block text-lg font-semibold text-foreground">

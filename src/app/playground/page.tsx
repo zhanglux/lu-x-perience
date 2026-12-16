@@ -37,8 +37,8 @@ export default function PlaygroundPage() {
   const apps = getApps();
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-xl px-6 py-24 outline-none">
-      <p className="font-mono text-sm text-primary-strong">Playground</p>
-      <h1 className="mt-3 text-2xl font-medium text-foreground">Things I’m building</h1>
+      <p className="font-mono text-eyebrow uppercase text-primary-strong">Playground</p>
+      <h1 className="mt-3 text-balance text-page-title-sm text-foreground sm:text-page-title">Things I’m building</h1>
       <p className="mt-4 text-base leading-7 text-foreground">
         Small apps that each test one idea. Some are prototypes for job applications. Each opens on its own page.
       </p>

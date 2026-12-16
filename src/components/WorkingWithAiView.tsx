@@ -61,7 +61,7 @@ export function WorkingWithAiView({ siteBasePath = defaultBasePath }: { siteBase
           >
             <h2
               id={`${STORIES.anchor}-h`}
-              className="text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl"
+              className="text-page-title-sm text-foreground sm:text-h2"
             >
               {STORIES.heading}
             </h2>

@@ -199,13 +199,13 @@ function Section({
           >
             {icon}
           </span>
-          <h2 id={`${id}-h`} className="text-sm font-medium uppercase tracking-eyebrow text-primary-strong">
+          <h2 id={`${id}-h`} className="text-eyebrow uppercase text-primary-strong">
             <span aria-hidden="true">{index} · </span>
             {name}
             <span className="font-normal normal-case tracking-normal text-muted-foreground"> · {plain}</span>
           </h2>
         </div>
-        <p className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">{lead}</p>
+        <p className="text-page-title-sm text-foreground sm:text-h2">{lead}</p>
         {myPart ? (
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm leading-6">
             <span className="rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">My part</span>
@@ -418,11 +418,11 @@ export function DesignSystemRebuildView({
             <section id="dawn" aria-labelledby="dawn-h" className="scroll-mt-16 space-y-5 lg:scroll-mt-8">
               <Scene name="dawn" />
               <div className="space-y-3">
-                <p className="text-sm font-medium uppercase tracking-eyebrow text-primary-strong">
+                <p className="text-eyebrow uppercase text-primary-strong">
                   <span aria-hidden="true">02 · </span>Dawn
                   <span className="font-normal normal-case tracking-normal text-muted-foreground"> · Phase 2, Arla</span>
                 </p>
-                <h2 id="dawn-h" className="text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+                <h2 id="dawn-h" className="text-page-title-sm text-foreground sm:text-h2">
                   How Arla is built
                 </h2>
                 <Prose>

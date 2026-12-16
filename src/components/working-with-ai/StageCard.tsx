@@ -13,7 +13,7 @@ import { BASE_PATH, STAGES, stageOf, type Media, type StageId, type StoryCard } 
 export const focusRing =
   'outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-primary';
 
-export const eyebrow = 'font-mono text-xs uppercase tracking-eyebrow';
+export const eyebrow = 'font-mono text-eyebrow uppercase';
 
 /** The loop in miniature, with one stage lit: where this card sits in it. */
 export function MiniRing({ stage, className = '' }: { stage: StageId; className?: string }) {
@@ -93,7 +93,7 @@ export function MediaSlot({
         <span className="text-muted-foreground">Alt text: </span>
         <Placeholder />
       </p>
-      <p className="font-mono text-2xs uppercase tracking-eyebrow text-muted-foreground">
+      <p className="font-mono text-eyebrow uppercase text-muted-foreground">
         Redact before publishing
       </p>
     </div>
