@@ -158,7 +158,7 @@ function Section({
         <p className="text-eyebrow font-medium uppercase tracking-eyebrow text-primary-strong">
           {number} · {eyebrow}
         </p>
-        <h2 className="text-2xl font-semibold leading-tight text-foreground">{title}</h2>
+        <h2 className="text-h3 text-foreground sm:text-h2">{title}</h2>
       </div>
       {children}
     </section>
@@ -370,7 +370,7 @@ export function ManuscriptTrackingAuthorView({
           <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
             <div className="space-y-4 rounded-control border border-border bg-surface p-5">
               <p className="flex items-baseline gap-2">
-                <span className="text-4xl font-semibold text-foreground">10</span>
+                <span className="text-stat text-primary-strong">10</span>
                 <span className="text-sm text-muted-foreground">authors</span>
               </p>
               <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">

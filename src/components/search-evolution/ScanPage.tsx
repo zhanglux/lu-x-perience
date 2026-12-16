@@ -31,7 +31,7 @@ import { SteamMug } from './StoryBook';
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary-strong">
+    <p className="font-mono text-eyebrow uppercase text-primary-strong">
       {children}
     </p>
   );
@@ -226,7 +226,7 @@ function ShiftRow({
       <div>
         <p className="flex items-baseline gap-3 text-xs text-muted-foreground">
           <span className="text-2xl font-semibold tabular-nums text-primary-strong">{n}</span>
-          <span className="uppercase tracking-[0.14em]">{when}</span>
+          <span className="font-mono text-eyebrow uppercase">{when}</span>
         </p>
         <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground sm:text-xl">
           <span className="text-muted-foreground">From {from}</span>{' '}
@@ -237,13 +237,13 @@ function ShiftRow({
         </h3>
         <dl className="mt-4 space-y-3 text-sm leading-6">
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            <dt className="font-mono text-eyebrow uppercase text-muted-foreground">
               Problem
             </dt>
             <dd className="mt-0.5 text-foreground/90">{problem}</dd>
           </div>
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            <dt className="font-mono text-eyebrow uppercase text-muted-foreground">
               {designLabel}
             </dt>
             <dd className="mt-0.5 text-foreground/90">{design}</dd>
@@ -309,7 +309,7 @@ export function ScanPage({
           <Eyebrow>The problem</Eyebrow>
           <h2
             id="problem-h"
-            className="max-w-3xl text-xl font-semibold leading-snug text-foreground sm:text-2xl"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Search was too hard for customers to run themselves. We were asking them to be search architects.
           </h2>
@@ -317,7 +317,7 @@ export function ScanPage({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
           <div className="space-y-5">
             <div className="rounded-xl border border-border bg-white/60 p-5">
-              <p className="text-4xl font-semibold leading-none tracking-tight text-primary-strong sm:text-5xl">
+              <p className="text-stat text-primary-strong">
                 7,560
               </p>
               <p className="mt-3 text-sm leading-6 text-foreground">
@@ -372,7 +372,7 @@ export function ScanPage({
           <Eyebrow>What I did</Eyebrow>
           <h2
             id="shifts-h"
-            className="max-w-3xl text-xl font-semibold leading-snug text-foreground sm:text-2xl"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Five design shifts, each taking work off the user.
           </h2>
@@ -431,7 +431,7 @@ export function ScanPage({
                 <CustomLogicChart />
                 <div className="space-y-5">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <p className="font-mono text-eyebrow uppercase text-muted-foreground">
                       What happened after launch
                     </p>
                     <ul className="mt-2 space-y-2.5 text-sm leading-6 text-foreground/90">
@@ -512,7 +512,7 @@ export function ScanPage({
           <Eyebrow>What came next</Eyebrow>
           <h2
             id="next-h"
-            className="max-w-3xl text-xl font-semibold leading-snug text-foreground sm:text-2xl"
+            className="max-w-3xl text-h3 text-foreground sm:text-h2"
           >
             Asking a question proved the demand. It also showed where a chat answer runs out.
           </h2>
@@ -527,7 +527,7 @@ export function ScanPage({
               A chat answer finds what it can in the moment. When it misses, nobody can see what it searched. And a question people want answered every week gets answered from scratch every time.
             </p>
             <div id="bridge" className="scroll-mt-6 rounded-xl border-2 border-primary-strong bg-white/60 p-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary-strong">
+              <p className="font-mono text-eyebrow uppercase text-primary-strong">
                 The bridge · Search 2.0
               </p>
               <p className="mt-2 text-base font-semibold leading-snug text-foreground">
@@ -555,7 +555,7 @@ export function ScanPage({
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6">
         <div className="flex max-w-3xl flex-col gap-3">
           <p className="font-mono text-eyebrow uppercase text-primary-strong">What I learned</p>
-          <h2 id="learned-h" className="text-page-title-sm sm:text-h2">
+          <h2 id="learned-h" className="text-h3 sm:text-h2">
             Four things I’d take to the next product.
           </h2>
         </div>

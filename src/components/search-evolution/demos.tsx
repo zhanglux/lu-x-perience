@@ -237,7 +237,7 @@ export function RoleAndCost() {
   return (
     <div className="flex h-full flex-col justify-center gap-8">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="font-mono text-eyebrow uppercase text-muted-foreground">
           The Signal Web App team
         </p>
         <div className="mt-3 grid grid-cols-3 gap-3">
@@ -255,10 +255,10 @@ export function RoleAndCost() {
         </div>
       </div>
       <div className="rounded-lg border border-line-subtle p-6">
-        <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="font-mono text-eyebrow uppercase text-muted-foreground">
           What it cost the business
         </p>
-        <p className="mt-3 text-5xl font-semibold leading-none tracking-tight text-primary-strong">
+        <p className="mt-3 text-stat text-primary-strong">
           7,560
         </p>
         <p className="mt-3 text-sm leading-6 text-foreground">
@@ -616,7 +616,7 @@ export function QuestionDemo() {
   return (
     <div className="flex h-full flex-col justify-center gap-6">
       <div>
-        <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="mb-2 font-mono text-eyebrow uppercase text-muted-foreground">
           What the product asked for
         </p>
         <p
@@ -632,7 +632,7 @@ export function QuestionDemo() {
         </p>
       </div>
       <div>
-        <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="mb-2 font-mono text-eyebrow uppercase text-muted-foreground">
           What people came to ask
         </p>
         <p
@@ -784,7 +784,7 @@ const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`
 export function CustomLogicChart({ mark }: { mark?: 'Nov' }) {
   return (
     <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="font-mono text-eyebrow uppercase text-muted-foreground">
         Custom Logic searches created per month, 2026
       </p>
       {/* The picture is for sighted readers; the same figures follow as a table. */}
@@ -863,7 +863,7 @@ export function CustomLogicImpact() {
           ['21.6%', 'of all new searches in November, eight months after launch'],
         ].map(([value, label]) => (
           <div key={value} className="rounded-lg border border-line-subtle p-4">
-            <p className="text-4xl font-semibold leading-none tracking-tight text-primary-strong">
+            <p className="text-stat text-primary-strong">
               {value}
             </p>
             <p className="mt-2 text-xs leading-5 text-foreground">{label}</p>
@@ -907,7 +907,7 @@ const BUILD_STEPS = [
 export function AgentBuildFigure() {
   return (
     <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="font-mono text-eyebrow uppercase text-muted-foreground">
         How the AI agent sets up a client’s searches
       </p>
       <ol className="mt-3">
@@ -1468,7 +1468,7 @@ export function AskAiqUsage() {
       {AIQ_USAGE.map((u) => (
         <div key={u.value} className="flex flex-col-reverse justify-end rounded-lg border border-line-subtle bg-white/60 p-4">
           <dt className="mt-2 text-xs leading-5 text-foreground/80">{u.label}</dt>
-          <dd className="text-3xl font-semibold leading-none tracking-tight text-primary-strong">
+          <dd className="text-stat text-primary-strong">
             {u.value}
           </dd>
         </div>
@@ -1489,7 +1489,7 @@ const AIQ_COMPLAINTS = [
 export function AskAiqComplaints() {
   return (
     <figure className="rounded-lg border border-line-subtle bg-white/60 p-4 sm:p-5">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="font-mono text-eyebrow uppercase text-muted-foreground">
         Why answers were rated “not good”
       </p>
       <ul className="mt-3 space-y-3">

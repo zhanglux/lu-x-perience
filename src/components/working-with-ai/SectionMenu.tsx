@@ -25,7 +25,7 @@ export function SectionMenu({ sections }: { sections: readonly { id: string; hea
 
   return (
     <nav aria-label="On this page" className="sticky top-8">
-      <p className="font-mono text-2xs uppercase tracking-eyebrow text-muted-foreground">On this page</p>
+      <p className="font-mono text-eyebrow uppercase text-muted-foreground">On this page</p>
       <ol className="mt-3 space-y-1 border-l border-line-subtle">
         {sections.map((s, i) => {
           const on = s.id === active;

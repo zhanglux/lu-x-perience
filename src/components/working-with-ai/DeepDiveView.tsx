@@ -114,7 +114,7 @@ export function DeepDiveView({
                 </p>
                 <h2
                   id={`${section.id}-h`}
-                  className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground"
+                  className="mt-2 text-h3 text-foreground sm:text-h2"
                 >
                   {section.heading}
                 </h2>
@@ -210,7 +210,7 @@ export function DeepDiveView({
           >
             <MiniRing stage={next.stage} />
             <span>
-              <span className="block font-mono text-xs uppercase tracking-eyebrow text-muted-foreground">
+              <span className="block font-mono text-eyebrow uppercase text-muted-foreground">
                 Next in the loop: {nextStage.label}
               </span>
               <span className="mt-1 block text-lg font-semibold text-foreground">{next.heading}</span>

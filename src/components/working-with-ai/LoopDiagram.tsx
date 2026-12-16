@@ -141,7 +141,7 @@ export function LoopDiagram({ compact = false, className = '' }: { compact?: boo
         {ring}
 
         <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="font-mono text-2xs uppercase tracking-eyebrow text-primary-strong">
+          <span className="font-mono text-eyebrow uppercase text-primary-strong">
             Stage {shown.n} of 05
           </span>
           <span className="mt-1 max-w-[9rem] text-balance font-mono text-sm font-semibold leading-snug text-foreground">

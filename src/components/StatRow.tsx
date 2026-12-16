@@ -22,7 +22,7 @@ export function StatRow({ stats, className = '' }: { stats: Stat[]; className?: 
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse justify-end border-t-2 border-foreground pt-3">
           <dt className="mt-1 text-xs leading-5 text-muted-foreground">{stat.label}</dt>
-          <dd className="text-2xl font-semibold leading-none text-primary-strong">{stat.value}</dd>
+          <dd className="text-stat text-primary-strong">{stat.value}</dd>
         </div>
       ))}
     </dl>
