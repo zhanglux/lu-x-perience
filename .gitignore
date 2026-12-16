@@ -40,3 +40,7 @@ next-env.d.ts
 public/prototypes/
 docs/prototypes/
 .superpowers/
+
+# playground apps: each builds into docs/playground/<app>/
+playground/*/node_modules/
+playground/*/dist/

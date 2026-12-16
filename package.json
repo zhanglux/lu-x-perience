@@ -9,10 +9,11 @@
     "predev": "npm run tokens",
     "dev": "next dev",
     "prebuild": "npm run tokens && npm run check:tokens && npm run check:ds",
-    "build": "next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll && echo 'Build complete! Ready for GitHub Pages deployment.'",
+    "build": "next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll && node scripts/build-playground.mjs && echo 'Build complete! Ready for GitHub Pages deployment.'",
     "preview:pages": "node scripts/preview-pages.mjs && npx --yes serve .preview-pages -l 3000",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:playground": "node scripts/build-playground.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",
