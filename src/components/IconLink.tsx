@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-aria-components';
 import { BUTTON_SIZES, BUTTON_VARIANTS } from './Button';
 
@@ -24,8 +24,18 @@ interface IconLinkProps {
   iconAfter?: boolean;
   /** Gets the native click, so a caller can preventDefault (as the smooth scroll does). */
   onClick?: (event: React.MouseEvent<Element>) => void;
+  /** When this turns on, the icon dips down a few times to draw the eye. */
+  nudge?: boolean;
 }
 
+/** How often the nudge plays, the gap between plays, and how long one play takes. */
+const NUDGE_PLAYS = 3;
+const NUDGE_GAP_MS = 1800;
+const NUDGE_DIP_MS = 600;
+/** One play: the icon dips down one spacing step and springs back, twice. */
+const NUDGE_DIP: Keyframe[] = ['0 0', '0 var(--space-1)', '0 0', '0 var(--space-1)', '0 0'].map(
+  (translate) => ({ translate, easing: 'ease-in-out' }),
+);
 
 /**
  * A link styled as a button with an animated icon, built on React Aria's Link.
@@ -39,9 +49,44 @@ export function IconLink({
   external,
   iconAfter,
   onClick,
+  nudge = false,
 }: IconLinkProps) {
   const iconRef = useRef<AnimatedIconHandle>(null);
-  const icon = <Icon ref={iconRef} size={16} className="shrink-0" />;
+  const nudgeRef = useRef<HTMLSpanElement>(null);
+
+  // Dip the icon a few times, then stop. Skipped for people who ask for reduced
+  // motion, and stopped early once the visitor scrolls: they have found the way down.
+  useEffect(() => {
+    if (
+      !nudge ||
+      window.scrollY > 0 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    let plays = 0;
+    let timer = 0;
+    const play = () => {
+      nudgeRef.current?.animate(NUDGE_DIP, { duration: NUDGE_DIP_MS });
+      plays += 1;
+      if (plays < NUDGE_PLAYS) {
+        timer = window.setTimeout(play, NUDGE_GAP_MS);
+      }
+    };
+    const stop = () => window.clearTimeout(timer);
+    play();
+    window.addEventListener('scroll', stop, { passive: true, once: true });
+    return () => {
+      stop();
+      window.removeEventListener('scroll', stop);
+    };
+  }, [nudge]);
+
+  const icon = (
+    <span ref={nudgeRef} className="inline-flex shrink-0">
+      <Icon ref={iconRef} size={16} className="shrink-0" />
+    </span>
+  );
 
   return (
     <Link

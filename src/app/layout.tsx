@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { heroEnteredScript } from "@/lib/heroEntrance";
 
 const title = "Lu Zhang — Senior Product Designer, London";
 const description =
@@ -30,8 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // The script below may add a class to <html> before React loads.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: heroEnteredScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

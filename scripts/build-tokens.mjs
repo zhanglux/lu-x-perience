@@ -30,6 +30,8 @@ out.push('/* GENERATED from design-tokens/tokens.json by scripts/build-tokens.mj
 out.push(':root {');
 for (const tok of tokens.color.tokens) out.push(`  --${tok.name}: ${colorValue(tok, first)};`);
 for (const tok of tokens.spacing?.tokens ?? []) out.push(`  --${tok.name}: ${px(tok.value)};`);
+// Motion timing, read by the entrance animations in globals.css.
+for (const tok of tokens.motion?.tokens ?? []) out.push(`  --${tok.name}: ${tok.value};`);
 out.push('}', '');
 for (const theme of rest) {
   out.push(`.${theme} {`);
