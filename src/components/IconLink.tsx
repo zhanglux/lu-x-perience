@@ -24,14 +24,18 @@ interface IconLinkProps {
   iconAfter?: boolean;
   /** Gets the native click, so a caller can preventDefault (as the smooth scroll does). */
   onClick?: (event: React.MouseEvent<Element>) => void;
-  /** When this turns on, the icon plays a few times to draw the eye. */
+  /** When this turns on, the icon dips down a few times to draw the eye. */
   nudge?: boolean;
 }
 
-/** How often the nudge plays, and the gap between plays. */
+/** How often the nudge plays, the gap between plays, and how long one play takes. */
 const NUDGE_PLAYS = 3;
 const NUDGE_GAP_MS = 1800;
-
+const NUDGE_DIP_MS = 600;
+/** One play: the icon dips down one spacing step and springs back, twice. */
+const NUDGE_DIP: Keyframe[] = ['0 0', '0 var(--space-1)', '0 0', '0 var(--space-1)', '0 0'].map(
+  (translate) => ({ translate, easing: 'ease-in-out' }),
+);
 
 /**
  * A link styled as a button with an animated icon, built on React Aria's Link.
@@ -48,8 +52,9 @@ export function IconLink({
   nudge = false,
 }: IconLinkProps) {
   const iconRef = useRef<AnimatedIconHandle>(null);
+  const nudgeRef = useRef<HTMLSpanElement>(null);
 
-  // Play the icon a few times, then stop. Skipped for people who ask for reduced
+  // Dip the icon a few times, then stop. Skipped for people who ask for reduced
   // motion, and stopped early once the visitor scrolls: they have found the way down.
   useEffect(() => {
     if (
@@ -62,14 +67,14 @@ export function IconLink({
     let plays = 0;
     let timer = 0;
     const play = () => {
-      iconRef.current?.startAnimation();
+      nudgeRef.current?.animate(NUDGE_DIP, { duration: NUDGE_DIP_MS });
       plays += 1;
       if (plays < NUDGE_PLAYS) {
         timer = window.setTimeout(play, NUDGE_GAP_MS);
       }
     };
     const stop = () => window.clearTimeout(timer);
-    timer = window.setTimeout(play, NUDGE_GAP_MS / 3);
+    play();
     window.addEventListener('scroll', stop, { passive: true, once: true });
     return () => {
       stop();
@@ -77,7 +82,11 @@ export function IconLink({
     };
   }, [nudge]);
 
-  const icon = <Icon ref={iconRef} size={16} className="shrink-0" />;
+  const icon = (
+    <span ref={nudgeRef} className="inline-flex shrink-0">
+      <Icon ref={iconRef} size={16} className="shrink-0" />
+    </span>
+  );
 
   return (
     <Link
