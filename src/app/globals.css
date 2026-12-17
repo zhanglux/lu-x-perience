@@ -41,3 +41,66 @@ body {
     font-family: inherit;
   }
 }
+
+/* The homepage hero comes in one piece after another, each sliding in from its own
+   side: the frame from the left, the sticky note from above, the flow from the
+   right, the comment from below. Give an element `hero-enter` (slide and fade) or
+   `hero-fade` (fade only, for pieces already moved by a translate), its place in
+   the order as `--step`, where it starts as `--from-x` / `--from-y`, and how far
+   it is turned as `--twist`, a multiple of the tilt token (see
+   src/lib/heroEntrance.ts). It lands with a bounce and a shake that dies away. The timing is the motion tokens. It plays once per
+   tab: the `hero-entered` class on <html> turns it off. */
+@keyframes hero-enter {
+  /* Falling in: it speeds up until it hits. */
+  from {
+    opacity: 0;
+    translate: var(--from-x, 0px) var(--from-y, 0px);
+    rotate: calc(var(--tilt-enter) * var(--twist, 0));
+    animation-timing-function: ease-in;
+  }
+  /* Impact: it goes a little past its place and tips the other way. */
+  40% {
+    opacity: 1;
+    translate: calc(var(--from-x, 0px) * -0.1) calc(var(--from-y, 0px) * -0.1);
+    rotate: calc(var(--tilt-enter) * var(--twist, 0) * -0.4);
+    animation-timing-function: ease-in-out;
+  }
+  /* The shake: back and forth, less each time, until it is still. */
+  58% {
+    translate: calc(var(--from-x, 0px) * 0.05) calc(var(--from-y, 0px) * 0.05);
+    rotate: calc(var(--tilt-enter) * var(--twist, 0) * 0.2);
+    animation-timing-function: ease-in-out;
+  }
+  74% {
+    translate: calc(var(--from-x, 0px) * -0.025) calc(var(--from-y, 0px) * -0.025);
+    rotate: calc(var(--tilt-enter) * var(--twist, 0) * -0.1);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    translate: calc(var(--from-x, 0px) * 0.01) calc(var(--from-y, 0px) * 0.01);
+    rotate: calc(var(--tilt-enter) * var(--twist, 0) * 0.04);
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+.hero-enter,
+.hero-fade {
+  animation: hero-enter var(--duration-enter) var(--ease-enter) backwards;
+  animation-delay: calc(var(--step, 0) * var(--stagger-enter));
+}
+.hero-fade {
+  animation-name: hero-fade;
+}
+.hero-entered :is(.hero-enter, .hero-fade) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-fade {
+    animation: none;
+  }
+}

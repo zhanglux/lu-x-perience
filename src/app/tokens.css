@@ -35,6 +35,10 @@
   --space-10: 40px;
   --space-16: 64px;
   --space-24: 96px;
+  --duration-enter: 900ms;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --stagger-enter: 400ms;
+  --tilt-enter: 12deg;
 }
 
 .dark {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-aria-components';
 import { BUTTON_SIZES, BUTTON_VARIANTS } from './Button';
 
@@ -24,7 +24,13 @@ interface IconLinkProps {
   iconAfter?: boolean;
   /** Gets the native click, so a caller can preventDefault (as the smooth scroll does). */
   onClick?: (event: React.MouseEvent<Element>) => void;
+  /** When this turns on, the icon plays a few times to draw the eye. */
+  nudge?: boolean;
 }
+
+/** How often the nudge plays, and the gap between plays. */
+const NUDGE_PLAYS = 3;
+const NUDGE_GAP_MS = 1800;
 
 
 /**
@@ -39,8 +45,38 @@ export function IconLink({
   external,
   iconAfter,
   onClick,
+  nudge = false,
 }: IconLinkProps) {
   const iconRef = useRef<AnimatedIconHandle>(null);
+
+  // Play the icon a few times, then stop. Skipped for people who ask for reduced
+  // motion, and stopped early once the visitor scrolls: they have found the way down.
+  useEffect(() => {
+    if (
+      !nudge ||
+      window.scrollY > 0 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    let plays = 0;
+    let timer = 0;
+    const play = () => {
+      iconRef.current?.startAnimation();
+      plays += 1;
+      if (plays < NUDGE_PLAYS) {
+        timer = window.setTimeout(play, NUDGE_GAP_MS);
+      }
+    };
+    const stop = () => window.clearTimeout(timer);
+    timer = window.setTimeout(play, NUDGE_GAP_MS / 3);
+    window.addEventListener('scroll', stop, { passive: true, once: true });
+    return () => {
+      stop();
+      window.removeEventListener('scroll', stop);
+    };
+  }, [nudge]);
+
   const icon = <Icon ref={iconRef} size={16} className="shrink-0" />;
 
   return (

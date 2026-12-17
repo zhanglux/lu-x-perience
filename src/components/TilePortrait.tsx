@@ -8,6 +8,8 @@ interface TilePortraitProps {
   /** Tiles across the portrait. */
   grid?: number;
   className?: string;
+  /** The tiles fly in once this is true. Until then, nothing shows. */
+  play?: boolean;
   /** Called once, when the last tile has landed in the portrait. */
   onAssembled?: () => void;
 }
@@ -60,6 +62,7 @@ export function TilePortrait({
   alt,
   grid = 30,
   className = '',
+  play = true,
   onAssembled,
 }: TilePortraitProps) {
   const onAssembledRef = useRef(onAssembled);
@@ -77,7 +80,7 @@ export function TilePortrait({
   }, []);
 
   useEffect(() => {
-    if (reduced) {
+    if (reduced || !play) {
       return;
     }
     const wrap = wrapRef.current;
@@ -322,7 +325,7 @@ export function TilePortrait({
       wrap.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('resize', onResize);
     };
-  }, [reduced, src, grid]);
+  }, [reduced, play, src, grid]);
 
   return (
     <div ref={wrapRef} data-hero-portrait className={`relative shrink-0 ${className}`}>

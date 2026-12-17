@@ -11,6 +11,7 @@ import { GithubIcon } from '@/components/ui/github';
 import { LinkedinIcon } from '@/components/ui/linkedin';
 import { IconLink, type AnimatedIcon } from './IconLink';
 import { TilePortrait } from './TilePortrait';
+import { HERO_ENTERED, step } from '@/lib/heroEntrance';
 
 const links: { label: string; href: string; Icon: AnimatedIcon; external?: boolean }[] = [
   {
@@ -123,9 +124,55 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
   const [hovered, setHovered] = useState<Tool | null>(null);
   const [pinned, setPinned] = useState<Tool | null>(null);
   const tool = hovered ?? pinned;
+  // The hero comes in one piece after another (see globals.css): the frame, the
+  // sticky note, the flow, the comment. Then the portrait assembles, and when it is
+  // whole, "See my work" nudges. In a tab where it has played, the hero is in place
+  // at once and the portrait assembles straight away, with no nudge.
+  const headerRef = useRef<HTMLElement>(null);
+  const [portraitGo, setPortraitGo] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const playedHere = useRef(false);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || document.documentElement.classList.contains(HERO_ENTERED)) {
+      setPortraitGo(true);
+      return;
+    }
+    playedHere.current = true;
+    // The entrance runs in CSS from the first paint, so some or all of it may have
+    // ended before this runs. A piece that was cut short counts as ended too.
+    const entrance = header
+      .getAnimations({ subtree: true })
+      .filter((a) => a instanceof CSSAnimation && a.animationName.startsWith('hero-'));
+    let cancelled = false;
+    Promise.allSettled(entrance.map((a) => a.finished)).then(() => {
+      if (!cancelled) {
+        setPortraitGo(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+      // Coming back without a reload keeps the same <html>, so mark it there too.
+      if (playedHere.current && sessionStorage.getItem(HERO_ENTERED)) {
+        document.documentElement.classList.add(HERO_ENTERED);
+      }
+    };
+  }, []);
+
+  const handlePortraitAssembled = () => {
+    if (playedHere.current) {
+      setNudge(true);
+      try {
+        sessionStorage.setItem(HERO_ENTERED, '1');
+      } catch {
+        // Storage is blocked: the entrance plays again next time, which is fine.
+      }
+    }
+    onPortraitAssembled?.();
+  };
 
   return (
-    <header data-tiles-hover className="relative overflow-x-clip px-6 pt-20 pb-14 md:pt-28 md:pb-20">
+    <header ref={headerRef} data-tiles-hover className="relative overflow-x-clip px-6 pt-20 pb-14 md:pt-28 md:pb-20">
       {/* Who is on the canvas: the portrait as an avatar, top right. */}
       <div className="pointer-events-none absolute inset-x-6 top-4 md:top-5">
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-2">
@@ -133,7 +180,8 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
             src={`${siteBasePath}/portrait.webp`}
             alt="Portrait of Lu Zhang"
             className="pointer-events-auto size-12 md:size-24"
-            onAssembled={onPortraitAssembled}
+            play={portraitGo}
+            onAssembled={handlePortraitAssembled}
           />
           <span aria-hidden className="font-mono text-2xs text-muted-foreground">
             3 here
@@ -147,7 +195,8 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
       <div
         aria-hidden
         data-tiles-quiet
-        className="absolute left-1/2 top-5 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-card border border-border bg-surface p-1.5 shadow-panel md:flex"
+        style={step(0)}
+        className="hero-fade absolute left-1/2 top-5 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-card border border-border bg-surface p-1.5 shadow-panel md:flex"
       >
         {TOOLS.map(({ id, Icon, className = 'flex' }) => {
           // With nothing on, the pointer tool looks picked, as in a design tool at rest.
@@ -177,7 +226,10 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
 
       <div className="relative max-w-7xl mx-auto flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-15">
         {/* The hero copy, drawn as a selected frame on a design canvas. */}
-        <div className="relative w-full max-w-170 lg:w-170 lg:shrink-0">
+        <div
+          style={step(0, 'left', -0.5)}
+          className="hero-enter relative w-full max-w-170 lg:w-170 lg:shrink-0"
+        >
           <p aria-hidden className="mb-1.5 font-mono text-2xs text-primary">
             Home / Hero
           </p>
@@ -222,13 +274,16 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
               them in React so design and engineering work from the same thing. Previously
               UX Designer at Springer Nature.
             </p>
-            <nav aria-label="Contact" className="flex flex-wrap items-center gap-3 pt-2 text-sm">
+            <nav
+              aria-label="Contact"
+              className="flex flex-wrap items-center gap-3 pt-2 text-sm">
               <IconLink
                 href="#work"
                 label="See my work"
                 Icon={ArrowDownIcon as AnimatedIcon}
                 variant="primary"
                 iconAfter
+                nudge={nudge}
                 onClick={scrollToWork}
               />
               <IconLink
@@ -259,7 +314,7 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
 
         {/* Beside the frame: the sticky note, then the flow and a comment. */}
         <div className="@container relative hidden flex-col gap-8 lg:mt-6 lg:flex lg:min-w-0 lg:flex-1">
-          <div className="relative self-start">
+          <div style={step(1, 'top', 2)} className="hero-enter relative self-start">
             <p
               data-tiles-quiet
               className={`w-64 max-w-full rotate-2 rounded-chip bg-pink-soft p-4 text-sm text-primary-strong shadow-card-hover transition duration-150 ${tool === 'pointer' ? POP : ''}`}
@@ -273,7 +328,8 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
           <Link
             href={`${siteBasePath}/the-search-evolution`}
             data-tiles-quiet
-            className="group hidden w-85 space-y-2.5 @[340px]:block rounded-card outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-4 data-focus-visible:outline-primary"
+            style={step(2, 'right', -1)}
+            className="hero-enter group hidden w-85 space-y-2.5 @[340px]:block rounded-card outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:outline-offset-4 data-focus-visible:outline-primary"
           >
             <span className="block font-mono text-2xs text-muted-foreground">
               Flow · Redesigning search
@@ -302,7 +358,8 @@ export function HomeHero({ onPortraitAssembled }: { onPortraitAssembled?: () => 
 
           {/* A comment pinned to the canvas. */}
           <div
-            className={`flex w-80 max-w-full origin-left items-start gap-2.5 transition-transform duration-150 ${tool === 'comment' ? 'motion-safe:scale-[1.03]' : ''}`}
+            style={step(3, 'bottom', 1.5)}
+            className={`hero-enter flex w-80 max-w-full origin-left items-start gap-2.5 transition-transform duration-150 ${tool === 'comment' ? 'motion-safe:scale-[1.03]' : ''}`}
           >
             <span
               aria-hidden
